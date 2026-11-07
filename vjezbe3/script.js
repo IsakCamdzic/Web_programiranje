@@ -256,7 +256,7 @@ function playGothicOrganChord(frequencies = [130.81, 155.56, 196.0], duration = 
                     }
                 });
             },
-            { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+            { threshold: 0.01, rootMargin: "0px 0px 80px 0px" }
         );
         revealItems.forEach(el => observer.observe(el));
     } else {

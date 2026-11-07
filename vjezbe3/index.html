@@ -24,6 +24,10 @@
     <body>
         <!-- 1. INTRO "CURSE GATE" OVERLAY (Unlocks Web Audio & Autoplay on Click) -->
         <div id="curse-gate" class="curse-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+            <!-- #2 Theater Velvet Curtains + #6 Loading Bat Swarm -->
+            <div class="curtain-panel curtain-left" aria-hidden="true"></div>
+            <div class="curtain-panel curtain-right" aria-hidden="true"></div>
+            <div id="gate-bat-swarm" class="gate-bat-swarm" aria-hidden="true"></div>
             <div class="curse-gate-inner">
                 <div class="gate-candle-wrapper" aria-hidden="true">
                     <svg class="gate-candle-svg" viewBox="0 0 80 140" fill="none">
@@ -74,7 +78,7 @@
             </div>
         </div>
 
-        <!-- Custom Trailing Scissor Cursor (Desktop only) -->
+        <!-- Custom Trailing Scissor Cursor + #12 Ghostly Cursor Lag & #11 Spring-Physics Spider -->
         <div id="custom-cursor" class="custom-cursor" aria-hidden="true">
             <svg class="cursor-scissors" viewBox="0 0 36 36" fill="none">
                 <circle cx="8" cy="10" r="5" stroke="#ff7700" stroke-width="2" />
@@ -90,6 +94,35 @@
                 <circle cx="19" cy="18" r="2" fill="#ff2e4c" />
             </svg>
         </div>
+        <div id="ghost-cursor-lag" class="ghost-cursor-lag" aria-hidden="true">👻</div>
+        <div class="physics-spider-layer" aria-hidden="true">
+            <svg id="physics-spider-svg" viewBox="0 0 2000 1200" preserveAspectRatio="none">
+                <line
+                    id="physics-spider-thread"
+                    x1="280"
+                    y1="0"
+                    x2="280"
+                    y2="120"
+                    stroke="rgba(204,190,255,0.5)"
+                    stroke-width="1.2"
+                    stroke-dasharray="3,3"
+                />
+                <g id="physics-spider-body" transform="translate(280,120)">
+                    <circle cx="0" cy="0" r="7" fill="#140d1e" stroke="#ff7700" stroke-width="1.8" />
+                    <circle cx="0" cy="9" r="4.5" fill="#140d1e" stroke="#2ff801" stroke-width="1.3" />
+                    <path
+                        d="M-6,-2 Q-16,-10 -20,-1 M6,-2 Q16,-10 20,-1 M-7,2 Q-18,2 -21,10 M7,2 Q18,2 21,10 M-6,6 Q-15,14 -18,20 M6,6 Q15,14 18,20"
+                        stroke="#ccbeff"
+                        stroke-width="1.3"
+                        fill="none"
+                    />
+                </g>
+            </svg>
+        </div>
+
+        <!-- #45/#46/#53/#67 Interactive Weather & Cursor Particle Canvas + #13 Ink Splatter Layer -->
+        <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+        <div id="ink-splatter-layer" class="ink-splatter-layer" aria-hidden="true"></div>
 
         <!-- Film-Grain & Old-Celluloid Vignette Overlay -->
         <div class="film-grain-overlay" aria-hidden="true"></div>
@@ -165,6 +198,13 @@
                                 </a>
                             </li>
                             <li>
+                                <a href="#relic-arcade">
+                                    <label for="menuCheckbox" onclick="this.parentNode.click()" data-i18n="navArcade"
+                                        >🎮 Relikvijska Arkada (12 Igara)</label
+                                    >
+                                </a>
+                            </li>
+                            <li>
                                 <a href="#burton-quiz">
                                     <label for="menuCheckbox" onclick="this.parentNode.click()" data-i18n="navQuiz"
                                         >Burton Kviz</label
@@ -202,17 +242,18 @@
                     </div>
                 </div>
 
-                <!-- Desktop Quick Links (Fixed #iconic-films target!) -->
+                <!-- Desktop Quick Links -->
                 <nav class="header-nav" aria-label="Brzi linkovi">
-                    <a href="#tribute-info" data-i18n="navTimeline">Karijera &amp; Timeline</a>
-                    <a href="#iconic-films" data-i18n="navFilms">Kultni Filmovi</a>
-                    <a href="#vault-section" class="nav-link-crimson" data-i18n="navVault">Kabinet Kurioziteta</a>
-                    <a href="#visual-glossary" data-i18n="navGlossary">Vizualni Stil</a>
-                    <a href="#burton-quiz" data-i18n="navQuiz">Kviz</a>
+                    <a href="#tribute-info">Karijera</a>
+                    <a href="#iconic-films">Filmovi</a>
+                    <a href="#vault-section" class="nav-link-crimson">Trezor</a>
+                    <a href="#visual-glossary">Vizualni Stil</a>
+                    <a href="#relic-arcade" class="nav-link-arcade">🎮 Arkada</a>
+                    <a href="#burton-quiz">Kviz</a>
                     <a href="#walk-of-fame">Walk of Fame</a>
                 </nav>
 
-                <!-- Right Header Controls: Language Toggle, Danny Elfman Organ Button & Audio Toggle -->
+                <!-- Right Header Controls: Language Toggle, FX Toggle, Danny Elfman Organ Button & Audio Toggle -->
                 <div class="header-controls">
                     <button
                         type="button"
@@ -223,6 +264,17 @@
                     >
                         <span class="material-symbols-outlined">translate</span>
                         <span id="lang-label">BS</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        id="low-power-toggle-btn"
+                        class="low-power-badge"
+                        title="Uključi/isključi Low-Power mod za slabije uređaje"
+                        aria-pressed="false"
+                    >
+                        <span class="material-symbols-outlined">bolt</span>
+                        <span id="low-power-label">FX: ON</span>
                     </button>
 
                     <button
@@ -248,14 +300,72 @@
                     </div>
                 </div>
             </div>
+
+            <!-- #60 Dripping Wax / Blood Header Border SVG -->
+            <div class="header-blood-drips" aria-hidden="true">
+                <svg viewBox="0 0 1440 22" preserveAspectRatio="none">
+                    <path
+                        d="M0,0 L1440,0 L1440,4 Q1380,4 1375,16 Q1370,4 1340,4 L1120,4 Q1114,4 1110,20 Q1106,4 1085,4 L860,4 Q855,4 850,14 Q845,4 820,4 L580,4 Q574,4 570,21 Q566,4 540,4 L310,4 Q305,4 300,15 Q295,4 270,4 L95,4 Q90,4 86,18 Q82,4 60,4 L0,4 Z"
+                        fill="rgba(255, 46, 76, 0.55)"
+                    />
+                </svg>
+            </div>
         </header>
 
-        <audio id="bg-music" src="creepy-music.ogg" autoplay loop></audio>
+        <audio id="bg-music" src="music.mp3" loop preload="auto"></audio>
+
+        <!-- #27 Scroll-Progress Coffin Indicator & #79 Back-to-Top Floating Coffin -->
+        <div class="scroll-progress-coffin" aria-hidden="true" title="Napredak kroz arhiv">
+            <div class="coffin-track">
+                <div id="coffin-shuttle" class="coffin-shuttle">⚰️</div>
+            </div>
+            <span id="coffin-pct" class="coffin-pct">0%</span>
+        </div>
+
+        <button
+            type="button"
+            id="back-to-top-coffin"
+            class="back-to-top-coffin hidden"
+            aria-label="Povratak na vrh stranice"
+            title="Uskrsni na vrh"
+        >
+            <span class="coffin-icon">⚰️</span>
+            <span class="coffin-top-label">VRH</span>
+        </button>
 
         <div id="main">
             <!-- Procedural WebGL Ultra Horror Shader Background -->
             <div class="shader-wrapper" aria-hidden="true">
                 <canvas id="shader-canvas"></canvas>
+            </div>
+
+            <!-- #48 Moon Silhouette, #70 Headless Horseman, #69 Mars Attacks UFO, #51 Swinging Gothic Pendulum -->
+            <div class="night-sky-stage" aria-hidden="true">
+                <div class="night-moon">
+                    <div class="moon-crater crater-1"></div>
+                    <div class="moon-crater crater-2"></div>
+                    <!-- #70 Headless Horseman Silhouette Across the Moon -->
+                    <svg class="headless-rider-svg" viewBox="0 0 120 60">
+                        <path
+                            d="M15,45 Q28,32 42,35 L52,20 Q60,15 68,22 L82,18 Q95,24 102,42 L88,44 L80,34 L65,38 L58,50 L44,48 L38,38 L22,48 Z"
+                            fill="#09060f"
+                        />
+                        <circle cx="72" cy="14" r="6" fill="#ff7700" />
+                    </svg>
+                </div>
+                <div class="mars-ufo-floater" title="Ack! Ack! — Mars Attacks! (1996)">🛸</div>
+                <div id="gothic-pendulum" class="gothic-pendulum">
+                    <div class="pendulum-rod"></div>
+                    <div class="pendulum-blade"></div>
+                </div>
+            </div>
+
+            <!-- #16 Hidden Flashlight-Only Secret Messages on Background Wall -->
+            <div class="flashlight-secrets-layer" aria-hidden="true">
+                <span class="flashlight-secret secret-pos-1">„I myself am strange and unusual.“</span>
+                <span class="flashlight-secret secret-pos-2">NEVERMORE ACADEMY • 1988 • 1990 • 1993</span>
+                <span class="flashlight-secret secret-pos-3">☠ NE IZGOVARAJ NJEGOVO IME TRIPUT ☠</span>
+                <span class="flashlight-secret secret-pos-4">„One person's craziness is another's reality.“</span>
             </div>
 
             <!-- Interactive Sinister Flashlight & Lightning Layers -->
@@ -488,6 +598,68 @@
                             </button>
                         </div>
                     </div>
+
+                    <!-- #45/#46/#67 Weather & Particle Switcher + #42 Charcoal Sketch Mode + #15 Flashlight Battery -->
+                    <div class="weather-fx-bar" role="group" aria-label="Atmosferske čestice i filteri">
+                        <span class="theme-bar-label">Atmosfera &amp; Čestice:</span>
+                        <div class="weather-pills">
+                            <button
+                                type="button"
+                                class="weather-pill active"
+                                data-weather="snow"
+                                onclick="setWeatherMode('snow', this)"
+                            >
+                                ❄️ Edwardov Snijeg
+                            </button>
+                            <button
+                                type="button"
+                                class="weather-pill"
+                                data-weather="ash"
+                                onclick="setWeatherMode('ash', this)"
+                            >
+                                🔥 Sleepy Hollow Pepeo
+                            </button>
+                            <button
+                                type="button"
+                                class="weather-pill"
+                                data-weather="butterflies"
+                                onclick="setWeatherMode('butterflies', this)"
+                            >
+                                🦋 Plavi Leptiri
+                            </button>
+                            <button
+                                type="button"
+                                class="weather-pill"
+                                data-weather="motes"
+                                onclick="setWeatherMode('motes', this)"
+                            >
+                                ✨ Gotska Prašina
+                            </button>
+                            <button
+                                type="button"
+                                id="sketch-mode-btn"
+                                class="weather-pill"
+                                onclick="toggleSketchFilter(this)"
+                            >
+                                ✏️ Sketch Mod
+                            </button>
+                        </div>
+
+                        <div
+                            class="flashlight-battery-meter"
+                            title="Klikni na stranicu da napuniš bateriju baterijske lampe!"
+                        >
+                            <span class="material-symbols-outlined icon-orange">flashlight_on</span>
+                            <span class="theme-bar-label">Lampa:</span>
+                            <div class="battery-bar-track">
+                                <div
+                                    id="flashlight-battery-fill"
+                                    class="battery-bar-fill"
+                                    style="width: 100%"
+                                ></div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <div id="title" class="hero-header">
@@ -522,12 +694,27 @@
                     <div class="hero-image-wrapper">
                         <img
                             id="image"
-                            src="https://lh3.googleusercontent.com/aida/ALJJyrCI-IMVvHnCCdtDrx3_KSF87p6TjsCaszmDfkWgGNlcKSMMNb_51I_Cdf4PRaZkXocESPg-SF6gPySx3CV16181_ubBZaore4-Dy6Pgzo2_LebI6UvbDSJJpuXA1AqJD4HJiPCLoCAq2nt1q9P3LRcM4oH7k_bQ8N51snLAMloOCdZnA-_d1ZCiPJgjyc5r1z9USbBWhfFQNRxLb1M8livc1Bil8HwRu82c1CIyHRc"
-                            alt="Gotski pejzaž sa izrezbarenim bundevama duž spiralnog brežuljka pod punim mjesecom"
+                            src="images/tim-burton-hero.jpg"
+                            alt="Tim Burton — Gotski filmski vizionar u svijetu sjenki i čudesa"
                             fetchpriority="high"
                         />
                         <div class="hero-overlay-gradient"></div>
                         <div class="hero-overlay-vignette"></div>
+
+                        <!-- Director Portrait Cameo Badge -->
+                        <div class="hero-director-badge">
+                            <img
+                                src="images/tim-burton-portrait.jpg"
+                                alt="Portret Tima Burtona"
+                                class="director-avatar"
+                                loading="eager"
+                            />
+                            <div class="director-badge-meta">
+                                <span class="director-badge-role">Vizionar &amp; Redatelj</span>
+                                <strong>Timothy Walter Burton</strong>
+                                <span class="director-badge-years">Burbank, 1958 — Danas</span>
+                            </div>
+                        </div>
 
                         <div class="hero-banner">
                             <figcaption id="img-caption" class="hero-caption-card bg-burton-stripes">
@@ -549,14 +736,37 @@
                     </div>
                 </figure>
 
+                <!-- #25 Animated Number Counters for Burton's Career Stats -->
+                <div class="burton-stats-strip scroll-reveal">
+                    <div class="stat-counter-card">
+                        <span class="stat-icon">🎬</span>
+                        <span class="stat-number" data-count-target="44" data-count-suffix="+">44+</span>
+                        <span class="stat-label">Godina Filmske Magije</span>
+                    </div>
+                    <div class="stat-counter-card">
+                        <span class="stat-icon">🦇</span>
+                        <span class="stat-number" data-count-target="20" data-count-suffix="+">20+</span>
+                        <span class="stat-label">Dugometražnih Klasika</span>
+                    </div>
+                    <div class="stat-counter-card">
+                        <span class="stat-icon">🎹</span>
+                        <span class="stat-number" data-count-target="17" data-count-suffix="">17</span>
+                        <span class="stat-label">Saradnji sa D. Elfmanom</span>
+                    </div>
+                    <div class="stat-counter-card">
+                        <span class="stat-icon">⭐</span>
+                        <span class="stat-number" data-count-target="2788" data-count-prefix="#">#2788</span>
+                        <span class="stat-label">Walk of Fame Zvijezda</span>
+                    </div>
+                </div>
+
                 <!-- FEATURE SPOTLIGHT: Lydia Deetz / Beetlejuice -->
                 <div id="lydia-spotlight" class="spotlight-card scroll-reveal">
                     <div class="section-cobweb cobweb-corner-tl" aria-hidden="true"></div>
                     <div class="spotlight-portrait">
                         <img
-                            src="https://lh3.googleusercontent.com/aida/ALJJyrAELFNXJm2If8OmZGyplIh2_B6Bv7MXnjoZSrVq8CSseRKubgeQ0HkLKtHn7L_QCXdkuD6AkP3F39PX80fNEC1LShrTZYerfm0unP527T_tpLEv1HfUmTJHRZTccRClOPLdLw_WlHZ3AqmaV8C8nGY_Oezsxxx2UJNsp_tuvqDFuAoxbyA98nN3uvFXh_YUlL1N0cgA6sPvwZjtqG35UL9cXW4MolLiSGF-ENKs_K-p"
+                            src="images/lydia-deetz.jpg"
                             alt="Winona Ryder kao Lydia Deetz u Beetlejuice-u"
-                            loading="lazy"
                             decoding="async"
                         />
                         <div class="portrait-overlay"></div>
@@ -666,6 +876,9 @@
                         "
                     >
                         <div>
+                            <div class="vault-card-thumb">
+                                <img src="images/beetlejuice.jpg" alt="Beetlejuice (1988)" />
+                            </div>
                             <div class="vault-card-top">
                                 <span class="material-symbols-outlined icon-green">pest_control</span>
                                 <span class="vault-badge green">KLETVA #01</span>
@@ -700,6 +913,12 @@
                         "
                     >
                         <div>
+                            <div class="vault-card-thumb">
+                                <img
+                                    src="images/edward-scissorhands.jpg"
+                                    alt="Edward Scissorhands (1990)"
+                                    />
+                            </div>
                             <div class="vault-card-top">
                                 <span class="material-symbols-outlined icon-orange">content_cut</span>
                                 <span class="vault-badge orange">KLETVA #02</span>
@@ -734,6 +953,9 @@
                         "
                     >
                         <div>
+                            <div class="vault-card-thumb">
+                                <img src="images/sleepy-hollow.jpg" alt="Sleepy Hollow (1999)" />
+                            </div>
                             <div class="vault-card-top">
                                 <span class="material-symbols-outlined icon-crimson">skull</span>
                                 <span class="vault-badge crimson">KLETVA #03</span>
@@ -768,6 +990,9 @@
                         "
                     >
                         <div>
+                            <div class="vault-card-thumb">
+                                <img src="images/corpse-bride.jpg" alt="Corpse Bride (2005)" />
+                            </div>
                             <div class="vault-card-top">
                                 <span class="material-symbols-outlined icon-purple">favorite</span>
                                 <span class="vault-badge purple">KLETVA #04</span>
@@ -856,7 +1081,19 @@
 
                 <!-- Vertical Burtonesque Spine Timeline -->
                 <div class="timeline-container">
-                    <div class="timeline-spine"></div>
+                    <div class="timeline-spine">
+                        <!-- #22 Self-Drawing Thorny Vine SVG Along Timeline Spine -->
+                        <svg class="timeline-vine-svg" viewBox="0 0 24 1000" preserveAspectRatio="none" aria-hidden="true">
+                            <path
+                                id="timeline-vine-path"
+                                d="M12,0 Q22,80 12,160 Q2,240 12,320 Q22,400 12,480 Q2,560 12,640 Q22,720 12,800 Q2,880 12,1000"
+                                fill="none"
+                                stroke="#2ff801"
+                                stroke-width="2.5"
+                                stroke-linecap="round"
+                            />
+                        </svg>
+                    </div>
 
                     <div class="timeline-items">
                         <!-- 1958 -->
@@ -1328,7 +1565,7 @@
                     </nav>
                 </section>
 
-                <!-- 3D FLIP POSTER FILMOGRAPHY GRID -->
+                <!-- 3D FLIP POSTER FILMOGRAPHY GRID (8 LOCAL POSTERS) -->
                 <section id="filmography-grid" class="filmography-section scroll-reveal">
                     <div class="section-header">
                         <span class="vault-kicker">
@@ -1339,12 +1576,14 @@
                     </div>
 
                     <div class="poster-flip-grid">
-                        <!-- Card 1 -->
+                        <!-- Card 1: Beetlejuice (1988) -->
                         <div class="poster-flip-card" tabindex="0">
                             <div class="poster-flip-inner">
                                 <div class="poster-front bg-burton-stripes-accent">
                                     <span class="poster-year">1988</span>
-                                    <div class="poster-art">🪲</div>
+                                    <div class="poster-image-box">
+                                        <img src="images/beetlejuice.jpg" alt="Beetlejuice (1988)" />
+                                    </div>
                                     <h4>Beetlejuice</h4>
                                     <span class="poster-hint" data-i18n="flipHint">Okreni karticu ↻</span>
                                 </div>
@@ -1362,12 +1601,43 @@
                             </div>
                         </div>
 
-                        <!-- Card 2 -->
+                        <!-- Card 2: Batman (1989) -->
+                        <div class="poster-flip-card" tabindex="0">
+                            <div class="poster-flip-inner">
+                                <div class="poster-front">
+                                    <span class="poster-year">1989</span>
+                                    <div class="poster-image-box">
+                                        <img src="images/batman-1989.jpg" alt="Batman (1989)" />
+                                    </div>
+                                    <h4>Batman</h4>
+                                    <span class="poster-hint" data-i18n="flipHint">Okreni karticu ↻</span>
+                                </div>
+                                <div class="poster-back">
+                                    <h4>Batman (1989)</h4>
+                                    <p class="poster-collab">
+                                        <strong>Saradnici:</strong> Michael Keaton, Jack Nicholson, Danny Elfman
+                                    </p>
+                                    <p class="poster-trivia">
+                                        <strong>Zanimljivost:</strong> Gotički dizajn Gotham Cityja Antona Fursta
+                                        osvojio je Oscara i zauvijek promijenio strip-adaptacije.
+                                    </p>
+                                    <span class="poster-rating">★ IMDb 7.5 • Oscar za scenografiju</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Edward Scissorhands (1990) -->
                         <div class="poster-flip-card" tabindex="0">
                             <div class="poster-flip-inner">
                                 <div class="poster-front">
                                     <span class="poster-year">1990</span>
-                                    <div class="poster-art">✂️</div>
+                                    <div class="poster-image-box">
+                                        <img
+                                            src="images/edward-scissorhands.jpg"
+                                            alt="Edward Scissorhands (1990)"
+                                            
+                                        />
+                                    </div>
                                     <h4>Edward Scissorhands</h4>
                                     <span class="poster-hint" data-i18n="flipHint">Okreni karticu ↻</span>
                                 </div>
@@ -1386,12 +1656,18 @@
                             </div>
                         </div>
 
-                        <!-- Card 3 -->
+                        <!-- Card 4: The Nightmare Before Christmas (1993) -->
                         <div class="poster-flip-card" tabindex="0">
                             <div class="poster-flip-inner">
                                 <div class="poster-front bg-burton-stripes">
                                     <span class="poster-year">1993</span>
-                                    <div class="poster-art">🎃</div>
+                                    <div class="poster-image-box">
+                                        <img
+                                            src="images/nightmare-before-christmas.jpg"
+                                            alt="The Nightmare Before Christmas (1993)"
+                                            
+                                        />
+                                    </div>
                                     <h4>The Nightmare Before Christmas</h4>
                                     <span class="poster-hint" data-i18n="flipHint">Okreni karticu ↻</span>
                                 </div>
@@ -1409,12 +1685,39 @@
                             </div>
                         </div>
 
-                        <!-- Card 4 -->
+                        <!-- Card 5: Sleepy Hollow (1999) -->
+                        <div class="poster-flip-card" tabindex="0">
+                            <div class="poster-flip-inner">
+                                <div class="poster-front">
+                                    <span class="poster-year">1999</span>
+                                    <div class="poster-image-box">
+                                        <img src="images/sleepy-hollow.jpg" alt="Sleepy Hollow (1999)" />
+                                    </div>
+                                    <h4>Sleepy Hollow</h4>
+                                    <span class="poster-hint" data-i18n="flipHint">Okreni karticu ↻</span>
+                                </div>
+                                <div class="poster-back">
+                                    <h4>Sleepy Hollow (1999)</h4>
+                                    <p class="poster-collab">
+                                        <strong>Saradnici:</strong> Johnny Depp, Christina Ricci, Christopher Walken
+                                    </p>
+                                    <p class="poster-trivia">
+                                        <strong>Zanimljivost:</strong> Cijelo selo Sleepy Hollow izgrađeno je od nule u
+                                        Engleskoj sa maglom i Stablom Mrtvih.
+                                    </p>
+                                    <span class="poster-rating">★ IMDb 7.3 • Oscar za scenografiju</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 6: Corpse Bride (2005) -->
                         <div class="poster-flip-card" tabindex="0">
                             <div class="poster-flip-inner">
                                 <div class="poster-front">
                                     <span class="poster-year">2005</span>
-                                    <div class="poster-art">🦋</div>
+                                    <div class="poster-image-box">
+                                        <img src="images/corpse-bride.jpg" alt="Corpse Bride (2005)" />
+                                    </div>
                                     <h4>Corpse Bride</h4>
                                     <span class="poster-hint" data-i18n="flipHint">Okreni karticu ↻</span>
                                 </div>
@@ -1431,11 +1734,65 @@
                                 </div>
                             </div>
                         </div>
+
+                        <!-- Card 7: Sweeney Todd (2007) -->
+                        <div class="poster-flip-card" tabindex="0">
+                            <div class="poster-flip-inner">
+                                <div class="poster-front bg-burton-stripes">
+                                    <span class="poster-year">2007</span>
+                                    <div class="poster-image-box">
+                                        <img src="images/sweeney-todd.jpg" alt="Sweeney Todd (2007)" />
+                                    </div>
+                                    <h4>Sweeney Todd</h4>
+                                    <span class="poster-hint" data-i18n="flipHint">Okreni karticu ↻</span>
+                                </div>
+                                <div class="poster-back">
+                                    <h4>Sweeney Todd (2007)</h4>
+                                    <p class="poster-collab">
+                                        <strong>Saradnici:</strong> Johnny Depp, Helena Bonham Carter, Alan Rickman
+                                    </p>
+                                    <p class="poster-trivia">
+                                        <strong>Zanimljivost:</strong> Viktorijanski horor-mjuzikl Stephena Sondheima
+                                        osvojio je Zlatni globus za najbolji film i Oscara za scenografiju.
+                                    </p>
+                                    <span class="poster-rating">★ IMDb 7.3 • Zlatni Globus &amp; Oscar</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 8: Beetlejuice Beetlejuice (2024) -->
+                        <div class="poster-flip-card" tabindex="0">
+                            <div class="poster-flip-inner">
+                                <div class="poster-front bg-burton-stripes-accent">
+                                    <span class="poster-year">2024</span>
+                                    <div class="poster-image-box">
+                                        <img
+                                            src="images/beetlejuice-2024.jpg"
+                                            alt="Beetlejuice Beetlejuice (2024)"
+                                            
+                                        />
+                                    </div>
+                                    <h4>Beetlejuice Beetlejuice</h4>
+                                    <span class="poster-hint" data-i18n="flipHint">Okreni karticu ↻</span>
+                                </div>
+                                <div class="poster-back">
+                                    <h4>Beetlejuice Beetlejuice (2024)</h4>
+                                    <p class="poster-collab">
+                                        <strong>Saradnici:</strong> Michael Keaton, Winona Ryder, Jenna Ortega
+                                    </p>
+                                    <p class="poster-trivia">
+                                        <strong>Zanimljivost:</strong> Trijumfalni povratak praktičnim efektima,
+                                        stop-motion crvima i gotskom humoru nakon 36 godina.
+                                    </p>
+                                    <span class="poster-rating">★ Blokbaster 2024 • Povratak Korijenima</span>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </section>
             </main>
 
-            <!-- COLLABORATORS SECTION: DANNY ELFMAN, JOHNNY DEPP & HELENA BONHAM CARTER -->
+            <!-- COLLABORATORS SECTION: DANNY ELFMAN, JOHNNY DEPP, WINONA RYDER & HELENA BONHAM CARTER -->
             <section id="collaborators-section" class="collaborators-section scroll-reveal">
                 <div class="section-header">
                     <div class="vault-kicker">
@@ -1453,7 +1810,14 @@
                 <div class="collaborators-grid">
                     <article class="collab-card green">
                         <div class="collab-top">
-                            <span class="material-symbols-outlined icon-green">piano</span>
+                            <div class="collab-portrait-wrap">
+                                <img
+                                    src="images/danny-elfman.jpg"
+                                    alt="Danny Elfman"
+                                    class="collab-portrait"
+                                    />
+                                <span class="material-symbols-outlined icon-green">piano</span>
+                            </div>
                             <span class="collab-count">17+ Filmova</span>
                         </div>
                         <h3>Danny Elfman</h3>
@@ -1470,7 +1834,14 @@
 
                     <article class="collab-card orange">
                         <div class="collab-top">
-                            <span class="material-symbols-outlined icon-orange">theaters</span>
+                            <div class="collab-portrait-wrap">
+                                <img
+                                    src="images/johnny-depp.jpg"
+                                    alt="Johnny Depp"
+                                    class="collab-portrait"
+                                    />
+                                <span class="material-symbols-outlined icon-orange">theaters</span>
+                            </div>
                             <span class="collab-count">8 Filmova</span>
                         </div>
                         <h3>Johnny Depp</h3>
@@ -1484,14 +1855,25 @@
 
                     <article class="collab-card purple">
                         <div class="collab-top">
-                            <span class="material-symbols-outlined icon-purple">auto_awesome</span>
+                            <div class="collab-dual-portraits">
+                                <img
+                                    src="images/winona-ryder.jpg"
+                                    alt="Winona Ryder"
+                                    class="collab-portrait"
+                                    />
+                                <img
+                                    src="images/helena-bonham-carter.jpg"
+                                    alt="Helena Bonham Carter"
+                                    class="collab-portrait"
+                                    />
+                            </div>
                             <span class="collab-count">Kultne Muze</span>
                         </div>
                         <h3>Winona Ryder &amp; Helena Bonham Carter</h3>
                         <span class="collab-role" data-i18n="musesRole">Kraljice Gotske Ekscentričnosti</span>
                         <p data-i18n="musesDesc">
                             Winona Ryder (Lydia Deetz, Kim Boggs) i Helena Bonham Carter (Mrs. Lovett, Emily, Crvena
-                            Kraljica) дале su Burtonovim filmovima nezaboravnu emocionalnu i teatralnu snagu.
+                            Kraljica) dale su Burtonovim filmovima nezaboravnu emocionalnu i teatralnu snagu.
                         </p>
                         <span class="collab-roles-tag">Lydia Deetz • Emily • Mrs. Lovett • Red Queen</span>
                     </article>
@@ -1706,6 +2088,276 @@
                 </div>
             </section>
 
+            <!-- RELIC ARCADE HUB: 12 PLAYABLE BURTON MINI-GAMES (#81–#92) + WEDNESDAY DANCE WIDGET (#68) -->
+            <section id="relic-arcade" class="arcade-section scroll-reveal">
+                <div class="section-header">
+                    <div class="vault-kicker">
+                        <span class="material-symbols-outlined icon-green">sports_esports</span>
+                        <span>Interaktivni Karneval Sjenki • 12 Mini-Igara</span>
+                        <span class="material-symbols-outlined icon-orange">casino</span>
+                    </div>
+                    <h2 class="section-title hover-chromatic glitch-target">
+                        Relikvijska Arkada Tima Burtona
+                    </h2>
+                    <p class="section-subtitle">
+                        Preuzmite kontrolu nad makazama, pješčanim crvima i orguljama u 12 igrivih gotskih izazova.
+                        Svi rekordi i bedževi ostaju sačuvani u vašem pretraživaču!
+                    </p>
+                </div>
+
+                <!-- Achievement Badges Bar & #68 Wednesday Addams Dance Trigger -->
+                <div class="arcade-badges-bar gothic-glow-box">
+                    <div class="badges-bar-header">
+                        <span class="material-symbols-outlined icon-orange">military_tech</span>
+                        <strong>Gotski Bedževi Postignuća:</strong>
+                        <span id="arcade-badges-count" class="badges-counter">0 / 12 Otključano</span>
+                    </div>
+                    <div id="arcade-badges-list" class="arcade-badges-list"></div>
+
+                    <div class="wednesday-dance-widget">
+                        <button type="button" id="wednesday-dance-btn" class="terror-btn btn-ecto">
+                            <span class="material-symbols-outlined">nightlife</span>
+                            <span>🕷️ Wednesday Rave Ples</span>
+                        </button>
+                        <div id="wednesday-dancer" class="wednesday-dancer" aria-hidden="true">
+                            <span class="dancer-avatar">💃🏻</span>
+                            <span class="dancer-note">♪ Goo Goo Muck ♪</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 12 Mini-Game Launcher Cards -->
+                <div class="arcade-games-grid">
+                    <!-- #81 Ghost Hunt -->
+                    <article class="arcade-game-card">
+                        <div class="game-card-head">
+                            <span class="game-icon">🐕</span>
+                            <span class="game-tag">#81 • Arkadna Akcija</span>
+                        </div>
+                        <h3>Zeroov Lov na Sablasti</h3>
+                        <p>Upravljaj svjetlećim duhom-psom Zerom i uhvati 15 odbjeglih sablasti prije isteka vremena!</p>
+                        <div class="game-card-foot">
+                            <span class="game-best">Rekord: <strong data-best-for="ghostHunt">0</strong></span>
+                            <button type="button" class="play-game-btn" onclick="openArcadeGame('ghostHunt')">
+                                <span class="material-symbols-outlined">play_arrow</span> Igraj
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- #82 Edward's Topiary Bush-Sculptor -->
+                    <article class="arcade-game-card">
+                        <div class="game-card-head">
+                            <span class="game-icon">✂️</span>
+                            <span class="game-tag">#82 • Kreativni Izazov</span>
+                        </div>
+                        <h3>Edwardov Topijar Skulptor</h3>
+                        <p>Povuci oštrice preko zaraslog grma i isklesaj gotsku skulpturu dinosaura ili labuda!</p>
+                        <div class="game-card-foot">
+                            <span class="game-best">Rekord: <strong data-best-for="topiary">0</strong>%</span>
+                            <button type="button" class="play-game-btn" onclick="openArcadeGame('topiary')">
+                                <span class="material-symbols-outlined">play_arrow</span> Igraj
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- #83 Whack-a-Pumpkin -->
+                    <article class="arcade-game-card">
+                        <div class="game-card-head">
+                            <span class="game-icon">🎃</span>
+                            <span class="game-tag">#83 • Brzi Refleksi</span>
+                        </div>
+                        <h3>Kralj Bundeva: Whack-a-Skull</h3>
+                        <p>Pogodi rasplesane bundeve i lobanje u 9 grobnica, ali pazi da ne udariš vjernog psa Zera!</p>
+                        <div class="game-card-foot">
+                            <span class="game-best">Rekord: <strong data-best-for="pumpkinWhack">0</strong></span>
+                            <button type="button" class="play-game-btn" onclick="openArcadeGame('pumpkinWhack')">
+                                <span class="material-symbols-outlined">play_arrow</span> Igraj
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- #84 Tarot Memory Match -->
+                    <article class="arcade-game-card">
+                        <div class="game-card-head">
+                            <span class="game-icon">🃏</span>
+                            <span class="game-tag">#84 • Gotski Tarot</span>
+                        </div>
+                        <h3>Tarot Memorija Sjenki</h3>
+                        <p>Okreni 16 mističnih tarot karata i upari svih 8 kultnih simbola iz Burtonovih filmova.</p>
+                        <div class="game-card-foot">
+                            <span class="game-best">Rekord: <strong data-best-for="memoryMatch">0</strong></span>
+                            <button type="button" class="play-game-btn" onclick="openArcadeGame('memoryMatch')">
+                                <span class="material-symbols-outlined">play_arrow</span> Igraj
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- #85 Corpse Bride Hangman -->
+                    <article class="arcade-game-card">
+                        <div class="game-card-head">
+                            <span class="game-icon">💀</span>
+                            <span class="game-tag">#85 • Igra Riječi</span>
+                        </div>
+                        <h3>Emilyna Zagonetka Kostura</h3>
+                        <p>Pogodi skriveni pojam iz Burtonovog univerzuma prije nego što kostur izgubi svih 6 dijelova!</p>
+                        <div class="game-card-foot">
+                            <span class="game-best">Rekord: <strong data-best-for="hangman">0</strong></span>
+                            <button type="button" class="play-game-btn" onclick="openArcadeGame('hangman')">
+                                <span class="material-symbols-outlined">play_arrow</span> Igraj
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- #86 Danny Elfman Organ Hero -->
+                    <article class="arcade-game-card">
+                        <div class="game-card-head">
+                            <span class="game-icon">🎹</span>
+                            <span class="game-tag">#86 • Ritam Igra</span>
+                        </div>
+                        <h3>Danny Elfman Organ Hero</h3>
+                        <p>Pritisni tipke D, F, J, K u pravom trenutku dok gotske note padaju niz katedralne orgulje!</p>
+                        <div class="game-card-foot">
+                            <span class="game-best">Rekord: <strong data-best-for="organHero">0</strong></span>
+                            <button type="button" class="play-game-btn" onclick="openArcadeGame('organHero')">
+                                <span class="material-symbols-outlined">play_arrow</span> Igraj
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- #87 Sandworm Snake -->
+                    <article class="arcade-game-card">
+                        <div class="game-card-head">
+                            <span class="game-icon">🐍</span>
+                            <span class="game-tag">#87 • Saturnov Klasik</span>
+                        </div>
+                        <h3>Pješčani Crv sa Saturna</h3>
+                        <p>Vodi prugastog Pješčanog crva kroz pustinju Saturna i skupljaj bio-egzorcističke bube!</p>
+                        <div class="game-card-foot">
+                            <span class="game-best">Rekord: <strong data-best-for="sandwormSnake">0</strong></span>
+                            <button type="button" class="play-game-btn" onclick="openArcadeGame('sandwormSnake')">
+                                <span class="material-symbols-outlined">play_arrow</span> Igraj
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- #88 Flappy Bat -->
+                    <article class="arcade-game-card">
+                        <div class="game-card-head">
+                            <span class="game-icon">🦇</span>
+                            <span class="game-tag">#88 • Let Kroz Kule</span>
+                        </div>
+                        <h3>Flappy Šišmiš: Bijeg iz Azila</h3>
+                        <p>Poleti između gotskih kula i željeznih kapija Arkham Asyluma bez sudara!</p>
+                        <div class="game-card-foot">
+                            <span class="game-best">Rekord: <strong data-best-for="flappyBat">0</strong></span>
+                            <button type="button" class="play-game-btn" onclick="openArcadeGame('flappyBat')">
+                                <span class="material-symbols-outlined">play_arrow</span> Igraj
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- #89 Sleepy Hollow Maze -->
+                    <article class="arcade-game-card">
+                        <div class="game-card-head">
+                            <span class="game-icon">🕯️</span>
+                            <span class="game-tag">#89 • Labirint u Magli</span>
+                        </div>
+                        <h3>Bijeg iz Sleepy Hollow Šume</h3>
+                        <p>Vodi Ichaboda Cranea s fenjerom kroz mračni labirint prije nego što te stigne Bezglavi Jahač!</p>
+                        <div class="game-card-foot">
+                            <span class="game-best">Rekord: <strong data-best-for="hauntedMaze">0</strong></span>
+                            <button type="button" class="play-game-btn" onclick="openArcadeGame('hauntedMaze')">
+                                <span class="material-symbols-outlined">play_arrow</span> Igraj
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- #90 Sliding Tile Puzzle -->
+                    <article class="arcade-game-card">
+                        <div class="game-card-head">
+                            <span class="game-icon">🧩</span>
+                            <span class="game-tag">#90 • 3×3 Slagalica</span>
+                        </div>
+                        <h3>Slagalica Noćne More</h3>
+                        <p>Posloži 3×3 pločice kultnog postera The Nightmare Before Christmas u što manje poteza!</p>
+                        <div class="game-card-foot">
+                            <span class="game-best">Rekord: <strong data-best-for="slidingPuzzle">0</strong></span>
+                            <button type="button" class="play-game-btn" onclick="openArcadeGame('slidingPuzzle')">
+                                <span class="material-symbols-outlined">play_arrow</span> Igraj
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- #91 Oogie Boogie's Wheel -->
+                    <article class="arcade-game-card">
+                        <div class="game-card-head">
+                            <span class="game-icon">🎲</span>
+                            <span class="game-tag">#91 • Kockarnica Sjenki</span>
+                        </div>
+                        <h3>Oogie Boogiejev Rulet Sudbine</h3>
+                        <p>Zavrti neonski točak i baci sablasne kockice — osvoji džekpot ili aktiviraj skrivenu kletvu!</p>
+                        <div class="game-card-foot">
+                            <span class="game-best">Rekord: <strong data-best-for="oogieWheel">0</strong></span>
+                            <button type="button" class="play-game-btn" onclick="openArcadeGame('oogieWheel')">
+                                <span class="material-symbols-outlined">play_arrow</span> Igraj
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- #92 Seance Simon Says -->
+                    <article class="arcade-game-card">
+                        <div class="game-card-head">
+                            <span class="game-icon">🔮</span>
+                            <span class="game-tag">#92 • Muzička Seansa</span>
+                        </div>
+                        <h3>Lydijina Seansa: Simon Says</h3>
+                        <p>Zapamti i ponovi sve duži niz gotskih kristala i orguljaških tonova za prizivanje duhova!</p>
+                        <div class="game-card-foot">
+                            <span class="game-best">Rekord: <strong data-best-for="simonSays">0</strong></span>
+                            <button type="button" class="play-game-btn" onclick="openArcadeGame('simonSays')">
+                                <span class="material-symbols-outlined">play_arrow</span> Igraj
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- ARCADE MODAL DIALOG -->
+            <dialog id="arcade-modal" class="arcade-modal" aria-labelledby="arcade-modal-title">
+                <div class="arcade-modal-inner">
+                    <header class="arcade-modal-header">
+                        <div class="arcade-modal-title-wrap">
+                            <span id="arcade-modal-icon" class="arcade-modal-icon">🎮</span>
+                            <div>
+                                <h3 id="arcade-modal-title">Mini-Igra</h3>
+                                <p id="arcade-modal-subtitle" class="arcade-modal-subtitle"></p>
+                            </div>
+                        </div>
+                        <div class="arcade-modal-stats">
+                            <span class="modal-stat-pill">Rezultat: <strong id="arcade-live-score">0</strong></span>
+                            <span class="modal-stat-pill">Rekord: <strong id="arcade-best-score">0</strong></span>
+                            <button
+                                type="button"
+                                id="arcade-close-btn"
+                                class="arcade-close-btn"
+                                aria-label="Zatvori igru"
+                            >
+                                <span class="material-symbols-outlined">close</span>
+                            </button>
+                        </div>
+                    </header>
+
+                    <div id="arcade-stage" class="arcade-stage"></div>
+
+                    <footer class="arcade-modal-footer">
+                        <span id="arcade-status-msg" class="arcade-status-msg">Spremni za igru!</span>
+                        <button type="button" id="arcade-restart-btn" class="play-game-btn">
+                            <span class="material-symbols-outlined">replay</span> Nova Igra
+                        </button>
+                    </footer>
+                </div>
+            </dialog>
+
             <!-- QUOTE CAROUSEL ("MISLI IZ SJENKE") -->
             <section id="quote-carousel-section" class="carousel-section scroll-reveal">
                 <div class="carousel-card">
@@ -1801,6 +2453,15 @@
 
                     <span class="fame-kicker">Hollywood Walk of Fame • Zvijezda #2788</span>
 
+                    <!-- Local Walk of Fame Star Ceremony Photo -->
+                    <div class="fame-photo-frame">
+                        <img
+                            src="images/walk_of_fame.jpg"
+                            alt="Tim Burton uz svoju zvijezdu #2788 na Hollywood Walk of Fame"
+                            
+                        />
+                    </div>
+
                     <blockquote class="fame-quote">
                         <p class="hover-chromatic" data-i18n="fameQuote">
                             „Filmski stvaralac Tim Burton dobio je 2788. zvijezdu na holivudskoj Stazi slavnih 3.
@@ -1846,6 +2507,30 @@
                     </a>
                 </div>
             </section>
+
+            <!-- #58 Graveyard Parallax Silhouette & #80 Cursor-Reactive Peeking Eyes Above Footer -->
+            <div class="graveyard-silhouette" aria-hidden="true">
+                <svg viewBox="0 0 1440 75" preserveAspectRatio="none">
+                    <path
+                        d="M0,75 L0,52 L45,50 L48,26 Q60,16 72,26 L75,50 L140,54 L145,30 L165,30 L168,54 L260,48 L260,18 L250,18 L250,10 L260,10 L260,2 L268,2 L268,10 L278,10 L278,18 L268,18 L268,48 L390,55 L395,28 Q412,14 430,28 L434,55 L560,50 L565,22 L595,22 L600,50 L740,54 L748,26 Q765,12 782,26 L788,54 L930,49 L935,20 L958,20 L962,49 L1110,54 L1118,24 Q1135,12 1152,24 L1158,54 L1290,50 L1295,28 L1318,28 L1322,50 L1440,54 L1440,75 Z"
+                        fill="#08050d"
+                    />
+                </svg>
+                <div class="footer-peeking-eyes">
+                    <div class="staring-eyes footer-eye-pair animate-eye-blink">
+                        <div class="eye"><div class="pupil"></div></div>
+                        <div class="eye"><div class="pupil"></div></div>
+                    </div>
+                    <div class="staring-eyes footer-eye-pair animate-eye-blink" style="animation-delay: 1.8s">
+                        <div class="eye"><div class="pupil"></div></div>
+                        <div class="eye"><div class="pupil"></div></div>
+                    </div>
+                    <div class="staring-eyes footer-eye-pair animate-eye-blink" style="animation-delay: 3.1s">
+                        <div class="eye"><div class="pupil"></div></div>
+                        <div class="eye"><div class="pupil"></div></div>
+                    </div>
+                </div>
+            </div>
 
             <!-- FOOTER -->
             <footer class="site-footer">
