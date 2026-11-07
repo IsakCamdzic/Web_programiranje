@@ -5431,3 +5431,431 @@ body.sketch-filter-active img {
         filter: none !important;
     }
 }
+
+/* =========================================================
+   THE WATCHER — ONE-TIME JUMPSCARE SEQUENCE STYLES
+   ========================================================= */
+
+/* Screen-reader only polite live region */
+.watcher-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Footer "Skip scares" toggle */
+.watcher-skip-scares-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--surface-low);
+    border: 1px solid rgba(167, 139, 124, 0.35);
+    font-family: "Space Mono", monospace;
+    font-size: 11px;
+    color: var(--on-surface-variant);
+    cursor: pointer;
+    user-select: none;
+    transition:
+        border-color 0.2s ease,
+        color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.watcher-skip-scares-toggle:hover {
+    border-color: var(--primary-container);
+    color: var(--primary);
+    background: var(--surface-high);
+}
+
+.watcher-skip-scares-toggle input[type="checkbox"] {
+    width: 14px;
+    height: 14px;
+    margin: 0;
+    accent-color: var(--primary-container);
+    cursor: pointer;
+}
+
+/* Visible bottom-right Skip button during sequence */
+.watcher-skip-container {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 10050;
+    pointer-events: auto;
+}
+
+.watcher-skip-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: rgba(15, 10, 23, 0.94);
+    border: 1px solid var(--primary-container);
+    box-shadow:
+        0 6px 20px rgba(0, 0, 0, 0.9),
+        0 0 14px rgba(255, 119, 0, 0.35);
+    color: var(--on-surface);
+    font-family: "Space Mono", monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition:
+        transform 0.18s ease,
+        background-color 0.18s ease,
+        border-color 0.18s ease;
+}
+
+.watcher-skip-btn .material-symbols-outlined {
+    font-size: 16px;
+    color: var(--primary-container);
+}
+
+.watcher-skip-btn:hover,
+.watcher-skip-btn:focus-visible {
+    background: var(--surface-highest);
+    border-color: var(--secondary-container);
+    transform: translateY(-2px);
+}
+
+/* Irregular Flashlight Flicker (slow < 2 Hz changes, safe < 3 flashes/sec) */
+@keyframes watcherFlashlightFlicker {
+    0% {
+        opacity: 0.82;
+        transform: scale(1);
+    }
+    18% {
+        opacity: 0.96;
+        transform: scale(0.68);
+    }
+    36% {
+        opacity: 0.74;
+        transform: scale(1.06);
+    }
+    54% {
+        opacity: 0.98;
+        transform: scale(0.56);
+    }
+    74% {
+        opacity: 0.8;
+        transform: scale(0.92);
+    }
+    88% {
+        opacity: 0.97;
+        transform: scale(0.62);
+    }
+    100% {
+        opacity: 0.85;
+        transform: scale(1);
+    }
+}
+
+/* Screen Shake (400ms on #main wrapper and face during scare) */
+@keyframes watcherScreenShake {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+    15% {
+        transform: translate3d(-14px, 9px, 0) rotate(-1.1deg);
+    }
+    30% {
+        transform: translate3d(13px, -10px, 0) rotate(1.2deg);
+    }
+    45% {
+        transform: translate3d(-12px, -7px, 0) rotate(-0.9deg);
+    }
+    60% {
+        transform: translate3d(11px, 8px, 0) rotate(0.8deg);
+    }
+    75% {
+        transform: translate3d(-8px, 5px, 0) rotate(-0.5deg);
+    }
+    90% {
+        transform: translate3d(5px, -4px, 0) rotate(0.3deg);
+    }
+}
+
+/* Dynamic overlay root injected only while sequence runs */
+.watcher-overlay-root {
+    position: fixed;
+    inset: 0;
+    z-index: 9990;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* Darkness & Flashlight Beam Veil (aligned 1:1 with viewport --mouse-x / --mouse-y) */
+.watcher-darkness-veil {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transform-origin: var(--mouse-x, 50vw) var(--mouse-y, 50vh);
+    box-shadow: 0 0 0 100vmax #010003;
+    background: radial-gradient(
+        circle 210px at var(--mouse-x, 50vw) var(--mouse-y, 50vh),
+        rgba(255, 119, 0, 0.06) 0%,
+        rgba(255, 36, 66, 0.12) 32%,
+        rgba(8, 4, 15, 0.92) 62%,
+        #010003 100%
+    );
+    transition:
+        opacity 0.4s ease,
+        transform 0.4s ease;
+}
+
+/* Total pitch-black layer when flashlight beam cuts out */
+.watcher-pitch-black {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: #010003;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+/* Single-frame red/white flash overlay (strictly capped <= 0.6 opacity) */
+.watcher-flash-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+        circle at var(--watcher-x, 50vw) var(--watcher-y, 50vh),
+        rgba(255, 250, 250, 0.98) 0%,
+        rgba(255, 38, 68, 0.92) 50%,
+        rgba(90, 0, 18, 0.95) 100%
+    );
+}
+
+.watcher-flash-overlay.watcher-flash-frame {
+    opacity: 0.58;
+}
+
+/* Extra staring eyes in dark corners */
+.watcher-eyes-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.watcher-extra-eyes {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    transform: scale(0.75);
+    transition:
+        opacity 0.75s ease,
+        transform 0.75s ease;
+}
+
+.watcher-extra-eyes .eye {
+    width: 20px;
+    height: 11px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fbbf24;
+    box-shadow:
+        0 0 14px rgba(255, 191, 36, 0.95),
+        0 0 28px rgba(255, 119, 0, 0.65);
+}
+
+.watcher-extra-eyes.eyes-tone-crimson .eye {
+    background: #ff2e4c;
+    box-shadow:
+        0 0 16px rgba(255, 46, 76, 0.98),
+        0 0 30px rgba(255, 0, 55, 0.7);
+}
+
+.watcher-extra-eyes.eyes-tone-ecto .eye {
+    background: #2ff801;
+    box-shadow:
+        0 0 16px rgba(47, 248, 1, 0.95),
+        0 0 28px rgba(47, 248, 1, 0.65);
+}
+
+.watcher-extra-eyes.eyes-tone-violet .eye {
+    background: #ccbeff;
+    box-shadow:
+        0 0 16px rgba(204, 190, 255, 0.95),
+        0 0 28px rgba(163, 149, 219, 0.7);
+}
+
+.watcher-extra-eyes .pupil {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #030106;
+    transition: transform 0.05s linear;
+}
+
+/* The Watcher SVG Face Container */
+.watcher-face-wrap {
+    position: absolute;
+    left: var(--watcher-x, 50vw);
+    top: var(--watcher-y, 50vh);
+    width: min(450px, 84vw);
+    height: min(550px, 84vh);
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.6);
+    filter: blur(0px) drop-shadow(0 0 38px rgba(255, 36, 66, 0.85)) drop-shadow(0 0 80px rgba(204, 190, 255, 0.45));
+    will-change: transform, opacity, filter;
+}
+
+.watcher-face-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+}
+
+/* State 1: Build-up (0 - 5s) */
+body.watcher-buildup .flashlight-overlay {
+    transform-origin: var(--mouse-x, 50vw) var(--mouse-y, 50vh);
+    animation: watcherFlashlightFlicker 2.1s ease-in-out infinite;
+}
+
+body.watcher-buildup .watcher-darkness-veil {
+    opacity: 0.88;
+    animation: watcherFlashlightFlicker 2.1s ease-in-out infinite;
+}
+
+body.watcher-buildup .watcher-extra-eyes {
+    opacity: 0.95;
+    transform: scale(1);
+}
+
+/* State 2: Blackout (5 - 6.5s) */
+body.watcher-blackout .watcher-darkness-veil {
+    opacity: 0.99;
+    transform: scale(0.48);
+}
+
+body.watcher-blackout .watcher-extra-eyes {
+    opacity: 0.45;
+}
+
+body.watcher-blackout.watcher-beam-out .watcher-pitch-black {
+    opacity: 0.995;
+}
+
+body.watcher-blackout.watcher-beam-out .watcher-extra-eyes {
+    opacity: 0.15;
+}
+
+/* State 3: Scare (6.5 - 7.2s) — scales from 0.6 to 1.4 in 130ms (< 150ms) */
+body.watcher-scare #main,
+body.watcher-scare .watcher-face-svg {
+    animation: watcherScreenShake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) 1;
+}
+
+body.watcher-scare .watcher-darkness-veil {
+    opacity: 0.72;
+    transform: scale(1.1);
+}
+
+body.watcher-scare .watcher-pitch-black {
+    opacity: 0;
+}
+
+body.watcher-scare .watcher-extra-eyes {
+    opacity: 1;
+    transform: scale(1.22);
+}
+
+body.watcher-scare .watcher-face-wrap {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.4);
+    filter: blur(0px) drop-shadow(0 0 46px rgba(255, 36, 66, 0.95)) drop-shadow(0 0 90px rgba(255, 255, 255, 0.55));
+    transition:
+        transform 0.13s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.08s ease-out;
+}
+
+/* State 4: Release (7.2 - 9s) — face dissolves via blur/opacity to nothing */
+body.watcher-release .watcher-darkness-veil,
+body.watcher-release .watcher-pitch-black {
+    opacity: 0;
+    transition: opacity 1.45s ease;
+}
+
+body.watcher-release .watcher-extra-eyes {
+    opacity: 0;
+    transform: scale(0.7);
+    transition:
+        opacity 1.25s ease,
+        transform 1.25s ease;
+}
+
+body.watcher-release .watcher-face-wrap {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.56);
+    filter: blur(22px) drop-shadow(0 0 36px rgba(204, 190, 255, 0.35));
+    transition:
+        opacity 1.55s ease,
+        transform 1.55s ease,
+        filter 1.55s ease;
+}
+
+/* Ensure Relic Toast is visible regardless of scroll position when Watcher triggers it */
+#relic-toast.watcher-toast-floating {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9970;
+    margin: 0;
+    width: min(520px, calc(100vw - 32px));
+    animation: none;
+    pointer-events: none;
+}
+
+/* Reduced Motion overrides for The Watcher: gentle fade, no shake, no rapid scale, no flicker */
+@media (prefers-reduced-motion: reduce) {
+    body.watcher-buildup .flashlight-overlay,
+    body.watcher-buildup .watcher-darkness-veil,
+    body.watcher-scare #main {
+        animation: none !important;
+    }
+
+    .watcher-darkness-veil,
+    .watcher-pitch-black,
+    .watcher-extra-eyes,
+    .watcher-face-wrap {
+        transition-duration: 0.45s !important;
+    }
+
+    body.watcher-scare .watcher-face-wrap {
+        animation: none !important;
+        opacity: 0.92;
+        transform: translate(-50%, -50%) scale(1) !important;
+        filter: drop-shadow(0 0 18px rgba(204, 190, 255, 0.45));
+    }
+
+    body.watcher-release .watcher-face-wrap {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1) !important;
+        filter: blur(8px);
+        transition-duration: 0.9s !important;
+    }
+
+    .watcher-flash-overlay {
+        display: none !important;
+    }
+}
+

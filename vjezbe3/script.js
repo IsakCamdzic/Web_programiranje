@@ -3222,3 +3222,876 @@ function startSimonSaysGame(stage) {
         alive = false;
     };
 }
+
+// ============================================================================
+// PART 3: "THE WATCHER" — ONE-TIME JUMPSCARE SEQUENCE (STATE MACHINE)
+// ============================================================================
+(function initTheWatcher() {
+    const SESSION_KEY = "watcherSeen";
+    const SESSION_MIGRATION_KEY = "watcherV2Ready";
+    const NO_SCARES_KEY = "noScares";
+
+    // Clear any stale session flag from earlier partial runs once so reloading works immediately
+    try {
+        if (!sessionStorage.getItem(SESSION_MIGRATION_KEY)) {
+            sessionStorage.removeItem(SESSION_KEY);
+            sessionStorage.setItem(SESSION_MIGRATION_KEY, "1");
+        }
+    } catch (_) {}
+
+    const CORNER_EYE_POSITIONS = [
+        { top: "14%", left: "7%", tone: "eyes-tone-amber", delay: "0.05s" },
+        { top: "23%", left: "14%", tone: "eyes-tone-crimson", delay: "0.25s" },
+        { top: "15%", right: "8%", tone: "eyes-tone-violet", delay: "0.15s" },
+        { top: "24%", right: "15%", tone: "eyes-tone-ecto", delay: "0.4s" },
+        { bottom: "16%", left: "8%", tone: "eyes-tone-ecto", delay: "0.35s" },
+        { bottom: "26%", left: "15%", tone: "eyes-tone-violet", delay: "0.55s" },
+        { bottom: "17%", right: "9%", tone: "eyes-tone-crimson", delay: "0.2s" },
+        { bottom: "27%", right: "16%", tone: "eyes-tone-amber", delay: "0.5s" }
+    ];
+
+    const WATCHER_FACE_SVG = `
+        <svg class="watcher-face-svg" viewBox="0 0 260 320" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+                <radialGradient id="watcherFaceGrad" cx="50%" cy="40%" r="58%">
+                    <stop offset="0%" stop-color="#fbf9ff" />
+                    <stop offset="52%" stop-color="#ded6ea" />
+                    <stop offset="84%" stop-color="#8b7ba1" />
+                    <stop offset="100%" stop-color="#1a1125" stop-opacity="0.95" />
+                </radialGradient>
+                <radialGradient id="watcherSocketGrad" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#000000" />
+                    <stop offset="76%" stop-color="#08030f" />
+                    <stop offset="100%" stop-color="#2c123d" />
+                </radialGradient>
+            </defs>
+            <!-- Outer spectral shockwave halo -->
+            <ellipse cx="130" cy="158" rx="118" ry="148" fill="url(#watcherFaceGrad)" opacity="0.28" />
+            <!-- Gaunt elongated Burtonesque cranium & stretched jaw -->
+            <path
+                d="M130 14 C68 14 34 60 40 124 C44 168 62 198 72 242 C80 280 100 306 130 308 C160 306 180 280 188 242 C198 198 216 168 220 124 C226 60 192 14 130 14 Z"
+                fill="url(#watcherFaceGrad)"
+                stroke="#0f0818"
+                stroke-width="4"
+            />
+            <!-- Sunken cheekbone & brow charcoal contour lines -->
+            <path
+                d="M48 140 Q74 168 78 216 M212 140 Q186 168 182 216 M78 34 Q130 50 182 34 M88 48 Q130 60 172 48"
+                stroke="#2d1f3d"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                opacity="0.82"
+            />
+            <!-- Stitched forehead & cheek scars -->
+            <path d="M96 24 L114 66 M90 34 L104 29 M95 45 L109 40 M100 56 L114 51" stroke="#361e42" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M52 176 L80 192 M60 173 L55 186 M70 179 L65 192" stroke="#361e42" stroke-width="2" stroke-linecap="round" />
+            <path d="M208 176 L180 192 M200 173 L205 186 M190 179 L195 192" stroke="#361e42" stroke-width="2" stroke-linecap="round" />
+            <!-- Left Huge Hollow Eye Socket -->
+            <ellipse cx="88" cy="114" rx="37" ry="43" transform="rotate(-8 88 114)" fill="url(#watcherSocketGrad)" stroke="#12091c" stroke-width="3.5" />
+            <ellipse cx="88" cy="114" rx="43" ry="49" transform="rotate(-8 88 114)" stroke="#4c285c" stroke-width="1.8" stroke-dasharray="5 3" opacity="0.85" />
+            <circle cx="90" cy="116" r="6.5" fill="#ff1e42" />
+            <circle cx="90" cy="116" r="2.6" fill="#ffffff" />
+            <!-- Right Huge Hollow Eye Socket -->
+            <ellipse cx="172" cy="114" rx="38" ry="44" transform="rotate(8 172 114)" fill="url(#watcherSocketGrad)" stroke="#12091c" stroke-width="3.5" />
+            <ellipse cx="172" cy="114" rx="44" ry="50" transform="rotate(8 172 114)" stroke="#4c285c" stroke-width="1.8" stroke-dasharray="5 3" opacity="0.85" />
+            <circle cx="170" cy="116" r="6.5" fill="#ff1e42" />
+            <circle cx="170" cy="116" r="2.6" fill="#ffffff" />
+            <!-- Crooked skeletal nasal cavity -->
+            <path d="M130 122 L120 164 L130 171 L140 164 Z" fill="#0b0512" stroke="#3e2c4f" stroke-width="1.8" />
+            <!-- Stretched vertical screaming/grinning mouth -->
+            <path
+                d="M78 196 C92 172 168 172 182 196 C192 232 172 288 130 294 C88 288 68 232 78 196 Z"
+                fill="#030106"
+                stroke="#180c24"
+                stroke-width="3.8"
+            />
+            <!-- Inner abyssal crimson glow -->
+            <ellipse cx="130" cy="240" rx="32" ry="38" fill="#ff1e42" opacity="0.18" />
+            <!-- Long jagged top & bottom needle teeth -->
+            <path
+                d="M88 192 L93 230 M101 185 L104 240 M115 181 L117 248 M130 180 L130 252 M145 181 L143 248 M159 185 L156 240 M172 192 L167 230"
+                stroke="#f2ecf9"
+                stroke-width="2.6"
+                stroke-linecap="round"
+                opacity="0.94"
+            />
+            <path
+                d="M94 268 L97 234 M108 279 L110 238 M122 286 L123 242 M138 286 L137 242 M152 279 L150 238 M166 268 L163 234"
+                stroke="#dfd5ec"
+                stroke-width="2.3"
+                stroke-linecap="round"
+                opacity="0.88"
+            />
+        </svg>
+    `;
+
+    let pointerX = typeof window !== "undefined" ? window.innerWidth * 0.5 : 640;
+    let pointerY = typeof window !== "undefined" ? window.innerHeight * 0.45 : 360;
+
+    function updatePointerCoords(x, y) {
+        if (typeof x === "number" && !Number.isNaN(x)) pointerX = x;
+        if (typeof y === "number" && !Number.isNaN(y)) pointerY = y;
+    }
+
+    window.addEventListener(
+        "pointermove",
+        e => {
+            updatePointerCoords(e.clientX, e.clientY);
+        },
+        { passive: true }
+    );
+
+    window.addEventListener(
+        "touchstart",
+        e => {
+            if (e.touches && e.touches.length > 0) {
+                updatePointerCoords(e.touches[0].clientX, e.touches[0].clientY);
+            }
+        },
+        { passive: true }
+    );
+
+    window.addEventListener(
+        "touchmove",
+        e => {
+            if (e.touches && e.touches.length > 0) {
+                updatePointerCoords(e.touches[0].clientX, e.touches[0].clientY);
+            }
+        },
+        { passive: true }
+    );
+
+    function isNoScaresEnabled() {
+        try {
+            return localStorage.getItem(NO_SCARES_KEY) === "true";
+        } catch (_) {
+            return false;
+        }
+    }
+
+    function setNoScaresEnabled(enabled) {
+        try {
+            if (enabled) {
+                localStorage.setItem(NO_SCARES_KEY, "true");
+            } else {
+                localStorage.removeItem(NO_SCARES_KEY);
+            }
+        } catch (_) {}
+    }
+
+    function hasSeenWatcher() {
+        try {
+            return sessionStorage.getItem(SESSION_KEY) === "true";
+        } catch (_) {
+            return false;
+        }
+    }
+
+    function markWatcherSeen() {
+        try {
+            sessionStorage.setItem(SESSION_KEY, "true");
+        } catch (_) {}
+    }
+
+    function isUrlForceWatcherNow() {
+        try {
+            const params = new URLSearchParams(window.location.search);
+            return params.get("watcher") === "now";
+        } catch (_) {
+            return false;
+        }
+    }
+
+    function isOverlayOrToastBlocking() {
+        const gate = document.getElementById("curse-gate");
+        if (gate && !gate.classList.contains("gate-open")) return true;
+
+        const menuCheckbox = document.getElementById("menuCheckbox");
+        if (menuCheckbox && menuCheckbox.checked) return true;
+
+        const relicToast = document.getElementById("relic-toast");
+        if (relicToast && !relicToast.classList.contains("hidden")) return true;
+
+        const arcadeModal = document.getElementById("arcade-modal");
+        if (arcadeModal && (arcadeModal.open || arcadeModal.hasAttribute("open"))) return true;
+
+        return false;
+    }
+
+    const watcherMachine = {
+        state: "idle",
+        timers: [],
+        rafs: [],
+        audioNodes: [],
+        overlayRoot: null,
+        extraPupils: [],
+        flashEl: null,
+        savedMusicVolume: 0.45,
+        musicFadeRaf: null,
+        toastTimer: null,
+        gestureArmed: false,
+
+        addTimer(fn, delayMs) {
+            const id = setTimeout(() => {
+                const idx = this.timers.indexOf(id);
+                if (idx !== -1) this.timers.splice(idx, 1);
+                fn();
+            }, delayMs);
+            this.timers.push(id);
+            return id;
+        },
+
+        addRaf(fn) {
+            const id = requestAnimationFrame(ts => {
+                const idx = this.rafs.indexOf(id);
+                if (idx !== -1) this.rafs.splice(idx, 1);
+                fn(ts);
+            });
+            this.rafs.push(id);
+            return id;
+        },
+
+        trackAudioNode(node) {
+            if (node) this.audioNodes.push(node);
+            return node;
+        },
+
+        stopWatcherAudio() {
+            while (this.audioNodes.length > 0) {
+                const node = this.audioNodes.pop();
+                try {
+                    if (typeof node.stop === "function") node.stop();
+                } catch (_) {}
+                try {
+                    if (typeof node.disconnect === "function") node.disconnect();
+                } catch (_) {}
+            }
+        },
+
+        fadeBgMusic(targetVol, durationMs) {
+            const audio = document.getElementById("bg-music");
+            const checkbox = document.getElementById("audioCheckbox");
+            if (!audio) return;
+
+            if (this.musicFadeRaf) {
+                cancelAnimationFrame(this.musicFadeRaf);
+                this.musicFadeRaf = null;
+            }
+
+            const isMuted = checkbox ? checkbox.checked : false;
+            if (isMuted && targetVol > 0) {
+                audio.volume = targetVol;
+                return;
+            }
+
+            const startVol = audio.volume;
+            const startTime = performance.now();
+
+            const step = now => {
+                const t = Math.min(1, (now - startTime) / Math.max(1, durationMs));
+                const nextVol = startVol + (targetVol - startVol) * t;
+                audio.volume = Math.max(0, Math.min(1, nextVol));
+                if (t < 1) {
+                    this.musicFadeRaf = requestAnimationFrame(step);
+                } else {
+                    this.musicFadeRaf = null;
+                }
+            };
+            this.musicFadeRaf = requestAnimationFrame(step);
+        },
+
+        playHeartbeatThump(freqStart, freqEnd, gainPeak, durationSec) {
+            try {
+                const ctx = getAudioContext();
+                const now = ctx.currentTime;
+                const osc = this.trackAudioNode(ctx.createOscillator());
+                const overtone = this.trackAudioNode(ctx.createOscillator());
+                const filter = this.trackAudioNode(ctx.createBiquadFilter());
+                const gain = this.trackAudioNode(ctx.createGain());
+
+                osc.type = "sine";
+                osc.frequency.setValueAtTime(freqStart, now);
+                osc.frequency.exponentialRampToValueAtTime(freqEnd, now + durationSec);
+
+                overtone.type = "triangle";
+                overtone.frequency.setValueAtTime(freqStart * 1.45, now);
+                overtone.frequency.exponentialRampToValueAtTime(freqEnd * 1.25, now + durationSec);
+
+                filter.type = "lowpass";
+                filter.frequency.setValueAtTime(190, now);
+
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.linearRampToValueAtTime(gainPeak, now + 0.016);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+
+                osc.connect(filter);
+                overtone.connect(filter);
+                filter.connect(gain);
+                gain.connect(ctx.destination);
+
+                osc.start(now);
+                overtone.start(now);
+                osc.stop(now + durationSec + 0.02);
+                overtone.stop(now + durationSec + 0.02);
+            } catch (_) {
+                // Visuals continue silently if AudioContext is blocked
+            }
+        },
+
+        startHeartbeatLoop() {
+            const buildupStart = performance.now();
+            const buildupDuration = 5000;
+
+            const scheduleBeat = () => {
+                if (this.state !== "buildup") return;
+                const elapsed = performance.now() - buildupStart;
+                if (elapsed >= buildupDuration) return;
+
+                const progress = Math.min(1, Math.max(0, elapsed / buildupDuration));
+                // Speed up from 60 BPM (1000ms) to 120 BPM (500ms)
+                const bpm = 60 + 60 * progress;
+                const intervalMs = 60000 / bpm;
+                const lubDubGapMs = Math.round(intervalMs * 0.24);
+
+                const peak = prefersReducedMotion.matches ? 0.1 : 0.24;
+                this.playHeartbeatThump(92, 44, peak, 0.13);
+                this.addTimer(() => {
+                    if (this.state !== "buildup") return;
+                    this.playHeartbeatThump(76, 38, peak * 0.82, 0.15);
+                }, lubDubGapMs);
+
+                this.addTimer(scheduleBeat, intervalMs);
+            };
+
+            scheduleBeat();
+        },
+
+        playBlackoutWhisper() {
+            try {
+                const ctx = getAudioContext();
+                const now = ctx.currentTime;
+                const duration = 1.4;
+                const sampleRate = ctx.sampleRate;
+                const frameCount = Math.floor(sampleRate * duration);
+                const buffer = ctx.createBuffer(1, frameCount, sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < frameCount; i++) {
+                    data[i] = Math.random() * 2 - 1;
+                }
+
+                const noise = this.trackAudioNode(ctx.createBufferSource());
+                noise.buffer = buffer;
+
+                const filter = this.trackAudioNode(ctx.createBiquadFilter());
+                filter.type = "bandpass";
+                filter.Q.setValueAtTime(4.2, now);
+                filter.frequency.setValueAtTime(680, now);
+                filter.frequency.exponentialRampToValueAtTime(1520, now + 0.65);
+                filter.frequency.exponentialRampToValueAtTime(520, now + duration);
+
+                const gain = this.trackAudioNode(ctx.createGain());
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.linearRampToValueAtTime(0.08, now + 0.25);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+                noise.connect(filter);
+                filter.connect(gain);
+                gain.connect(ctx.destination);
+
+                noise.start(now);
+                noise.stop(now + duration + 0.02);
+            } catch (_) {}
+        },
+
+        playScareSting() {
+            try {
+                const ctx = getAudioContext();
+                const now = ctx.currentTime;
+                const duration = 0.64;
+                // Strictly cap master gain at 0.35 (or 0.12 for reduced-motion users)
+                const maxMasterGain = prefersReducedMotion.matches ? 0.12 : 0.35;
+
+                const masterGain = this.trackAudioNode(ctx.createGain());
+                masterGain.gain.setValueAtTime(0.0001, now);
+                masterGain.gain.linearRampToValueAtTime(maxMasterGain, now + 0.008);
+                masterGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+                masterGain.connect(ctx.destination);
+
+                // Detuned sawtooth cluster
+                const clusterFreqs = [110.0, 116.54, 155.56, 233.08, 311.13, 466.16, 622.25];
+                const detunes = [-35, -18, -7, 8, 19, 31, 44];
+
+                clusterFreqs.forEach((freq, idx) => {
+                    const osc = this.trackAudioNode(ctx.createOscillator());
+                    const voiceGain = this.trackAudioNode(ctx.createGain());
+
+                    osc.type = "sawtooth";
+                    osc.frequency.setValueAtTime(freq, now);
+                    osc.frequency.exponentialRampToValueAtTime(freq * 0.89, now + duration);
+                    osc.detune.setValueAtTime(detunes[idx] || 0, now);
+
+                    voiceGain.gain.setValueAtTime(0.14, now);
+                    osc.connect(voiceGain);
+                    voiceGain.connect(masterGain);
+
+                    osc.start(now);
+                    osc.stop(now + duration + 0.02);
+                });
+
+                // White-noise burst
+                const frameCount = Math.floor(ctx.sampleRate * duration);
+                const noiseBuffer = ctx.createBuffer(1, frameCount, ctx.sampleRate);
+                const output = noiseBuffer.getChannelData(0);
+                for (let i = 0; i < frameCount; i++) {
+                    output[i] = Math.random() * 2 - 1;
+                }
+
+                const noise = this.trackAudioNode(ctx.createBufferSource());
+                noise.buffer = noiseBuffer;
+
+                const noiseFilter = this.trackAudioNode(ctx.createBiquadFilter());
+                noiseFilter.type = "bandpass";
+                noiseFilter.frequency.setValueAtTime(1750, now);
+                noiseFilter.Q.setValueAtTime(1.1, now);
+
+                const noiseGain = this.trackAudioNode(ctx.createGain());
+                noiseGain.gain.setValueAtTime(0.32, now);
+                noiseGain.gain.exponentialRampToValueAtTime(0.01, now + duration * 0.85);
+
+                noise.connect(noiseFilter);
+                noiseFilter.connect(noiseGain);
+                noiseGain.connect(masterGain);
+
+                noise.start(now);
+                noise.stop(now + duration + 0.02);
+            } catch (_) {}
+        },
+
+        buildOverlayDOM() {
+            if (this.overlayRoot) {
+                this.overlayRoot.remove();
+            }
+
+            const root = document.createElement("div");
+            root.className = "watcher-overlay-root";
+            root.setAttribute("aria-hidden", "true");
+
+            const darknessVeil = document.createElement("div");
+            darknessVeil.className = "watcher-darkness-veil";
+
+            const pitchBlack = document.createElement("div");
+            pitchBlack.className = "watcher-pitch-black";
+
+            const eyesLayer = document.createElement("div");
+            eyesLayer.className = "watcher-eyes-layer";
+
+            this.extraPupils = [];
+            CORNER_EYE_POSITIONS.forEach(pos => {
+                const pair = document.createElement("div");
+                pair.className = `watcher-extra-eyes ${pos.tone}`;
+                if (pos.top) pair.style.top = pos.top;
+                if (pos.bottom) pair.style.bottom = pos.bottom;
+                if (pos.left) pair.style.left = pos.left;
+                if (pos.right) pair.style.right = pos.right;
+                pair.style.transitionDelay = pos.delay;
+
+                for (let i = 0; i < 2; i++) {
+                    const eye = document.createElement("div");
+                    eye.className = "eye";
+                    const pupil = document.createElement("div");
+                    pupil.className = "pupil";
+                    eye.appendChild(pupil);
+                    pair.appendChild(eye);
+                    this.extraPupils.push(pupil);
+                }
+                eyesLayer.appendChild(pair);
+            });
+
+            const flashEl = document.createElement("div");
+            flashEl.className = "watcher-flash-overlay";
+            this.flashEl = flashEl;
+
+            const faceWrap = document.createElement("div");
+            faceWrap.className = "watcher-face-wrap";
+            faceWrap.innerHTML = WATCHER_FACE_SVG;
+
+            root.append(darknessVeil, pitchBlack, eyesLayer, flashEl, faceWrap);
+            document.body.appendChild(root);
+            this.overlayRoot = root;
+        },
+
+        startEyesTrackingLoop() {
+            const trackStep = () => {
+                if (
+                    this.state !== "buildup" &&
+                    this.state !== "blackout" &&
+                    this.state !== "scare"
+                ) {
+                    return;
+                }
+
+                if (!prefersReducedMotion.matches && this.extraPupils.length > 0) {
+                    this.extraPupils.forEach(pupil => {
+                        const eye = pupil.parentElement;
+                        if (!eye) return;
+                        const rect = eye.getBoundingClientRect();
+                        const cx = rect.left + rect.width * 0.5;
+                        const cy = rect.top + rect.height * 0.5;
+                        const angle = Math.atan2(pointerY - cy, pointerX - cx);
+                        const dx = Math.cos(angle) * 3.8;
+                        const dy = Math.sin(angle) * 2.4;
+                        pupil.style.transform = `translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px)`;
+                    });
+                }
+
+                this.addRaf(trackStep);
+            };
+
+            this.addRaf(trackStep);
+        },
+
+        updateFacePositionAtCursor() {
+            const w = window.innerWidth || 1280;
+            const h = window.innerHeight || 720;
+            const clampedX = Math.max(160, Math.min(w - 160, pointerX));
+            const clampedY = Math.max(180, Math.min(h - 180, pointerY));
+            document.documentElement.style.setProperty("--watcher-x", `${clampedX.toFixed(0)}px`);
+            document.documentElement.style.setProperty("--watcher-y", `${clampedY.toFixed(0)}px`);
+        },
+
+        // STATE 0: idle
+        idle() {
+            this.state = "idle";
+            if (isNoScaresEnabled()) return;
+            if (!isUrlForceWatcherNow() && hasSeenWatcher()) return;
+
+            const onFirstGesture = e => {
+                if (e && e.target && e.target.closest && e.target.closest(".watcher-skip-scares-toggle")) {
+                    return;
+                }
+                if (e && e.target && e.target.closest && e.target.closest("#btn-summon-watcher")) {
+                    return;
+                }
+                window.removeEventListener("click", onFirstGesture);
+                window.removeEventListener("keydown", onFirstGesture);
+                window.removeEventListener("touchstart", onFirstGesture);
+                this.gestureArmed = true;
+                this.armed(isUrlForceWatcherNow());
+            };
+
+            window.addEventListener("click", onFirstGesture, { passive: true });
+            window.addEventListener("keydown", onFirstGesture, { passive: true });
+            window.addEventListener("touchstart", onFirstGesture, { passive: true });
+        },
+
+        // STATE 1: armed (10-14s randomized timer, or immediate for ?watcher=now)
+        armed(immediate = false) {
+            if (isNoScaresEnabled()) {
+                this.state = "done";
+                return;
+            }
+            if (!immediate && hasSeenWatcher()) {
+                this.state = "done";
+                return;
+            }
+
+            this.state = "armed";
+            const delayMs = immediate ? 120 : Math.round(10000 + Math.random() * 4000);
+
+            const checkAndStart = () => {
+                if (this.state !== "armed") return;
+                if (isNoScaresEnabled()) {
+                    this.cleanup(true);
+                    return;
+                }
+                if (isOverlayOrToastBlocking()) {
+                    // Postpone by 3 seconds and retry
+                    this.addTimer(checkAndStart, 3000);
+                    return;
+                }
+                this.buildup();
+            };
+
+            this.addTimer(checkAndStart, delayMs);
+        },
+
+        // STATE 2: buildup (0 - 5s)
+        buildup() {
+            if (isNoScaresEnabled()) {
+                this.cleanup(true);
+                return;
+            }
+
+            this.state = "buildup";
+
+            const audio = document.getElementById("bg-music");
+            if (audio) {
+                this.savedMusicVolume = audio.volume > 0 ? audio.volume : 0.45;
+                this.fadeBgMusic(0, 1000);
+            }
+
+            const liveRegion = document.getElementById("watcher-aria-live");
+            if (liveRegion) {
+                liveRegion.textContent = "A short scary animation is about to play";
+            }
+
+            const skipContainer = document.getElementById("watcher-skip-container");
+            if (skipContainer) {
+                skipContainer.classList.remove("hidden");
+            }
+
+            this.buildOverlayDOM();
+            // Trigger reflow so corner eyes transition in smoothly
+            void this.overlayRoot.offsetWidth;
+
+            document.body.classList.remove(
+                "watcher-blackout",
+                "watcher-beam-out",
+                "watcher-scare",
+                "watcher-release"
+            );
+            document.body.classList.add("watcher-buildup");
+
+            this.startEyesTrackingLoop();
+            this.startHeartbeatLoop();
+
+            this.addTimer(() => {
+                if (this.state === "buildup") {
+                    this.blackout();
+                }
+            }, 5000);
+        },
+
+        // STATE 3: blackout (5 - 6.5s)
+        blackout() {
+            if (this.state !== "buildup") return;
+            this.state = "blackout";
+
+            document.body.classList.remove("watcher-buildup");
+            document.body.classList.add("watcher-blackout");
+
+            // Dissonant low creaking organ chord + faint filtered-noise whisper
+            if (typeof playGothicOrganChord === "function") {
+                try {
+                    playGothicOrganChord([98, 103.83, 146.83], 1.5);
+                } catch (_) {}
+            }
+            this.playBlackoutWhisper();
+
+            // Cut out the flashlight beam completely halfway through blackout
+            this.addTimer(() => {
+                if (this.state === "blackout") {
+                    document.body.classList.add("watcher-beam-out");
+                }
+            }, 820);
+
+            this.addTimer(() => {
+                if (this.state === "blackout") {
+                    this.scare();
+                }
+            }, 1500);
+        },
+
+        // STATE 4: scare (6.5 - 7.2s)
+        scare() {
+            if (this.state !== "blackout") return;
+            this.state = "scare";
+            markWatcherSeen();
+
+            this.updateFacePositionAtCursor();
+
+            document.body.classList.remove("watcher-blackout", "watcher-beam-out");
+            document.body.classList.add("watcher-scare");
+
+            this.playScareSting();
+
+            // Single-frame red/white flash overlay (<= 0.6 opacity, skipped for reduced motion)
+            if (!prefersReducedMotion.matches && this.flashEl) {
+                this.flashEl.classList.add("watcher-flash-frame");
+                this.addRaf(() => {
+                    this.addRaf(() => {
+                        if (this.flashEl) {
+                            this.flashEl.classList.remove("watcher-flash-frame");
+                        }
+                    });
+                });
+            }
+
+            this.addTimer(() => {
+                if (this.state === "scare") {
+                    this.release();
+                }
+            }, 700);
+        },
+
+        // STATE 5: release (7.2 - 9s)
+        release() {
+            if (this.state !== "scare") return;
+            this.state = "release";
+
+            document.body.classList.remove("watcher-scare");
+            document.body.classList.add("watcher-release");
+
+            // Restore background music volume over 1.2s (respecting muted state)
+            this.fadeBgMusic(this.savedMusicVolume, 1200);
+
+            // Show relic toast "You were not alone..." for 4 seconds
+            const toast = document.getElementById("relic-toast");
+            const title = document.getElementById("relic-title");
+            const desc = document.getElementById("relic-desc");
+            if (toast && title && desc) {
+                title.textContent = "The Watcher";
+                desc.textContent = "You were not alone...";
+                toast.classList.remove("hidden");
+                toast.classList.add("watcher-toast-floating");
+
+                if (relicToastTimeout) {
+                    clearTimeout(relicToastTimeout);
+                }
+                if (this.toastTimer) {
+                    clearTimeout(this.toastTimer);
+                }
+                this.toastTimer = setTimeout(() => {
+                    toast.classList.add("hidden");
+                    toast.classList.remove("watcher-toast-floating");
+                    this.toastTimer = null;
+                }, 4000);
+                relicToastTimeout = this.toastTimer;
+            }
+
+            this.addTimer(() => {
+                if (this.state === "release") {
+                    this.done();
+                }
+            }, 1800);
+        },
+
+        // STATE 6: done
+        done() {
+            this.cleanup(false);
+            this.state = "done";
+        },
+
+        // Full cleanup on completion or abort
+        cleanup(isAbort = false) {
+            while (this.timers.length > 0) {
+                clearTimeout(this.timers.pop());
+            }
+            while (this.rafs.length > 0) {
+                cancelAnimationFrame(this.rafs.pop());
+            }
+            if (this.musicFadeRaf) {
+                cancelAnimationFrame(this.musicFadeRaf);
+                this.musicFadeRaf = null;
+            }
+
+            this.stopWatcherAudio();
+
+            document.body.classList.remove(
+                "watcher-buildup",
+                "watcher-blackout",
+                "watcher-beam-out",
+                "watcher-scare",
+                "watcher-release"
+            );
+
+            if (this.overlayRoot) {
+                this.overlayRoot.remove();
+                this.overlayRoot = null;
+            }
+            this.extraPupils = [];
+            this.flashEl = null;
+
+            const skipContainer = document.getElementById("watcher-skip-container");
+            if (skipContainer) {
+                skipContainer.classList.add("hidden");
+            }
+
+            const liveRegion = document.getElementById("watcher-aria-live");
+            if (liveRegion) {
+                liveRegion.textContent = "";
+            }
+
+            const audio = document.getElementById("bg-music");
+            const checkbox = document.getElementById("audioCheckbox");
+            if (audio) {
+                audio.volume = this.savedMusicVolume;
+                if (checkbox && checkbox.checked) {
+                    audio.pause();
+                }
+            }
+
+            if (isAbort) {
+                if (this.toastTimer) {
+                    clearTimeout(this.toastTimer);
+                    this.toastTimer = null;
+                }
+                const toast = document.getElementById("relic-toast");
+                if (toast && toast.classList.contains("watcher-toast-floating")) {
+                    toast.classList.add("hidden");
+                    toast.classList.remove("watcher-toast-floating");
+                }
+            }
+
+            this.state = "done";
+        }
+    };
+
+    function runWatcherNow() {
+        if (isNoScaresEnabled()) return;
+        watcherMachine.cleanup(true);
+        // Ensure Curse Gate does not block manual console/dev run
+        const gate = document.getElementById("curse-gate");
+        if (gate && !gate.classList.contains("gate-open")) {
+            gate.classList.add("gate-open");
+        }
+        watcherMachine.buildup();
+    }
+
+    function abortWatcher() {
+        watcherMachine.cleanup(true);
+    }
+
+    // Wire up footer "Skip scares" checkbox
+    const noScaresCheckbox = document.getElementById("watcher-no-scares");
+    if (noScaresCheckbox) {
+        noScaresCheckbox.checked = isNoScaresEnabled();
+        noScaresCheckbox.addEventListener("change", () => {
+            const enabled = noScaresCheckbox.checked;
+            setNoScaresEnabled(enabled);
+            if (enabled) {
+                abortWatcher();
+            }
+        });
+    }
+
+    // Wire up Skip button & Escape key abort
+    const skipBtn = document.getElementById("watcher-skip-btn");
+    if (skipBtn) {
+        skipBtn.addEventListener("click", () => {
+            abortWatcher();
+        });
+    }
+
+    window.addEventListener("keydown", e => {
+        if (
+            e.key === "Escape" &&
+            (watcherMachine.state === "buildup" ||
+                watcherMachine.state === "blackout" ||
+                watcherMachine.state === "scare" ||
+                watcherMachine.state === "release")
+        ) {
+            abortWatcher();
+        }
+    });
+
+    // Expose console testing API
+    window.__watcher = {
+        run: runWatcherNow,
+        abort: abortWatcher
+    };
+
+    // Initialize state machine in idle state
+    watcherMachine.idle();
+})();
+

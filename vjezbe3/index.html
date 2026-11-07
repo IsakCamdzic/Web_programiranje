@@ -550,6 +550,16 @@
                             <span class="material-symbols-outlined">piano</span>
                             <span data-i18n="gothicChordBtn">Gotski Akord</span>
                         </button>
+                        <button
+                            type="button"
+                            id="btn-summon-watcher"
+                            class="terror-btn btn-blood"
+                            onclick="if (window.__watcher) window.__watcher.run()"
+                            title="Pokreni sekvencu The Watcher odmah / Trigger jumpscare now"
+                        >
+                            <span class="material-symbols-outlined">visibility</span>
+                            <span>The Watcher</span>
+                        </button>
                     </div>
 
                     <!-- Film-Themed Mode Switcher (Changes CSS Variables & WebGL Shader Colors) -->
@@ -2551,8 +2561,25 @@
                         © <span id="footer-year">2026</span>
                         <span data-i18n="footerCopy">Ekspresionistička Odiseja. Sve gotske duše su dobrodošle.</span>
                     </div>
+                    <label
+                        class="watcher-skip-scares-toggle"
+                        for="watcher-no-scares"
+                        title="Isključi sekvencu iznenađenja (The Watcher) / Skip scares"
+                    >
+                        <input type="checkbox" id="watcher-no-scares" />
+                        <span>Skip scares</span>
+                    </label>
                 </div>
             </footer>
+        </div>
+
+        <!-- THE WATCHER: Accessible Live Announcement & Skip Button Container -->
+        <div id="watcher-aria-live" class="watcher-sr-only" aria-live="polite" aria-atomic="true"></div>
+        <div id="watcher-skip-container" class="watcher-skip-container hidden">
+            <button type="button" id="watcher-skip-btn" class="watcher-skip-btn">
+                <span class="material-symbols-outlined" aria-hidden="true">visibility_off</span>
+                <span>Skip (Esc)</span>
+            </button>
         </div>
 
         <script src="script.js"></script>
