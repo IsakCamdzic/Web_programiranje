@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="bs">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Studentski Kviz</title>
+        <!-- Povezivanje sa CSS fajlom -->
+        <!-- 
+        <link rel="stylesheet" href="style.css" /> -->
+    </head>
+    <body>
+        <!-- 3. Naslov i uvodni paragraf -->
+        <h1>K V I Z</h1>
+        <p class="uvod">Dobrodošli u studentski kviz! Testirajte svoje znanje o HTML-u i osnovama weba.</p>
+
+        <!-- 4. Forma sa pitanjima -->
+        <form>
+            <!-- Pitanje 1 (Radio button - jedan tačan odgovor) -->
+            <div class="pitanje">
+                <h3>1. Šta znači skraćenica HTML?</h3>
+                <label> <input type="radio" name="q1" value="a" /> HyperText Markup Language </label><br />
+                <label> <input type="radio" name="q1" value="b" /> HyperLinks and Text Markup Language </label><br />
+                <label> <input type="radio" name="q1" value="c" /> Home Tool Markup Language </label>
+            </div>
+
+            <!-- Pitanje 2 (Radio button - jedan tačan odgovor) -->
+            <div class="pitanje">
+                <h3>2. Koji se tag koristi za najveći naslov?</h3>
+                <label> <input type="radio" name="q2" value="h6" /> &lt;h6&gt; </label>
+                <label> <input type="radio" name="q2" value="h1" /> &lt;h1&gt; </label>
+                <label> <input type="radio" name="q2" value="head" /> &lt;head&gt; </label>
+            </div>
+
+            <!-- Pitanje 3 (Checkbox - više tačnih odgovora) -->
+            <div class="pitanje">
+                <h3>3. Koji od navedenih su HTML elementi za liste? (Označite sve tačne)</h3>
+                <label> <input type="checkbox" name="q3" value="ul" /> &lt;ul&gt; </label>
+                <label> <input type="checkbox" name="q3" value="li" /> &lt;li&gt; </label>
+                <label> <input type="checkbox" name="q3" value="ol" /> &lt;ol&gt; </label>
+                <label> <input type="checkbox" name="q3" value="list" /> &lt;list&gt; </label>
+            </div>
+
+            <!-- Pitanje 4 (Radio button - jedan tačan odgovor) -->
+            <div class="pitanje">
+                <h3>4. Koji atribut se koristi za otvaranje linka u novom prozoru?</h3>
+                <label> <input type="radio" name="q4" value="blank" /> target="_blank" </label>
+                <label> <input type="radio" name="q4" value="href" /> href </label>
+                <label> <input type="radio" name="q4" value="new" /> new </label>
+            </div>
+
+            <!-- Pitanje 5 (Checkbox - više tačnih odgovora) -->
+            <div class="pitanje">
+                <h3>5. Koje od navedenih su ispravne HTML oznake? (Označite sve tačne)</h3>
+                <label> <input type="checkbox" name="q5" value="p" /> &lt;p&gt; </label>
+                <label> <input type="checkbox" name="q5" value="a" /> &lt;a&gt; </label>
+                <label> <input type="checkbox" name="q5" value="div" /> &lt;div&gt; </label>
+                <label> <input type="checkbox" name="q5" value="bold" /> &lt;bold&gt; </label>
+            </div>
+
+            <!-- Pitanje 6 (Radio button - jedan tačan odgovor) -->
+            <div class="pitanje">
+                <h3>6. Koji se tag koristi za umetanje slike u HTML-u?</h3>
+                <label> <input type="radio" name="q6" value="img" /> &lt;img&gt; </label>
+                <label> <input type="radio" name="q6" value="image" /> &lt;image&gt; </label>
+                <label> <input type="radio" name="q6" value="pic" /> &lt;pic&gt; </label>
+            </div>
+
+            <!-- Pitanje 7 (Radio button - jedan tačan odgovor) -->
+            <div class="pitanje">
+                <h3>7. Šta znači skraćenica CSS?</h3>
+                <label> <input type="radio" name="q7" value="a" /> Cascading Style Sheets </label><br />
+                <label> <input type="radio" name="q7" value="b" /> Creative Style Sheets </label><br />
+                <label> <input type="radio" name="q7" value="c" /> Computer Style Sheets </label>
+            </div>
+
+            <!-- Pitanje 8 (Checkbox - više tačnih odgovora) -->
+            <div class="pitanje">
+                <h3>8. Koji atributi se obično koriste uz &lt;img&gt; tag? (Označite sve tačne)</h3>
+                <label> <input type="checkbox" name="q8" value="src" /> src </label>
+                <label> <input type="checkbox" name="q8" value="alt" /> alt </label>
+                <label> <input type="checkbox" name="q8" value="href" /> href </label>
+                <label> <input type="checkbox" name="q8" value="width" /> width </label>
+            </div>
+
+            <!-- Pitanje 9 (Radio button - jedan tačan odgovor) -->
+            <div class="pitanje">
+                <h3>9. Koji tag se koristi za prelazak u novi red bez kreiranja novog paragrafa?</h3>
+                <label> <input type="radio" name="q9" value="br" /> &lt;br&gt; </label>
+                <label> <input type="radio" name="q9" value="lb" /> &lt;lb&gt; </label>
+                <label> <input type="radio" name="q9" value="break" /> &lt;break&gt; </label>
+            </div>
+
+            <!-- Pitanje 10 (Radio button - jedan tačan odgovor) -->
+            <div class="pitanje">
+                <h3>10. Kako se u CSS-u selektuje element sa određenim ID-em (npr. id="zaglavlje")?</h3>
+                <label> <input type="radio" name="q10" value="hash" /> #zaglavlje </label>
+                <label> <input type="radio" name="q10" value="dot" /> .zaglavlje </label>
+                <label> <input type="radio" name="q10" value="star" /> *zaglavlje </label>
+            </div>
+
+            <!-- Pitanje 11 (Checkbox - više tačnih odgovora) -->
+            <div class="pitanje">
+                <h3>11. Koji od navedenih tagova su semantički HTML5 elementi? (Označite sve tačne)</h3>
+                <label> <input type="checkbox" name="q11" value="header" /> &lt;header&gt; </label>
+                <label> <input type="checkbox" name="q11" value="footer" /> &lt;footer&gt; </label>
+                <label> <input type="checkbox" name="q11" value="article" /> &lt;article&gt; </label>
+                <label> <input type="checkbox" name="q11" value="span" /> &lt;span&gt; </label>
+            </div>
+
+            <!-- Pitanje 12 (Radio button - jedan tačan odgovor) -->
+            <div class="pitanje">
+                <h3>12. Koje CSS svojstvo se koristi za promjenu boje teksta?</h3>
+                <label> <input type="radio" name="q12" value="color" /> color </label>
+                <label> <input type="radio" name="q12" value="text-color" /> text-color </label>
+                <label> <input type="radio" name="q12" value="font-color" /> font-color </label>
+            </div>
+
+            <!-- Pitanje 13 (Radio button - jedan tačan odgovor) -->
+            <div class="pitanje">
+                <h3>13. Koji HTML tag se koristi za kreiranje tabele?</h3>
+                <label> <input type="radio" name="q13" value="table" /> &lt;table&gt; </label>
+                <label> <input type="radio" name="q13" value="tab" /> &lt;tab&gt; </label>
+                <label> <input type="radio" name="q13" value="tbody" /> &lt;tbody&gt; </label>
+            </div>
+
+            <!-- Pitanje 14 (Checkbox - više tačnih odgovora) -->
+            <div class="pitanje">
+                <h3>14. Koji tipovi polja za unos (&lt;input&gt;) postoje u HTML-u? (Označite sve tačne)</h3>
+                <label> <input type="checkbox" name="q14" value="text" /> text </label>
+                <label> <input type="checkbox" name="q14" value="password" /> password </label>
+                <label> <input type="checkbox" name="q14" value="email" /> email </label>
+                <label> <input type="checkbox" name="q14" value="dropdown" /> dropdown </label>
+            </div>
+
+            <!-- Pitanje 15 (Radio button - jedan tačan odgovor) -->
+            <div class="pitanje">
+                <h3>
+                    15. Gdje se u HTML dokumentu pravilno postavlja &lt;link&gt; tag za povezivanje eksternog CSS fajla?
+                </h3>
+                <label> <input type="radio" name="q15" value="head" /> Unutar &lt;head&gt; sekcije </label><br />
+                <label> <input type="radio" name="q15" value="body" /> Na dnu &lt;body&gt; sekcije </label><br />
+                <label> <input type="radio" name="q15" value="footer" /> Unutar &lt;footer&gt; sekcije </label>
+            </div>
+
+            <!-- 7. Dugme na kraju forme -->
+            <div class="dugme-okvir">
+                <button type="button">Provjerite odgovore</button>
+            </div>
+        </form>
+
+        <!-- 8. Footer na dnu stranice -->
+        <footer>
+            <p>Created by [Vaše ime] | Web programiranje</p>
+        </footer>
+    </body>
+</html>

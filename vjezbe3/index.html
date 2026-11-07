@@ -1,117 +1,1875 @@
 <!doctype html>
-<html lang="hr">
+<html class="dark" lang="bs">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Tim Burton - Tribute Page</title>
+        <title>Tim Burton — Arhitekt Mračnih Bajki | Tribute</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            rel="preload"
+            as="style"
+            href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Nosifer&family=Creepster&display=swap"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Nosifer&family=Creepster&display=swap"
+            rel="stylesheet"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
+            rel="stylesheet"
+        />
         <link rel="stylesheet" href="style.css" />
     </head>
-    <body onclick="document.getElementById('bg-music').play()">
-        <nav role="navigation">
-            <div id="menuToggle">
-                <input type="checkbox" id="menuCheckbox" />
-
-                <span></span>
-                <span></span>
-                <span></span>
-
-                <ul id="menu">
-                    <li>
-                        <a href="#title">
-                            <label for="menuCheckbox" onclick="this.parentNode.click()">Početna</label>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#img-div">
-                            <label for="menuCheckbox" onclick="this.parentNode.click()">Slika</label>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#tribute-info">
-                            <label for="menuCheckbox" onclick="this.parentNode.click()">Biografija</label>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#tribute-link">
-                            <label for="menuCheckbox" onclick="this.parentNode.click()">Wikipedia</label>
-                        </a>
-                    </li>
-                </ul>
+    <body>
+        <!-- 1. INTRO "CURSE GATE" OVERLAY (Unlocks Web Audio & Autoplay on Click) -->
+        <div id="curse-gate" class="curse-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+            <div class="curse-gate-inner">
+                <div class="gate-candle-wrapper" aria-hidden="true">
+                    <svg class="gate-candle-svg" viewBox="0 0 80 140" fill="none">
+                        <!-- Candle Halo -->
+                        <circle cx="40" cy="32" r="28" fill="rgba(255, 119, 0, 0.18)" class="animate-candle" />
+                        <!-- Flame (Stop-Motion Steps Feel) -->
+                        <path
+                            d="M40 8 C32 22 28 32 33 42 C36 47 44 47 47 42 C52 32 48 22 40 8 Z"
+                            fill="#ff7700"
+                            class="gate-flame"
+                        />
+                        <path d="M40 16 C36 25 35 32 37 39 C39 42 41 42 43 39 C45 32 44 25 40 16 Z" fill="#fff3b0" />
+                        <!-- Wick -->
+                        <line x1="40" y1="43" x2="40" y2="50" stroke="#2e2533" stroke-width="2" />
+                        <!-- Dripping Wax Candle Body -->
+                        <rect
+                            x="26"
+                            y="50"
+                            width="28"
+                            height="75"
+                            rx="4"
+                            fill="#e6e0ee"
+                            stroke="#584235"
+                            stroke-width="1.5"
+                        />
+                        <path
+                            d="M26 52 Q32 68 30 78 Q28 64 26 58 Z M54 52 Q46 65 49 84 Q53 70 54 58 Z M35 50 Q40 66 38 72 Q42 62 44 50 Z"
+                            fill="#c4b5d6"
+                        />
+                        <!-- Candle Holder Base -->
+                        <ellipse cx="40" cy="126" rx="26" ry="6" fill="#2e2533" stroke="#ff7700" stroke-width="1.5" />
+                    </svg>
+                </div>
+                <span class="gate-kicker" data-i18n="gateKicker">GOTSKA KINEMATOGRAFSKA ODISEJA</span>
+                <h2 id="gate-title" class="gate-title" data-i18n="gateTitle">Zakorači u Svijet Sjenki</h2>
+                <p class="gate-subtitle" data-i18n="gateSubtitle">
+                    Upalite svijeću, probudite orgulje Dannyja Elfmana i otvorite vrata arhiva Tima Burtona.
+                </p>
+                <div class="gate-actions">
+                    <button type="button" id="enter-gate-btn" class="gate-enter-btn">
+                        <span class="material-symbols-outlined">key</span>
+                        <span data-i18n="gateEnterBtn">Zakorači ako se usuđuješ</span>
+                    </button>
+                    <button type="button" id="skip-gate-btn" class="gate-skip-btn" data-i18n="gateSkipBtn">
+                        Ulaz bez zvuka
+                    </button>
+                </div>
             </div>
-        </nav>
+        </div>
 
-        <div id="main">
-            <header>
-                <div id="title">
-                    <h1>Tim Burton</h1>
-                    <p>A man of mystical Arabic and English works</p>
+        <!-- Custom Trailing Scissor Cursor (Desktop only) -->
+        <div id="custom-cursor" class="custom-cursor" aria-hidden="true">
+            <svg class="cursor-scissors" viewBox="0 0 36 36" fill="none">
+                <circle cx="8" cy="10" r="5" stroke="#ff7700" stroke-width="2" />
+                <circle cx="8" cy="26" r="5" stroke="#2ff801" stroke-width="2" />
+                <path class="blade-top" d="M12 12 L33 24" stroke="#e6e0ee" stroke-width="2.4" stroke-linecap="round" />
+                <path
+                    class="blade-bottom"
+                    d="M12 24 L33 12"
+                    stroke="#ccbeff"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                />
+                <circle cx="19" cy="18" r="2" fill="#ff2e4c" />
+            </svg>
+        </div>
+
+        <!-- Film-Grain & Old-Celluloid Vignette Overlay -->
+        <div class="film-grain-overlay" aria-hidden="true"></div>
+
+        <!-- Konami / Beetlejuice x3 Swarm Overlay -->
+        <div id="showtime-swarm" class="showtime-swarm hidden" aria-live="assertive"></div>
+
+        <!-- Top Header Bar with Hamburger Menu (Left) & Audio Toggle (Right) -->
+        <header class="site-header">
+            <div class="header-inner">
+                <!-- Hamburger Menu (vjezbe3/hamburger menu) -->
+                <nav role="navigation" aria-label="Glavna navigacija">
+                    <div id="menuToggle">
+                        <input type="checkbox" id="menuCheckbox" aria-label="Otvori navigacijski meni" />
+                        <span></span>
+                        <span></span>
+                        <span></span>
+
+                        <ul id="menu">
+                            <li class="menu-header" data-i18n="navHeader">Navigacija</li>
+                            <li>
+                                <a href="#title">
+                                    <label for="menuCheckbox" onclick="this.parentNode.click()" data-i18n="navHome"
+                                        >Početna</label
+                                    >
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#lydia-spotlight">
+                                    <label for="menuCheckbox" onclick="this.parentNode.click()">Lydia Deetz</label>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#vault-section">
+                                    <label for="menuCheckbox" onclick="this.parentNode.click()" data-i18n="navVault"
+                                        >Kabinet Kurioziteta</label
+                                    >
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#tribute-info">
+                                    <label for="menuCheckbox" onclick="this.parentNode.click()" data-i18n="navTimeline"
+                                        >Karijera &amp; Timeline</label
+                                    >
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#iconic-films">
+                                    <label for="menuCheckbox" onclick="this.parentNode.click()" data-i18n="navFilms"
+                                        >Kultni Filmovi</label
+                                    >
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#collaborators-section">
+                                    <label for="menuCheckbox" onclick="this.parentNode.click()" data-i18n="navCollabs"
+                                        >Vječni Saradnici</label
+                                    >
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#visual-glossary">
+                                    <label for="menuCheckbox" onclick="this.parentNode.click()" data-i18n="navGlossary"
+                                        >Vizualni Rječnik</label
+                                    >
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#organ-keyboard-section">
+                                    <label for="menuCheckbox" onclick="this.parentNode.click()" data-i18n="navOrgan"
+                                        >Elfmanove Orgulje</label
+                                    >
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#burton-quiz">
+                                    <label for="menuCheckbox" onclick="this.parentNode.click()" data-i18n="navQuiz"
+                                        >Burton Kviz</label
+                                    >
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#walk-of-fame">
+                                    <label for="menuCheckbox" onclick="this.parentNode.click()">Walk of Fame</label>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#wiki-section">
+                                    <label for="menuCheckbox" onclick="this.parentNode.click()" data-i18n="navWiki"
+                                        >Arhiv &amp; Wiki</label
+                                    >
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+
+                <!-- Brand Identity -->
+                <div class="brand">
+                    <div class="brand-icon">
+                        <span class="material-symbols-outlined">cyclone</span>
+                        <span class="brand-skull stop-motion-spin">☠</span>
+                    </div>
+                    <div class="brand-text">
+                        <span class="brand-title hover-chromatic">Tim Burton</span>
+                        <span class="brand-subtitle">
+                            <span class="ping-dot"></span>
+                            <span data-i18n="brandSubtitle">Mračni Svijet Čudesa</span>
+                        </span>
+                    </div>
                 </div>
 
-                <audio id="bg-music" src="creepy-music.ogg" autoplay loop controls></audio>
+                <!-- Desktop Quick Links (Fixed #iconic-films target!) -->
+                <nav class="header-nav" aria-label="Brzi linkovi">
+                    <a href="#tribute-info" data-i18n="navTimeline">Karijera &amp; Timeline</a>
+                    <a href="#iconic-films" data-i18n="navFilms">Kultni Filmovi</a>
+                    <a href="#vault-section" class="nav-link-crimson" data-i18n="navVault">Kabinet Kurioziteta</a>
+                    <a href="#visual-glossary" data-i18n="navGlossary">Vizualni Stil</a>
+                    <a href="#burton-quiz" data-i18n="navQuiz">Kviz</a>
+                    <a href="#walk-of-fame">Walk of Fame</a>
+                </nav>
 
-                <figure id="img-div">
-                    <img
-                        src="https://www.themarysue.com/wp-content/uploads/2024/08/Winona-Ryder-as-Lydia-Deetz-in-Beetlejuice.jpg?resize=1200%2C675"
-                        alt="Winona kao Lydia u Beetlejuice-u."
-                        id="image"
-                    />
-                    <figcaption id="img-caption">
-                        Bila je ekscentrična, gotska Lydia u horor komediji Beetlejuice iz 1988. u režiji Tima Burtona,
-                        koji ju je regrutirao nakon što ju je vidio u njezinom prvom filmu
-                        <a href="https://www.imdb.com/title/tt0094721/" target="_blank">Beetlejuice</a>.
-                    </figcaption>
-                </figure>
-            </header>
+                <!-- Right Header Controls: Language Toggle, Danny Elfman Organ Button & Audio Toggle -->
+                <div class="header-controls">
+                    <button
+                        type="button"
+                        id="lang-toggle-btn"
+                        class="lang-badge"
+                        aria-label="Promijeni jezik / Switch language"
+                        title="Bosanski / English"
+                    >
+                        <span class="material-symbols-outlined">translate</span>
+                        <span id="lang-label">BS</span>
+                    </button>
 
-            <main id="tribute-info">
-                <h3>Rani uspjeh:</h3>
-                <ul>
-                    <li><strong>1958:</strong> Rođen kao Timothy Walter Burton 25. augusta u Burbanku, Kalifornija.</li>
-                    <li><strong>1979:</strong> Zapošljava se u Walt Disney Productions kao pripravnik animator.</li>
-                    <li><strong>1982:</strong> Režira kratki animirani film Vincent i kratki film Frankenweenie.</li>
-                    <li><strong>1985:</strong> Prvi veliki uspjeh dugometražnim filmom Pee-wee's Big Adventure.</li>
-                    <li><strong>1988:</strong> Režira kultnu horor-komediju Beetlejuice.</li>
-                    <li><strong>1989:</strong> Režira blokbaster Batman.</li>
-                    <li><strong>1990:</strong> Stvara mračnu bajku Edward Scissorhands sa Johnnyjem Deppom.</li>
-                    <li><strong>1993:</strong> Producira i kreira stop-motion klasik The Nightmare Before Christmas.</li>
-                    <li><strong>2005:</strong> Režira Corpse Bride i Charlie and the Chocolate Factory.</li>
-                    <li><strong>2007:</strong> Osvaja Zlatni globus za film Sweeney Todd.</li>
-                    <li><strong>2010:</strong> Film Alice in Wonderland zarađuje preko milijardu dolara.</li>
-                    <li><strong>2022:</strong> Režira popularnu Netflix seriju Wednesday.</li>
-                    <li><strong>2024:</strong> Izlazi nastavak Beetlejuice Beetlejuice.</li>
-                </ul>
+                    <button
+                        type="button"
+                        id="organ-synth-btn"
+                        class="organ-badge"
+                        onclick="playGothicOrganChord([196, 233, 293])"
+                        title="Klikni za gotski orguljaški akord"
+                    >
+                        <span class="material-symbols-outlined icon-green">graphic_eq</span>
+                        <span data-i18n="organBadge">Elfman Orgulje: SVIRAJ</span>
+                        <div class="organ-bars" aria-hidden="true">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </button>
 
-                <figure>
-                    <p>
-                        <em
-                            >"Filmski stvaratelj Tim Burton dobio je 2788. zvijezdu na holivudskoj Stazi slavnih 3.
-                            septembra 2024. godine."</em
+                    <div id="audioToggle" title="Uključi / Isključi pozadinsku muziku">
+                        <input type="checkbox" id="audioCheckbox" aria-label="Uključi ili isključi pozadinsku muziku" />
+                        <span class="material-symbols-outlined audio-icon">volume_up</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <audio id="bg-music" src="creepy-music.ogg" autoplay loop></audio>
+
+        <div id="main">
+            <!-- Procedural WebGL Ultra Horror Shader Background -->
+            <div class="shader-wrapper" aria-hidden="true">
+                <canvas id="shader-canvas"></canvas>
+            </div>
+
+            <!-- Interactive Sinister Flashlight & Lightning Layers -->
+            <div class="flashlight-overlay" aria-hidden="true"></div>
+            <div id="lightning-layer" class="lightning-overlay animate-lightning" aria-hidden="true"></div>
+
+            <!-- Spooky Floating Ghostly Apparitions with Scroll Parallax -->
+            <div class="ghost-specter ghost-specter-left" data-parallax="0.18" aria-hidden="true">
+                <div class="animate-spectral">
+                    <svg viewBox="0 0 64 80">
+                        <path
+                            d="M32 4 C18 4 10 16 10 32 C10 46 16 54 12 72 C20 66 26 70 32 64 C38 70 44 66 52 72 C48 54 54 46 54 32 C54 16 46 4 32 4 Z M24 28 C26.2 28 28 26.2 28 24 C28 21.8 26.2 20 24 20 C21.8 20 20 21.8 20 24 C20 26.2 21.8 28 24 28 Z M40 28 C42.2 28 44 26.2 44 24 C44 21.8 42.2 20 40 20 C37.8 20 36 21.8 36 24 C36 26.2 37.8 28 40 28 Z M32 44 C27 44 25 38 32 38 C39 38 37 44 32 44 Z"
+                            opacity="0.8"
+                        ></path>
+                    </svg>
+                </div>
+            </div>
+            <div class="ghost-specter ghost-specter-right" data-parallax="-0.14" aria-hidden="true">
+                <div class="animate-ghost-wisp">
+                    <svg viewBox="0 0 64 80">
+                        <path
+                            d="M32 6 C16 6 8 18 8 36 C8 52 14 62 10 76 C20 68 28 72 32 66 C36 72 44 68 54 76 C50 62 56 52 56 36 C56 18 48 6 32 6 Z M22 30 A3 4 0 1 0 22 22 A3 4 0 1 0 22 30 Z M42 30 A3 4 0 1 0 42 22 A3 4 0 1 0 42 30 Z M32 48 Q32 38 36 44"
+                            opacity="0.75"
+                        ></path>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Creepy Interactive Staring Eyes in Shadowed Margins (4 Pairs) -->
+            <div class="staring-eyes eyes-amber animate-eye-blink" aria-hidden="true">
+                <div class="eye"><div class="pupil"></div></div>
+                <div class="eye"><div class="pupil"></div></div>
+            </div>
+            <div class="staring-eyes eyes-green animate-eye-blink" style="animation-delay: 2.3s" aria-hidden="true">
+                <div class="eye"><div class="pupil"></div></div>
+                <div class="eye"><div class="pupil"></div></div>
+            </div>
+            <div class="staring-eyes eyes-crimson animate-eye-blink" style="animation-delay: 4.1s" aria-hidden="true">
+                <div class="eye"><div class="pupil"></div></div>
+                <div class="eye"><div class="pupil"></div></div>
+            </div>
+            <div class="staring-eyes eyes-violet animate-eye-blink" style="animation-delay: 1.2s" aria-hidden="true">
+                <div class="eye"><div class="pupil"></div></div>
+                <div class="eye"><div class="pupil"></div></div>
+            </div>
+
+            <!-- Animated Dangling Spiders from Corners -->
+            <div class="dangling-spider spider-right animate-spider" aria-hidden="true">
+                <svg viewBox="0 0 32 100" fill="none">
+                    <line
+                        x1="16"
+                        y1="0"
+                        x2="16"
+                        y2="76"
+                        stroke="#a78b7c"
+                        stroke-dasharray="2,2"
+                        stroke-width="0.9"
+                    ></line>
+                    <circle cx="16" cy="80" r="5.5" fill="#14121b" stroke="#e52b50" stroke-width="1.8"></circle>
+                    <circle cx="16" cy="88" r="3.5" fill="#14121b" stroke="#2cfc52" stroke-width="1.2"></circle>
+                    <path
+                        d="M12,78 Q5,72 3,80 M20,78 Q27,72 29,80 M11,83 Q3,83 2,90 M21,83 Q29,83 30,90 M12,87 Q6,93 4,97 M20,87 Q26,93 28,97"
+                        stroke="#ff7700"
+                        stroke-width="1.2"
+                    ></path>
+                </svg>
+            </div>
+            <div class="dangling-spider spider-left animate-spider" style="animation-delay: 3.5s" aria-hidden="true">
+                <svg viewBox="0 0 32 100" fill="none">
+                    <line
+                        x1="16"
+                        y1="0"
+                        x2="16"
+                        y2="70"
+                        stroke="#ccbeff"
+                        stroke-dasharray="2,2"
+                        stroke-width="0.8"
+                    ></line>
+                    <circle cx="16" cy="74" r="5" fill="#0f0d16" stroke="#2ff801" stroke-width="1.5"></circle>
+                    <circle cx="16" cy="82" r="3" fill="#0f0d16" stroke="#ff7700" stroke-width="1"></circle>
+                    <path
+                        d="M12,72 Q6,67 4,74 M20,72 Q26,67 28,74 M11,76 Q4,76 3,82 M21,76 Q28,76 29,82"
+                        stroke="#a395db"
+                        stroke-width="1.2"
+                    ></path>
+                </svg>
+            </div>
+
+            <!-- Floating Bats -->
+            <div class="bats-layer" aria-hidden="true">
+                <div class="bat-wrapper animate-bat-fly-1">
+                    <div class="animate-bat-flap">
+                        <svg class="bat-svg bat-sm" viewBox="0 0 64 32">
+                            <path
+                                d="M32,16 C30,11 25,6 18,7 C12,8 6,14 0,18 C5,20 12,20 18,17 C21,22 27,24 30,20 C32,24 38,22 41,20 C46,24 52,22 55,17 C60,20 62,19 64,18 C58,14 52,8 46,7 C39,6 34,11 32,16 Z"
+                            ></path>
+                        </svg>
+                    </div>
+                </div>
+                <div class="bat-wrapper animate-bat-fly-2">
+                    <div class="animate-bat-flap">
+                        <svg class="bat-svg bat-lg" viewBox="0 0 64 32">
+                            <path
+                                d="M32,16 C30,11 25,6 18,7 C12,8 6,14 0,18 C5,20 12,20 18,17 C21,22 27,24 30,20 C32,24 38,22 41,20 C46,24 52,22 55,17 C60,20 62,19 64,18 C58,14 52,8 46,7 C39,6 34,11 32,16 Z"
+                            ></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Corner Cobwebs -->
+            <div class="cobweb cobweb-left" aria-hidden="true">
+                <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="0.8">
+                    <path d="M0,0 Q50,15 100,0 M0,0 Q35,35 70,70 M0,0 Q15,50 0,100"></path>
+                    <path d="M0,25 Q20,22 25,0 M0,50 Q40,45 50,0 M0,75 Q60,65 75,0 M0,100 Q80,85 100,0"></path>
+                    <circle cx="28" cy="24" r="2.5" fill="#e52b50"></circle>
+                    <path d="M28,24 L32,32" stroke="#e52b50" stroke-width="0.9"></path>
+                </svg>
+            </div>
+            <div class="cobweb cobweb-right" aria-hidden="true">
+                <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="0.8">
+                    <path d="M0,0 Q50,15 100,0 M0,0 Q35,35 70,70 M0,0 Q15,50 0,100"></path>
+                    <path d="M0,25 Q20,22 25,0 M0,50 Q40,45 50,0 M0,75 Q60,65 75,0 M0,100 Q80,85 100,0"></path>
+                    <circle cx="26" cy="22" r="2" fill="#2cfc52"></circle>
+                </svg>
+            </div>
+
+            <!-- Drifting Fog & Nebulae -->
+            <div class="fog-container" aria-hidden="true">
+                <div class="fog-layer fog-1 animate-fog-1"></div>
+                <div class="fog-layer fog-2 animate-fog-2"></div>
+                <div class="fog-layer fog-3 animate-fog-1"></div>
+                <div class="nebula nebula-1"></div>
+                <div class="nebula nebula-2"></div>
+                <div class="nebula nebula-3"></div>
+            </div>
+
+            <!-- HERO SECTION -->
+            <section class="hero-section">
+                <!-- Horror Curse / Intensity Interactive Control Bar + Film-Themed Palette Switcher -->
+                <div class="curse-bar gothic-glow-box">
+                    <div class="curse-info">
+                        <span class="material-symbols-outlined icon-crimson">skull</span>
+                        <div class="curse-text-group">
+                            <span class="curse-label">
+                                <span data-i18n="curseLevelLabel">Razina Jeze:</span>
+                                <strong data-i18n="curseLevelActive">666% Noćna Mora Aktivna</strong>
+                            </span>
+                            <span class="curse-status">
+                                <span class="ping-dot"></span>
+                                <span id="curse-status-text" data-i18n="sensorsSynced"
+                                    >Ektoplazmatski senzori sinhronizovani</span
+                                >
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="terror-toggles">
+                        <button
+                            type="button"
+                            id="btn-bloodmoon"
+                            class="terror-btn btn-blood"
+                            onclick="toggleAtmosphere('bloodmoon', this)"
                         >
-                    </p>
-                    <figcaption><em>-- Hollywood Walk of Fame</em></figcaption>
+                            <span class="material-symbols-outlined">dark_mode</span>
+                            <span data-i18n="bloodMoonBtn">Krvavi Mjesec</span>
+                        </button>
+                        <button
+                            type="button"
+                            id="btn-ectoplasm"
+                            class="terror-btn btn-ecto"
+                            onclick="toggleAtmosphere('ectoplasm', this)"
+                        >
+                            <span class="material-symbols-outlined">science</span>
+                            <span data-i18n="ectoFogBtn">Ektoplazma</span>
+                        </button>
+                        <button
+                            type="button"
+                            class="terror-btn btn-chord"
+                            onclick="playGothicOrganChord([130.81, 155.56, 196.0])"
+                        >
+                            <span class="material-symbols-outlined">piano</span>
+                            <span data-i18n="gothicChordBtn">Gotski Akord</span>
+                        </button>
+                    </div>
+
+                    <!-- Film-Themed Mode Switcher (Changes CSS Variables & WebGL Shader Colors) -->
+                    <div class="film-theme-bar" role="group" aria-label="Paleta po filmovima">
+                        <span class="theme-bar-label" data-i18n="filmThemeLabel">Filmska paleta:</span>
+                        <div class="theme-pills">
+                            <button
+                                type="button"
+                                class="theme-pill active"
+                                data-film-theme="default"
+                                onclick="setFilmTheme('default', this)"
+                            >
+                                🎃 Classic
+                            </button>
+                            <button
+                                type="button"
+                                class="theme-pill"
+                                data-film-theme="beetlejuice"
+                                onclick="setFilmTheme('beetlejuice', this)"
+                            >
+                                🪲 Beetlejuice
+                            </button>
+                            <button
+                                type="button"
+                                class="theme-pill"
+                                data-film-theme="nightmare"
+                                onclick="setFilmTheme('nightmare', this)"
+                            >
+                                💀 Nightmare
+                            </button>
+                            <button
+                                type="button"
+                                class="theme-pill"
+                                data-film-theme="corpsebride"
+                                onclick="setFilmTheme('corpsebride', this)"
+                            >
+                                🦋 Corpse Bride
+                            </button>
+                            <button
+                                type="button"
+                                class="theme-pill"
+                                data-film-theme="wednesday"
+                                onclick="setFilmTheme('wednesday', this)"
+                            >
+                                🕷️ Wednesday
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="title" class="hero-header">
+                    <div class="spectral-aura animate-spectral"></div>
+                    <div class="hero-badge">
+                        <span class="material-symbols-outlined icon-orange animate-candle">nights_stay</span>
+                        <span class="badge-text" data-i18n="heroBadge">Gotska Kinematografska Retrospektiva</span>
+                        <span class="material-symbols-outlined icon-green spin-slow">flare</span>
+                    </div>
+
+                    <h1 class="hero-title hover-chromatic glitch-target">
+                        Tim
+                        <span class="hero-title-accent">
+                            Burton
+                            <span class="title-sparkle">✦</span>
+                        </span>
+                    </h1>
+
+                    <p class="hero-tagline" data-i18n="heroTagline">Arhitekt mračnih bajki i gotičke mašte</p>
+
+                    <div class="hero-divider">
+                        <span class="divider-line divider-left"></span>
+                        <span class="divider-caption" data-i18n="heroSubquote"
+                            >Majstor mističnih svjetova sjenki, ekspresionizma i čudesa</span
+                        >
+                        <span class="divider-line divider-right"></span>
+                    </div>
+                </div>
+
+                <!-- Panoramic Hero Visual -->
+                <figure id="img-div" class="hero-figure animate-pumpkin-pulse">
+                    <div class="hero-image-wrapper">
+                        <img
+                            id="image"
+                            src="https://lh3.googleusercontent.com/aida/ALJJyrCI-IMVvHnCCdtDrx3_KSF87p6TjsCaszmDfkWgGNlcKSMMNb_51I_Cdf4PRaZkXocESPg-SF6gPySx3CV16181_ubBZaore4-Dy6Pgzo2_LebI6UvbDSJJpuXA1AqJD4HJiPCLoCAq2nt1q9P3LRcM4oH7k_bQ8N51snLAMloOCdZnA-_d1ZCiPJgjyc5r1z9USbBWhfFQNRxLb1M8livc1Bil8HwRu82c1CIyHRc"
+                            alt="Gotski pejzaž sa izrezbarenim bundevama duž spiralnog brežuljka pod punim mjesecom"
+                            fetchpriority="high"
+                        />
+                        <div class="hero-overlay-gradient"></div>
+                        <div class="hero-overlay-vignette"></div>
+
+                        <div class="hero-banner">
+                            <figcaption id="img-caption" class="hero-caption-card bg-burton-stripes">
+                                <span class="caption-kicker">
+                                    <span class="ping-dot"></span>
+                                    <span data-i18n="heroCaptionTitle">Svijet sjenki i čudesa</span>
+                                </span>
+                                <p data-i18n="heroCaptionText">
+                                    Zakoračite duž spiralnih brežuljaka, osvijetljenih izrezbarenim bundevama i
+                                    sablasnom mjesečinom, u um redatelja koji je deformisao stvarnost u poeziju.
+                                </p>
+                            </figcaption>
+
+                            <a href="#tribute-info" class="cta-button">
+                                <span data-i18n="exploreCareerBtn">Istraži Karijeru</span>
+                                <span class="material-symbols-outlined">expand_more</span>
+                            </a>
+                        </div>
+                    </div>
                 </figure>
 
-                <p class="disclaimer">
-                    <small
-                        >*Timeline details courtesy of
-                        <a
-                            href="https://www.remindmagazine.com/wp-content/uploads/2024/09/tim-burton-walk-of-fame-star-1420x798.jpg"
-                            target="_blank"
-                            >Tim Burton</a
-                        ></small
-                    >.
-                </p>
+                <!-- FEATURE SPOTLIGHT: Lydia Deetz / Beetlejuice -->
+                <div id="lydia-spotlight" class="spotlight-card scroll-reveal">
+                    <div class="section-cobweb cobweb-corner-tl" aria-hidden="true"></div>
+                    <div class="spotlight-portrait">
+                        <img
+                            src="https://lh3.googleusercontent.com/aida/ALJJyrAELFNXJm2If8OmZGyplIh2_B6Bv7MXnjoZSrVq8CSseRKubgeQ0HkLKtHn7L_QCXdkuD6AkP3F39PX80fNEC1LShrTZYerfm0unP527T_tpLEv1HfUmTJHRZTccRClOPLdLw_WlHZ3AqmaV8C8nGY_Oezsxxx2UJNsp_tuvqDFuAoxbyA98nN3uvFXh_YUlL1N0cgA6sPvwZjtqG35UL9cXW4MolLiSGF-ENKs_K-p"
+                            alt="Winona Ryder kao Lydia Deetz u Beetlejuice-u"
+                            loading="lazy"
+                            decoding="async"
+                        />
+                        <div class="portrait-overlay"></div>
+                        <div class="portrait-badge">
+                            <span class="badge-dot"></span>
+                            <span data-i18n="cultIconBadge">Kultna Ikona • 1988</span>
+                        </div>
+                    </div>
+
+                    <div class="spotlight-content">
+                        <div class="spotlight-kicker">
+                            <span class="material-symbols-outlined icon-orange animate-candle">auto_awesome</span>
+                            <span data-i18n="lydiaKicker">Gotska Muza Kinematografije</span>
+                        </div>
+
+                        <h2 class="spotlight-title hover-chromatic glitch-target" data-i18n="lydiaTitle">
+                            Lydia Deetz &amp; Prizivanje Sablasti
+                        </h2>
+
+                        <blockquote class="spotlight-quote">
+                            <div class="quote-tag">★ ČUDNA I NEOBIČNA ★</div>
+                            <p data-i18n="lydiaQuote">
+                                „Bila je ekscentrična, gotska Lydia u horor komediji Beetlejuice iz 1988. u režiji Tima
+                                Burtona, koji ju je angažovao nakon što ju je vidio u njenom ranom filmskom nastupu.“
+                            </p>
+                        </blockquote>
+
+                        <p class="spotlight-description" data-i18n="lydiaDesc">
+                            Karakterizirana crnim velom, neposlušnom crnom kosom i fascinacijom onostranim, Lydia je
+                            postala oličenje autsajdera koje Burton nepokolebljivo slavi kroz cjelokupni opus. Njena
+                            rečenica „I myself am strange and unusual“ urezana je u anale pop-kulture.
+                        </p>
+
+                        <!-- Beetlejuice x3 Summoning Ritual Easter Egg Input -->
+                        <div class="summon-box">
+                            <label for="beetlejuice-input" class="summon-label" data-i18n="summonLabel">
+                                🪲 Ritual prizivanja (upiši „Beetlejuice“ 3 puta ili pritisni dugme 3x):
+                            </label>
+                            <div class="summon-controls">
+                                <input
+                                    type="text"
+                                    id="beetlejuice-input"
+                                    class="summon-input"
+                                    placeholder="Beetlejuice, Beetlejuice..."
+                                    autocomplete="off"
+                                />
+                                <button type="button" id="summon-chant-btn" class="summon-btn">
+                                    <span class="material-symbols-outlined">record_voice_over</span>
+                                    <span id="summon-count-label">Izgovori (0/3)</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="spotlight-actions">
+                            <a
+                                href="https://www.imdb.com/title/tt0094721/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="imdb-button"
+                            >
+                                <span class="material-symbols-outlined">movie</span>
+                                <span data-i18n="imdbBtn">Pogledaj na IMDb</span>
+                                <span class="material-symbols-outlined">arrow_outward</span>
+                            </a>
+                            <span class="cast-tag">
+                                <span class="material-symbols-outlined icon-green">check_circle</span>
+                                Winona Ryder • Michael Keaton
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- INTERACTIVE VAULT OF HORRORS / KABINET MRAČNIH KURIOZITETA -->
+            <section id="vault-section" class="vault-section scroll-reveal">
+                <div class="section-header">
+                    <div class="vault-kicker">
+                        <span class="material-symbols-outlined icon-crimson">crisis_alert</span>
+                        <span data-i18n="vaultKicker">Burtonov Trezor Horora</span>
+                        <span class="material-symbols-outlined icon-crimson">crisis_alert</span>
+                    </div>
+                    <h2 class="section-title hover-chromatic glitch-target" data-i18n="vaultTitle">
+                        Kabinet Mračnih Kurioziteta
+                    </h2>
+                    <p class="section-subtitle" data-i18n="vaultSubtitle">
+                        Zavirite u sablasne artefakte i kletve najpoznatijih Burtonovih vizionarskih ostvarenja.
+                        Kliknite na relikvije za detaljnu kletvu.
+                    </p>
+                </div>
+
+                <div class="vault-grid">
+                    <article
+                        class="vault-card green"
+                        tabindex="0"
+                        role="button"
+                        onclick="
+                            inspectRelic(
+                                'Priručnik za nedavno preminule',
+                                'Izgovorite ime triput i otvorite priručnik na stranici 404: Bio-egzorcizam u punom zamahu!',
+                            )
+                        "
+                        onkeydown="
+                            if (event.key === 'Enter' || event.key === ' ') {
+                                event.preventDefault();
+                                this.click();
+                            }
+                        "
+                    >
+                        <div>
+                            <div class="vault-card-top">
+                                <span class="material-symbols-outlined icon-green">pest_control</span>
+                                <span class="vault-badge green">KLETVA #01</span>
+                            </div>
+                            <h4>Beetlejuice</h4>
+                            <p data-i18n="vaultCard1">
+                                Prizovite ga izgovaranjem njegovog imena triput. Priručnik za nedavno preminule i
+                                bio-egzorcističke smicalice.
+                            </p>
+                        </div>
+                        <div class="vault-card-footer">
+                            <span>Bio-Egzorcist</span>
+                            <span class="icon-green">1988</span>
+                        </div>
+                    </article>
+
+                    <article
+                        class="vault-card orange"
+                        tabindex="0"
+                        role="button"
+                        onclick="
+                            inspectRelic(
+                                'Edwardove Oštrice',
+                                'Ledene skulpture i snijeg koji zauvijek pada nad zaboravljenim gradićem.',
+                            )
+                        "
+                        onkeydown="
+                            if (event.key === 'Enter' || event.key === ' ') {
+                                event.preventDefault();
+                                this.click();
+                            }
+                        "
+                    >
+                        <div>
+                            <div class="vault-card-top">
+                                <span class="material-symbols-outlined icon-orange">content_cut</span>
+                                <span class="vault-badge orange">KLETVA #02</span>
+                            </div>
+                            <h4>Edward Scissorhands</h4>
+                            <p data-i18n="vaultCard2">
+                                Nježnost zarobljena u oštricama hirurškog čelika. Tragična skulptura na vrhu mračnoga
+                                gotskog dvorca.
+                            </p>
+                        </div>
+                        <div class="vault-card-footer">
+                            <span>Blijedo Srce</span>
+                            <span class="icon-orange">1990</span>
+                        </div>
+                    </article>
+
+                    <article
+                        class="vault-card crimson"
+                        tabindex="0"
+                        role="button"
+                        onclick="
+                            inspectRelic(
+                                'Odrubljena Bundeva Hessenovca',
+                                'Stablo mrtvih krije prolaz u podzemlje gdje sablasni konjanik čeka svoju lobanju.',
+                            )
+                        "
+                        onkeydown="
+                            if (event.key === 'Enter' || event.key === ' ') {
+                                event.preventDefault();
+                                this.click();
+                            }
+                        "
+                    >
+                        <div>
+                            <div class="vault-card-top">
+                                <span class="material-symbols-outlined icon-crimson">skull</span>
+                                <span class="vault-badge crimson">KLETVA #03</span>
+                            </div>
+                            <h4>Sleepy Hollow</h4>
+                            <p data-i18n="vaultCard3">
+                                Jahač bez glave i maglovite šume zapadnog New Yorka, prožete krvlju, stablom mrtvih i
+                                forenzikom straha.
+                            </p>
+                        </div>
+                        <div class="vault-card-footer">
+                            <span>Odrubljene Glave</span>
+                            <span class="icon-crimson">1999</span>
+                        </div>
+                    </article>
+
+                    <article
+                        class="vault-card purple"
+                        tabindex="0"
+                        role="button"
+                        onclick="
+                            inspectRelic(
+                                'Emilyin Vjenčani Zavjet',
+                                'Čaša otrova i magični duet na klaviru podzemlja. Ljubav koja nadilazi sam grob.',
+                            )
+                        "
+                        onkeydown="
+                            if (event.key === 'Enter' || event.key === ' ') {
+                                event.preventDefault();
+                                this.click();
+                            }
+                        "
+                    >
+                        <div>
+                            <div class="vault-card-top">
+                                <span class="material-symbols-outlined icon-purple">favorite</span>
+                                <span class="vault-badge purple">KLETVA #04</span>
+                            </div>
+                            <h4>Corpse Bride</h4>
+                            <p data-i18n="vaultCard4">
+                                Vjenčani zavjeti izgovoreni suhoj grani koja skriva prst pokojne Emily. Život u
+                                podzemlju prepun je plavih tonova.
+                            </p>
+                        </div>
+                        <div class="vault-card-footer">
+                            <span>Vječni Zavjet</span>
+                            <span class="icon-purple">2005</span>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Relic Inspection Alert Toast (Accessible ARIA Live Region) -->
+                <div id="relic-toast" class="relic-toast hidden" role="status" aria-live="polite" aria-atomic="true">
+                    <span class="material-symbols-outlined icon-orange">visibility</span>
+                    <div>
+                        <h5 id="relic-title">Relikvija</h5>
+                        <p id="relic-desc"></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TIMELINE / KARIJERA SECTION -->
+            <main id="tribute-info" class="timeline-section">
+                <div class="section-header">
+                    <div class="header-ornament">
+                        <span class="material-symbols-outlined icon-orange animate-candle">pest_control</span>
+                        <span class="ornament-line"></span>
+                        <span class="material-symbols-outlined icon-orange">cruelty_free</span>
+                    </div>
+                    <h2 class="section-title hover-chromatic glitch-target" data-i18n="timelineTitle">
+                        Rani uspjeh i karijera:
+                    </h2>
+                    <p class="section-subtitle" data-i18n="timelineSubtitle">
+                        Hronologija mračne genijalnosti kroz decenije filmske revolucije
+                    </p>
+
+                    <!-- Select Dropdown Menu (vjezbe3/select dropdown menu) -->
+                    <div class="select-wrapper">
+                        <label class="select" aria-label="Odaberi eru stvaralaštva">
+                            <select id="era-select">
+                                <option value="all" data-i18n="eraAll">Odaberi eru stvaralaštva (Sve)</option>
+                                <option value="early" data-i18n="eraEarly">1958 – 1989: Rani radovi i uspon</option>
+                                <option value="golden" data-i18n="eraGolden">1990 – 2005: Zlatno doba gotike</option>
+                                <option value="modern" data-i18n="eraModern">2007 – 2024: Moderni klasici</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <!-- Interactive Horizontal Timeline Scrubber -->
+                    <div class="timeline-scrubber-box">
+                        <label for="timeline-scrubber" class="scrubber-label">
+                            <span class="material-symbols-outlined icon-orange">history</span>
+                            <span data-i18n="scrubberLabel">Vremenski klizač kroz godine:</span>
+                            <strong id="scrubber-year-display">1958</strong>
+                        </label>
+                        <input
+                            type="range"
+                            id="timeline-scrubber"
+                            class="timeline-scrubber"
+                            min="0"
+                            max="9"
+                            step="1"
+                            value="0"
+                            aria-label="Kretanje kroz godine karijere"
+                        />
+                        <div class="scrubber-ticks" aria-hidden="true">
+                            <button type="button" data-idx="0">1958</button>
+                            <button type="button" data-idx="1">1979</button>
+                            <button type="button" data-idx="2">1982</button>
+                            <button type="button" data-idx="3">1985</button>
+                            <button type="button" data-idx="4">1988</button>
+                            <button type="button" data-idx="5">1989</button>
+                            <button type="button" data-idx="6">1990</button>
+                            <button type="button" data-idx="7">1993</button>
+                            <button type="button" data-idx="8">2005</button>
+                            <button type="button" data-idx="9">2024</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vertical Burtonesque Spine Timeline -->
+                <div class="timeline-container">
+                    <div class="timeline-spine"></div>
+
+                    <div class="timeline-items">
+                        <!-- 1958 -->
+                        <div class="timeline-item left scroll-reveal" data-era="early" data-year="1958">
+                            <div class="timeline-content">
+                                <span class="timeline-year orange">1958 <span>✦</span></span>
+                                <div class="timeline-card orange">
+                                    <span class="card-kicker">Početak putovanja</span>
+                                    <p>Rođen kao Timothy Walter Burton 25. augusta u Burbanku, Kalifornija.</p>
+                                    <button
+                                        type="button"
+                                        class="secret-btn orange"
+                                        onclick="
+                                            toggleSecret(
+                                                this,
+                                                'Odrastajući u predgrađu Burbanka, mladi Tim je dane provodio na groblju Valhalla i gledajući filmove Vincenta Pricea.',
+                                            )
+                                        "
+                                    >
+                                        <span>☠ Otkrij sablasnu tajnu</span>
+                                    </button>
+                                    <p class="secret-box hidden"></p>
+                                </div>
+                            </div>
+                            <div class="timeline-node orange">
+                                <span class="material-symbols-outlined">child_care</span>
+                            </div>
+                            <div class="timeline-spacer"></div>
+                        </div>
+
+                        <!-- 1979 -->
+                        <div class="timeline-item right scroll-reveal" data-era="early" data-year="1979">
+                            <div class="timeline-spacer"></div>
+                            <div class="timeline-node purple">
+                                <span class="material-symbols-outlined">draw</span>
+                            </div>
+                            <div class="timeline-content">
+                                <span class="timeline-year purple"><span>✦</span> 1979</span>
+                                <div class="timeline-card purple">
+                                    <span class="card-kicker">CalArts &amp; Disney</span>
+                                    <p>
+                                        Nakon studija na CalArts-u, zapošljava se u Walt Disney Productions kao
+                                        pripravnik animator.
+                                    </p>
+                                    <button
+                                        type="button"
+                                        class="secret-btn purple"
+                                        onclick="
+                                            toggleSecret(
+                                                this,
+                                                'Disneyjevi direktori smatrali su njegove skice za film The Fox and the Hound previše grotesknima za porodični studio.',
+                                            )
+                                        "
+                                    >
+                                        <span>☠ Otkrij sablasnu tajnu</span>
+                                    </button>
+                                    <p class="secret-box hidden"></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 1982 -->
+                        <div class="timeline-item left scroll-reveal" data-era="early" data-year="1982">
+                            <div class="timeline-content">
+                                <span class="timeline-year orange">1982 <span>✦</span></span>
+                                <div class="timeline-card orange">
+                                    <span class="card-kicker">Rani Kratki Filmovi</span>
+                                    <p>Režira kratki animirani film Vincent i kratki igrani film Frankenweenie.</p>
+                                    <button
+                                        type="button"
+                                        class="secret-btn orange"
+                                        onclick="
+                                            toggleSecret(
+                                                this,
+                                                'Vincent Price lično je narirao film Vincent, nazvavši Burtona jednim od najuzbudljivijih mladih vizionara.',
+                                            )
+                                        "
+                                    >
+                                        <span>☠ Otkrij sablasnu tajnu</span>
+                                    </button>
+                                    <p class="secret-box hidden"></p>
+                                </div>
+                            </div>
+                            <div class="timeline-node orange">
+                                <span class="material-symbols-outlined">movie_filter</span>
+                            </div>
+                            <div class="timeline-spacer"></div>
+                        </div>
+
+                        <!-- 1985 -->
+                        <div class="timeline-item right scroll-reveal" data-era="early" data-year="1985">
+                            <div class="timeline-spacer"></div>
+                            <div class="timeline-node purple">
+                                <span class="material-symbols-outlined">theater_comedy</span>
+                            </div>
+                            <div class="timeline-content">
+                                <span class="timeline-year purple"><span>✦</span> 1985</span>
+                                <div class="timeline-card purple">
+                                    <span class="card-kicker">Kino Debi</span>
+                                    <p>
+                                        Postiže svoj prvi veliki kino uspjeh dugometražnim debijem Pee-wee's Big
+                                        Adventure.
+                                    </p>
+                                    <button
+                                        type="button"
+                                        class="secret-btn purple"
+                                        onclick="
+                                            toggleSecret(
+                                                this,
+                                                'Ovdje počinje legendarno muzičko partnerstvo sa Dannyjem Elfmanom, tadašnjim frontmenom Oingo Boingo sastava.',
+                                            )
+                                        "
+                                    >
+                                        <span>☠ Otkrij sablasnu tajnu</span>
+                                    </button>
+                                    <p class="secret-box hidden"></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 1988 -->
+                        <div class="timeline-item left scroll-reveal" data-era="early" data-year="1988">
+                            <div class="timeline-content">
+                                <span class="timeline-year green">1988 <span class="ping-dot"></span></span>
+                                <div class="timeline-card green bg-burton-stripes-accent">
+                                    <span class="card-kicker green-text">Kultna Horor-Komedija</span>
+                                    <p>
+                                        Režira kultnu horor-komediju Beetlejuice sa Michaelom Keatonom i Winonom Ryder.
+                                    </p>
+                                    <button
+                                        type="button"
+                                        class="secret-btn green"
+                                        onclick="
+                                            toggleSecret(
+                                                this,
+                                                'Scena plesa Day-O (The Banana Boat Song) postala je jedna od najprepoznatljivijih plesnih sekvenci u historiji horora!',
+                                            )
+                                        "
+                                    >
+                                        <span>☠ Otkrij sablasnu tajnu</span>
+                                    </button>
+                                    <p class="secret-box hidden"></p>
+                                </div>
+                            </div>
+                            <div class="timeline-node green spin-slow">
+                                <span class="material-symbols-outlined">cyclone</span>
+                            </div>
+                            <div class="timeline-spacer"></div>
+                        </div>
+
+                        <!-- 1989 -->
+                        <div class="timeline-item right scroll-reveal" data-era="early" data-year="1989">
+                            <div class="timeline-spacer"></div>
+                            <div class="timeline-node orange">
+                                <span class="material-symbols-outlined">shield</span>
+                            </div>
+                            <div class="timeline-content">
+                                <span class="timeline-year orange"><span>✦</span> 1989</span>
+                                <div class="timeline-card orange">
+                                    <span class="card-kicker">Redefiniranje Blokbastera</span>
+                                    <p>Režira blokbaster Batman, koji redefinira žanr filmova o superherojima.</p>
+                                    <button
+                                        type="button"
+                                        class="secret-btn orange"
+                                        onclick="
+                                            toggleSecret(
+                                                this,
+                                                'Gotički dizajn Gotham Cityja Antona Fursta donio je filmu prestižnog Oscara za scenografiju.',
+                                            )
+                                        "
+                                    >
+                                        <span>☠ Otkrij sablasnu tajnu</span>
+                                    </button>
+                                    <p class="secret-box hidden"></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 1990 -->
+                        <div class="timeline-item left scroll-reveal" data-era="golden" data-year="1990">
+                            <div class="timeline-content">
+                                <span class="timeline-year purple">1990 <span>✦</span></span>
+                                <div class="timeline-card purple">
+                                    <span class="card-kicker">Mračna Romansa</span>
+                                    <p>
+                                        Stvara romantičnu mračnu bajku Edward Scissorhands, započinjući dugogodišnju
+                                        saradnju sa Johnnyjem Deppom.
+                                    </p>
+                                    <button
+                                        type="button"
+                                        class="secret-btn purple"
+                                        onclick="
+                                            toggleSecret(
+                                                this,
+                                                'Ideja za lik Edwarda potekla je iz crteža koji je Burton nacrtao još kao usamljeni tinejdžer u školi.',
+                                            )
+                                        "
+                                    >
+                                        <span>☠ Otkrij sablasnu tajnu</span>
+                                    </button>
+                                    <p class="secret-box hidden"></p>
+                                </div>
+                            </div>
+                            <div class="timeline-node purple">
+                                <span class="material-symbols-outlined">content_cut</span>
+                            </div>
+                            <div class="timeline-spacer"></div>
+                        </div>
+
+                        <!-- 1993 -->
+                        <div class="timeline-item right scroll-reveal" data-era="golden" data-year="1993">
+                            <div class="timeline-spacer"></div>
+                            <div class="timeline-node orange animate-pumpkin-pulse">
+                                <span class="material-symbols-outlined">skull</span>
+                            </div>
+                            <div class="timeline-content">
+                                <span class="timeline-year orange"><span>✦</span> 1993</span>
+                                <div class="timeline-card orange">
+                                    <span class="card-kicker">Stop-Motion Remek-djelo</span>
+                                    <p>Producira i kreira kultni stop-motion klasik The Nightmare Before Christmas.</p>
+                                    <button
+                                        type="button"
+                                        class="secret-btn orange"
+                                        onclick="
+                                            toggleSecret(
+                                                this,
+                                                'Svaka sekunda filma zahtijevala je 24 ručno podešene fotografije, sa preko 400 različitih glava Jacka Skellingtona!',
+                                            )
+                                        "
+                                    >
+                                        <span>☠ Otkrij sablasnu tajnu</span>
+                                    </button>
+                                    <p class="secret-box hidden"></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2005 -->
+                        <div class="timeline-item left scroll-reveal" data-era="golden" data-year="2005">
+                            <div class="timeline-content">
+                                <span class="timeline-year purple">2005 <span>✦</span></span>
+                                <div class="timeline-card purple">
+                                    <span class="card-kicker">Dvostruki Trijumf</span>
+                                    <p>
+                                        Nominiran za Oscara za najbolji animirani film za Corpse Bride i režira Charlie
+                                        and the Chocolate Factory.
+                                    </p>
+                                    <button
+                                        type="button"
+                                        class="secret-btn purple"
+                                        onclick="
+                                            toggleSecret(
+                                                this,
+                                                'Snimao je Corpse Bride i Charlie and the Chocolate Factory istovremeno, trčeći između setova u Londonu!',
+                                            )
+                                        "
+                                    >
+                                        <span>☠ Otkrij sablasnu tajnu</span>
+                                    </button>
+                                    <p class="secret-box hidden"></p>
+                                </div>
+                            </div>
+                            <div class="timeline-node purple">
+                                <span class="material-symbols-outlined">trophy</span>
+                            </div>
+                            <div class="timeline-spacer"></div>
+                        </div>
+
+                        <!-- 2007 -->
+                        <div class="timeline-item right scroll-reveal" data-era="modern" data-year="2007">
+                            <div class="timeline-spacer"></div>
+                            <div class="timeline-node orange">
+                                <span class="material-symbols-outlined">music_note</span>
+                            </div>
+                            <div class="timeline-content">
+                                <span class="timeline-year orange"><span>✦</span> 2007</span>
+                                <div class="timeline-card orange">
+                                    <span class="card-kicker">Zlatni Globus</span>
+                                    <p>
+                                        Osvaja Zlatni globus za mračni mjuzikl Sweeney Todd: The Demon Barber of Fleet
+                                        Street.
+                                    </p>
+                                    <button
+                                        type="button"
+                                        class="secret-btn orange"
+                                        onclick="
+                                            toggleSecret(
+                                                this,
+                                                'Krv u filmu stilizirana je u jarkoj narandžasto-crvenoj boji kako bi podsjećala na starinske Hammer horore.',
+                                            )
+                                        "
+                                    >
+                                        <span>☠ Otkrij sablasnu tajnu</span>
+                                    </button>
+                                    <p class="secret-box hidden"></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2010 -->
+                        <div class="timeline-item left scroll-reveal" data-era="modern" data-year="2010">
+                            <div class="timeline-content">
+                                <span class="timeline-year purple">2010 <span>✦</span></span>
+                                <div class="timeline-card purple">
+                                    <span class="card-kicker">Milijarderski Uspjeh</span>
+                                    <p>
+                                        Njegov film Alice in Wonderland zarađuje preko milijardu dolara širom svijeta.
+                                    </p>
+                                    <button
+                                        type="button"
+                                        class="secret-btn purple"
+                                        onclick="
+                                            toggleSecret(
+                                                this,
+                                                'Film je pokrenuo globalni val visokobudžetnih Disneyjevih igranih adaptacija!',
+                                            )
+                                        "
+                                    >
+                                        <span>☠ Otkrij sablasnu tajnu</span>
+                                    </button>
+                                    <p class="secret-box hidden"></p>
+                                </div>
+                            </div>
+                            <div class="timeline-node purple">
+                                <span class="material-symbols-outlined">paid</span>
+                            </div>
+                            <div class="timeline-spacer"></div>
+                        </div>
+
+                        <!-- 2022 -->
+                        <div class="timeline-item right scroll-reveal" data-era="modern" data-year="2022">
+                            <div class="timeline-spacer"></div>
+                            <div class="timeline-node green">
+                                <span class="material-symbols-outlined">tv</span>
+                            </div>
+                            <div class="timeline-content">
+                                <span class="timeline-year green"><span>✦</span> 2022</span>
+                                <div class="timeline-card green">
+                                    <span class="card-kicker green-text">Globalni Streaming Fenomen</span>
+                                    <p>Režira globalno popularnu Netflix seriju Wednesday.</p>
+                                    <button
+                                        type="button"
+                                        class="secret-btn green"
+                                        onclick="
+                                            toggleSecret(
+                                                this,
+                                                'Jenna Ortega i Tim Burton zajedno su kreirali kultni ples na pjesmu Goo Goo Muck grupe The Cramps.',
+                                            )
+                                        "
+                                    >
+                                        <span>☠ Otkrij sablasnu tajnu</span>
+                                    </button>
+                                    <p class="secret-box hidden"></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2024 -->
+                        <div class="timeline-item left scroll-reveal" data-era="modern" data-year="2024">
+                            <div class="timeline-content">
+                                <span class="timeline-year orange">2024 <span class="ping-dot orange-dot"></span></span>
+                                <div class="timeline-card orange highlight-card bg-burton-stripes">
+                                    <span class="card-kicker orange-text">Povratak Korijenima &amp; Zvijezda</span>
+                                    <p>
+                                        Izlazi dugo očekivani nastavak Beetlejuice Beetlejuice i dobija zvijezdu na
+                                        Stazi slavnih u Hollywoodu.
+                                    </p>
+                                    <button
+                                        type="button"
+                                        class="secret-btn orange"
+                                        onclick="
+                                            toggleSecret(
+                                                this,
+                                                'Michael Keaton i Winona Ryder ponovo su preuzeli svoje legendarne uloge nakon čak 36 godina!',
+                                            )
+                                        "
+                                    >
+                                        <span>☠ Otkrij sablasnu tajnu</span>
+                                    </button>
+                                    <p class="secret-box hidden"></p>
+                                </div>
+                            </div>
+                            <div class="timeline-node orange-solid">
+                                <span class="material-symbols-outlined">grade</span>
+                            </div>
+                            <div class="timeline-spacer"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ANIMATED MENU SECTION: Kultni Filmovi (vjezbe3/animated menu) + 3D FLIP POSTER GRID -->
+                <section id="iconic-films" class="container ta-c scroll-reveal">
+                    <div class="section-header">
+                        <h2 class="section-title hover-chromatic glitch-target" data-i18n="iconicFilmsTitle">
+                            Kultna filmska ostvarenja
+                        </h2>
+                        <p class="section-subtitle" data-i18n="iconicFilmsSubtitle">
+                            Odaberite naslov u animiranom meniju ili okrenite 3D postere ispod
+                        </p>
+                    </div>
+                    <nav class="menu animated flipInX" aria-label="Kultni filmovi Tima Burtona">
+                        <ul class="no-ls ta-l t-all">
+                            <li>
+                                <a
+                                    href="https://www.imdb.com/title/tt0094721/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    <h3>Beetlejuice <span>1988</span></h3>
+                                    <p>
+                                        Ekscentrična horor-komedija o duhovima i „bio-egzorcistu“ Betelgeuseu koja je
+                                        definirala Burtonov vizualni stil.
+                                    </p>
+                                </a>
+                            </li>
+                            <li>
+                                <a
+                                    href="https://www.imdb.com/title/tt0099487/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    <h3>Edward Scissorhands <span>1990</span></h3>
+                                    <p>
+                                        Emotivna gotska bajka o usamljenom mladiću s makazama umjesto ruku koji pokušava
+                                        pronaći svoje mjesto u predgrađu.
+                                    </p>
+                                </a>
+                            </li>
+                            <li>
+                                <a
+                                    href="https://www.imdb.com/title/tt0107688/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    <h3>The Nightmare Before Christmas <span>1993</span></h3>
+                                    <p>
+                                        Bezvremenski stop-motion mjuzikl o kralju bundeva Jacku Skellingtonu koji
+                                        otkriva Božićni grad.
+                                    </p>
+                                </a>
+                            </li>
+                            <li>
+                                <a
+                                    href="https://www.imdb.com/title/tt0121164/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    <h3>Corpse Bride <span>2005</span></h3>
+                                    <p>
+                                        Melanholična i vizualno očaravajuća priča o ljubavi između svijeta živih i
+                                        šarenog podzemlja mrtvih.
+                                    </p>
+                                </a>
+                            </li>
+                            <li>
+                                <a
+                                    href="https://www.imdb.com/title/tt13443470/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    <h3>Wednesday <span>2022</span></h3>
+                                    <p>
+                                        Mračna misterija smještena u akademiju Nevermore koja je približila Burtonovu
+                                        estetiku novoj generaciji.
+                                    </p>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </section>
+
+                <!-- 3D FLIP POSTER FILMOGRAPHY GRID -->
+                <section id="filmography-grid" class="filmography-section scroll-reveal">
+                    <div class="section-header">
+                        <span class="vault-kicker">
+                            <span class="material-symbols-outlined icon-orange">theaters</span>
+                            <span data-i18n="flipGridKicker">Interaktivni 3D Katalog (Pređi mišem ili klikni)</span>
+                        </span>
+                        <h3 class="subsection-title" data-i18n="flipGridTitle">Filmski Poster Arhiv</h3>
+                    </div>
+
+                    <div class="poster-flip-grid">
+                        <!-- Card 1 -->
+                        <div class="poster-flip-card" tabindex="0">
+                            <div class="poster-flip-inner">
+                                <div class="poster-front bg-burton-stripes-accent">
+                                    <span class="poster-year">1988</span>
+                                    <div class="poster-art">🪲</div>
+                                    <h4>Beetlejuice</h4>
+                                    <span class="poster-hint" data-i18n="flipHint">Okreni karticu ↻</span>
+                                </div>
+                                <div class="poster-back">
+                                    <h4>Beetlejuice (1988)</h4>
+                                    <p class="poster-collab">
+                                        <strong>Saradnici:</strong> Michael Keaton, Winona Ryder, Danny Elfman
+                                    </p>
+                                    <p class="poster-trivia">
+                                        <strong>Zanimljivost:</strong> Keaton se pojavljuje u samo 17.5 minuta cijelog
+                                        filma, ali je postao njegova zaštitna ikona.
+                                    </p>
+                                    <span class="poster-rating">★ IMDb 7.5 • Oscar za šminku</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="poster-flip-card" tabindex="0">
+                            <div class="poster-flip-inner">
+                                <div class="poster-front">
+                                    <span class="poster-year">1990</span>
+                                    <div class="poster-art">✂️</div>
+                                    <h4>Edward Scissorhands</h4>
+                                    <span class="poster-hint" data-i18n="flipHint">Okreni karticu ↻</span>
+                                </div>
+                                <div class="poster-back">
+                                    <h4>Edward Scissorhands (1990)</h4>
+                                    <p class="poster-collab">
+                                        <strong>Saradnici:</strong> Johnny Depp, Winona Ryder, Vincent Price, Danny
+                                        Elfman
+                                    </p>
+                                    <p class="poster-trivia">
+                                        <strong>Zanimljivost:</strong> Johnny Depp je izgovorio samo 169 riječi u
+                                        čitavom filmu, glumeći gotovo isključivo pogledom.
+                                    </p>
+                                    <span class="poster-rating">★ IMDb 7.9 • Posljednja uloga V. Pricea</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div class="poster-flip-card" tabindex="0">
+                            <div class="poster-flip-inner">
+                                <div class="poster-front bg-burton-stripes">
+                                    <span class="poster-year">1993</span>
+                                    <div class="poster-art">🎃</div>
+                                    <h4>The Nightmare Before Christmas</h4>
+                                    <span class="poster-hint" data-i18n="flipHint">Okreni karticu ↻</span>
+                                </div>
+                                <div class="poster-back">
+                                    <h4>Nightmare Before Christmas (1993)</h4>
+                                    <p class="poster-collab">
+                                        <strong>Saradnici:</strong> Danny Elfman (glas Jacka i muzika), Henry Selick
+                                    </p>
+                                    <p class="poster-trivia">
+                                        <strong>Zanimljivost:</strong> Danny Elfman je otpjevao sve pjesme Jacka
+                                        Skellingtona i napisao ih bez gotovog scenarija!
+                                    </p>
+                                    <span class="poster-rating">★ IMDb 7.9 • Stop-Motion Klasik</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 4 -->
+                        <div class="poster-flip-card" tabindex="0">
+                            <div class="poster-flip-inner">
+                                <div class="poster-front">
+                                    <span class="poster-year">2005</span>
+                                    <div class="poster-art">🦋</div>
+                                    <h4>Corpse Bride</h4>
+                                    <span class="poster-hint" data-i18n="flipHint">Okreni karticu ↻</span>
+                                </div>
+                                <div class="poster-back">
+                                    <h4>Corpse Bride (2005)</h4>
+                                    <p class="poster-collab">
+                                        <strong>Saradnici:</strong> Johnny Depp, Helena Bonham Carter, Danny Elfman
+                                    </p>
+                                    <p class="poster-trivia">
+                                        <strong>Zanimljivost:</strong> Lutke su imale mehaničke zupčanike unutar glava
+                                        za precizno pomjeranje obrva i usana.
+                                    </p>
+                                    <span class="poster-rating">★ IMDb 7.4 • Nominacija za Oscara</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
             </main>
 
-            <footer>
-                <h3>
-                    Ako imate vremena, trebali biste pročitati više o ovom nevjerojatno talentiranom filmskom
-                    stvaratelju na:
-                </h3>
-                <a href="https://en.wikipedia.org/wiki/Tim_Burton" id="tribute-link" target="_blank"
-                    ><span>Wikipedia entry</span></a
-                >
+            <!-- COLLABORATORS SECTION: DANNY ELFMAN, JOHNNY DEPP & HELENA BONHAM CARTER -->
+            <section id="collaborators-section" class="collaborators-section scroll-reveal">
+                <div class="section-header">
+                    <div class="vault-kicker">
+                        <span class="material-symbols-outlined icon-purple">groups</span>
+                        <span data-i18n="collabsKicker">Kreativna Alhemija</span>
+                    </div>
+                    <h2 class="section-title hover-chromatic glitch-target" data-i18n="collabsTitle">
+                        Vječni Saradnici
+                    </h2>
+                    <p class="section-subtitle" data-i18n="collabsSubtitle">
+                        Umjetnici bez kojih Burtonov gotski univerzum ne bi imao svoj prepoznatljivi zvuk i lice
+                    </p>
+                </div>
+
+                <div class="collaborators-grid">
+                    <article class="collab-card green">
+                        <div class="collab-top">
+                            <span class="material-symbols-outlined icon-green">piano</span>
+                            <span class="collab-count">17+ Filmova</span>
+                        </div>
+                        <h3>Danny Elfman</h3>
+                        <span class="collab-role" data-i18n="elfmanRole">Kompozitor &amp; Glas Jacka Skellingtona</span>
+                        <p data-i18n="elfmanDesc">
+                            Od 1985. godine Elfmanove karnevalske orgulje, dječiji horovi i gotski valceri čine zvučnu
+                            kičmu Burtonovih filmova (Beetlejuice, Batman, Edward Scissorhands, Wednesday).
+                        </p>
+                        <a href="#organ-keyboard-section" class="collab-action-link">
+                            <span class="material-symbols-outlined">music_note</span>
+                            <span data-i18n="playOrganLink">Zasviraj Elfmanove orgulje ispod</span>
+                        </a>
+                    </article>
+
+                    <article class="collab-card orange">
+                        <div class="collab-top">
+                            <span class="material-symbols-outlined icon-orange">theaters</span>
+                            <span class="collab-count">8 Filmova</span>
+                        </div>
+                        <h3>Johnny Depp</h3>
+                        <span class="collab-role" data-i18n="deppRole">Alter-Ego na Filmskom Platnu</span>
+                        <p data-i18n="deppDesc">
+                            Od tragičnog Edwarda Scissorhandsa, preko Ed Wooda i Ichaboda Cranea, pa sve do Sweeneyja
+                            Todda i Ludog Šeširdžije — Depp je utjelovio Burtonove najdublje autsajdere.
+                        </p>
+                        <span class="collab-roles-tag">Edward • Ed Wood • Ichabod • Sweeney Todd</span>
+                    </article>
+
+                    <article class="collab-card purple">
+                        <div class="collab-top">
+                            <span class="material-symbols-outlined icon-purple">auto_awesome</span>
+                            <span class="collab-count">Kultne Muze</span>
+                        </div>
+                        <h3>Winona Ryder &amp; Helena Bonham Carter</h3>
+                        <span class="collab-role" data-i18n="musesRole">Kraljice Gotske Ekscentričnosti</span>
+                        <p data-i18n="musesDesc">
+                            Winona Ryder (Lydia Deetz, Kim Boggs) i Helena Bonham Carter (Mrs. Lovett, Emily, Crvena
+                            Kraljica) дале su Burtonovim filmovima nezaboravnu emocionalnu i teatralnu snagu.
+                        </p>
+                        <span class="collab-roles-tag">Lydia Deetz • Emily • Mrs. Lovett • Red Queen</span>
+                    </article>
+                </div>
+            </section>
+
+            <!-- ART & STYLE SECTION: BURTON VISUAL GLOSSARY (Custom Hand-Crafted SVGs) -->
+            <section id="visual-glossary" class="glossary-section scroll-reveal">
+                <div class="section-header">
+                    <div class="vault-kicker">
+                        <span class="material-symbols-outlined icon-orange">brush</span>
+                        <span data-i18n="glossaryKicker">Anatomija Ekspresionizma</span>
+                    </div>
+                    <h2 class="section-title hover-chromatic glitch-target" data-i18n="glossaryTitle">
+                        Burtonov Vizualni Rječnik
+                    </h2>
+                    <p class="section-subtitle" data-i18n="glossarySubtitle">
+                        Četiri prepoznatljiva grafička motiva iz Burtonovih skica i filmova, ilustrovana vektorskom
+                        grafikom
+                    </p>
+                </div>
+
+                <div class="glossary-grid">
+                    <!-- SVG 1: The Spiral Hill -->
+                    <div class="glossary-card">
+                        <div class="glossary-svg-box">
+                            <svg viewBox="0 0 120 120" fill="none">
+                                <circle cx="88" cy="30" r="18" fill="rgba(255, 182, 141, 0.2)" />
+                                <circle cx="88" cy="30" r="13" fill="#ffb68d" />
+                                <path
+                                    d="M10 110 Q30 70 55 60 T75 40 A14 14 0 1 1 52 46 A7 7 0 1 0 62 42"
+                                    stroke="#ff7700"
+                                    stroke-width="4"
+                                    stroke-linecap="round"
+                                    fill="none"
+                                />
+                                <path d="M10 110 L110 110" stroke="#584235" stroke-width="2" />
+                            </svg>
+                        </div>
+                        <h4 data-i18n="motif1Title">1. Hipnotička Spirala</h4>
+                        <p data-i18n="motif1Desc">
+                            Uvijeni brežuljci i spiralna stepeništa inspirisana njemačkim ekspresionizmom (*Kabinet dr.
+                            Caligarija*) simboliziraju unutrašnji vrtlog uma.
+                        </p>
+                    </div>
+
+                    <!-- SVG 2: Beetlejuice Stripes -->
+                    <div class="glossary-card">
+                        <div class="glossary-svg-box">
+                            <svg viewBox="0 0 120 120" fill="none">
+                                <rect
+                                    x="18"
+                                    y="18"
+                                    width="84"
+                                    height="84"
+                                    rx="12"
+                                    fill="#09060f"
+                                    stroke="#2ff801"
+                                    stroke-width="2"
+                                />
+                                <path
+                                    d="M32 18 L32 102 M50 18 L50 102 M68 18 L68 102 M86 18 L86 102"
+                                    stroke="#e6e0ee"
+                                    stroke-width="7"
+                                />
+                                <circle cx="60" cy="60" r="18" fill="#1a1226" stroke="#ff7700" stroke-width="2.5" />
+                                <circle cx="60" cy="60" r="6" fill="#2ff801" />
+                            </svg>
+                        </div>
+                        <h4 data-i18n="motif2Title">2. Monohromatske Pruge</h4>
+                        <p data-i18n="motif2Desc">
+                            Oštre crno-bijele pruge (odijelo Betelgeusea, čarape vještica, Pješčani crv) stvaraju
+                            optičku napetost između reda i karnevalskog haosa.
+                        </p>
+                    </div>
+
+                    <!-- SVG 3: Stitched Ragdoll Motif -->
+                    <div class="glossary-card">
+                        <div class="glossary-svg-box">
+                            <svg viewBox="0 0 120 120" fill="none">
+                                <path
+                                    d="M60 95 C30 75 20 50 20 35 A18 18 0 0 1 60 30 A18 18 0 0 1 100 35 C100 50 90 75 60 95 Z"
+                                    fill="#241a33"
+                                    stroke="#ccbeff"
+                                    stroke-width="2.5"
+                                />
+                                <path d="M35 32 Q60 58 85 42" stroke="#ff2e4c" stroke-width="2.5" fill="none" />
+                                <path
+                                    d="M42 34 L38 42 M52 40 L48 48 M62 44 L58 52 M72 44 L70 52"
+                                    stroke="#e6e0ee"
+                                    stroke-width="2"
+                                />
+                            </svg>
+                        </div>
+                        <h4 data-i18n="motif3Title">3. Šavovi i Zakrpe</h4>
+                        <p data-i18n="motif3Desc">
+                            Od Sally i Frankenweenieja do Catwoman — vidljivi šavovi na koži i tkanini pokazuju likove
+                            koji se doslovno drže na okupu uprkos slomljenom svijetu.
+                        </p>
+                    </div>
+
+                    <!-- SVG 4: Big-Eyed Melancholic Outsider -->
+                    <div class="glossary-card">
+                        <div class="glossary-svg-box">
+                            <svg viewBox="0 0 120 120" fill="none">
+                                <ellipse
+                                    cx="60"
+                                    cy="60"
+                                    rx="34"
+                                    ry="42"
+                                    fill="#1a1226"
+                                    stroke="#a395db"
+                                    stroke-width="2"
+                                />
+                                <circle cx="45" cy="54" r="12" fill="#e6e0ee" stroke="#09060f" stroke-width="2" />
+                                <circle cx="75" cy="54" r="12" fill="#e6e0ee" stroke="#09060f" stroke-width="2" />
+                                <circle cx="45" cy="54" r="4" fill="#09060f" />
+                                <circle cx="75" cy="54" r="4" fill="#09060f" />
+                                <circle cx="47" cy="51" r="1.5" fill="#2ff801" />
+                                <circle cx="77" cy="51" r="1.5" fill="#2ff801" />
+                                <path
+                                    d="M54 82 Q60 78 66 82"
+                                    stroke="#a78b7c"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                />
+                            </svg>
+                        </div>
+                        <h4 data-i18n="motif4Title">4. Krupne Melankolične Oči</h4>
+                        <p data-i18n="motif4TitleDesc">
+                            Ogromne, izražajne oči na blijedim licima i vitkim siluetama otkrivaju ranjivost likova koji
+                            više osjećaju nego što govore.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PLAYABLE DANNY ELFMAN GOTHIC ORGAN KEYBOARD SECTION -->
+            <section id="organ-keyboard-section" class="organ-section scroll-reveal">
+                <div class="organ-card gothic-glow-box">
+                    <div class="section-header">
+                        <div class="vault-kicker">
+                            <span class="material-symbols-outlined icon-green">piano</span>
+                            <span data-i18n="organKicker">Web Audio Sintisajzer Uživo</span>
+                        </div>
+                        <h2 class="section-title hover-chromatic glitch-target" data-i18n="organSectionTitle">
+                            Sviraj Gotske Orgulje Dannyja Elfmana
+                        </h2>
+                        <p class="section-subtitle" data-i18n="organSectionSubtitle">
+                            Klikni na tipke ispod ili koristi tastaturu (tipke <strong>A – L</strong>) za sviranje
+                            harmonijske molske skale u katedralnoj akustici
+                        </p>
+                    </div>
+
+                    <div class="organ-keyboard" role="group" aria-label="Klavijatura gotskih orgulja">
+                        <button type="button" class="organ-key" data-freq="293.66" data-key="A">
+                            <span class="note-name">D4</span>
+                            <kbd>A</kbd>
+                        </button>
+                        <button type="button" class="organ-key" data-freq="329.63" data-key="S">
+                            <span class="note-name">E4</span>
+                            <kbd>S</kbd>
+                        </button>
+                        <button type="button" class="organ-key minor-key" data-freq="349.23" data-key="D">
+                            <span class="note-name">F4</span>
+                            <kbd>D</kbd>
+                        </button>
+                        <button type="button" class="organ-key" data-freq="392.00" data-key="F">
+                            <span class="note-name">G4</span>
+                            <kbd>F</kbd>
+                        </button>
+                        <button type="button" class="organ-key" data-freq="440.00" data-key="G">
+                            <span class="note-name">A4</span>
+                            <kbd>G</kbd>
+                        </button>
+                        <button type="button" class="organ-key minor-key" data-freq="466.16" data-key="H">
+                            <span class="note-name">B♭4</span>
+                            <kbd>H</kbd>
+                        </button>
+                        <button type="button" class="organ-key sharp-key" data-freq="554.37" data-key="J">
+                            <span class="note-name">C♯5</span>
+                            <kbd>J</kbd>
+                        </button>
+                        <button type="button" class="organ-key" data-freq="587.33" data-key="K">
+                            <span class="note-name">D5</span>
+                            <kbd>K</kbd>
+                        </button>
+                        <button type="button" class="organ-key minor-key" data-freq="698.46" data-key="L">
+                            <span class="note-name">F5</span>
+                            <kbd>L</kbd>
+                        </button>
+                    </div>
+
+                    <div class="organ-presets">
+                        <button type="button" class="terror-btn btn-ecto" onclick="playMelodyPreset('thisIsHalloween')">
+                            <span class="material-symbols-outlined">music_note</span>
+                            <span>This Is Halloween Motiv</span>
+                        </button>
+                        <button
+                            type="button"
+                            class="terror-btn btn-chord"
+                            onclick="playMelodyPreset('beetlejuiceTheme')"
+                        >
+                            <span class="material-symbols-outlined">queue_music</span>
+                            <span>Beetlejuice Fanfara</span>
+                        </button>
+                        <button type="button" class="terror-btn btn-blood" onclick="playMelodyPreset('corpsePiano')">
+                            <span class="material-symbols-outlined">library_music</span>
+                            <span>Victorov Klavirski Duet</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- QUOTE CAROUSEL ("MISLI IZ SJENKE") -->
+            <section id="quote-carousel-section" class="carousel-section scroll-reveal">
+                <div class="carousel-card">
+                    <div class="vault-kicker">
+                        <span class="material-symbols-outlined icon-purple">format_quote</span>
+                        <span data-i18n="quotesKicker">Misli iz Sjenke</span>
+                    </div>
+
+                    <div class="quote-slide-Viewport" aria-live="polite">
+                        <blockquote id="carousel-quote-text" class="carousel-quote-text">
+                            „Ludilo jedne osobe je stvarnost druge osobe.“
+                        </blockquote>
+                        <cite id="carousel-quote-author" class="carousel-quote-author"> — Tim Burton </cite>
+                    </div>
+
+                    <div class="carousel-controls">
+                        <button type="button" id="quote-prev-btn" class="carousel-nav-btn" aria-label="Prethodni citat">
+                            <span class="material-symbols-outlined">chevron_left</span>
+                        </button>
+                        <div id="quote-dots" class="quote-dots" role="tablist" aria-label="Odabir citata"></div>
+                        <button type="button" id="quote-next-btn" class="carousel-nav-btn" aria-label="Sljedeći citat">
+                            <span class="material-symbols-outlined">chevron_right</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BURTON-STYLE QUIZ ("KOJI SI TIM BURTON LIK?") -->
+            <section id="burton-quiz" class="quiz-section scroll-reveal">
+                <div class="quiz-card gothic-glow-box">
+                    <div class="section-header">
+                        <div class="vault-kicker">
+                            <span class="material-symbols-outlined icon-orange">psychology_alt</span>
+                            <span data-i18n="quizKicker">Psihološki Test Onostranog</span>
+                        </div>
+                        <h2 class="section-title hover-chromatic glitch-target" data-i18n="quizTitle">
+                            Koji si Tim Burton lik?
+                        </h2>
+                        <p class="section-subtitle" data-i18n="quizSubtitle">
+                            Odgovori na 5 gotskih pitanja i otkrij svog dvojnika iz Burtonovog univerzuma
+                        </p>
+                    </div>
+
+                    <div id="quiz-container" class="quiz-body">
+                        <div class="quiz-progress-bar">
+                            <div id="quiz-progress-fill" class="quiz-progress-fill" style="width: 20%"></div>
+                        </div>
+                        <div id="quiz-step-indicator" class="quiz-step-indicator">Pitanje 1 / 5</div>
+                        <h3 id="quiz-question-text" class="quiz-question-text"></h3>
+                        <div id="quiz-options" class="quiz-options"></div>
+                    </div>
+
+                    <div id="quiz-result" class="quiz-result hidden" aria-live="polite">
+                        <div id="quiz-result-icon" class="quiz-result-icon">🎃</div>
+                        <span class="vault-badge green" data-i18n="quizResultBadge">TVOJ GOTSKI DVOJNIK</span>
+                        <h3 id="quiz-result-title" class="quiz-result-title"></h3>
+                        <p id="quiz-result-desc" class="quiz-result-desc"></p>
+                        <button type="button" id="quiz-restart-btn" class="cta-button">
+                            <span class="material-symbols-outlined">replay</span>
+                            <span data-i18n="quizRetakeBtn">Ponovi Kviz</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- HOLLYWOOD WALK OF FAME SPOTLIGHT WITH STOP-MOTION GUARDIAN PUMPKINS -->
+            <section id="walk-of-fame" class="walk-of-fame-section scroll-reveal">
+                <div class="fame-card gothic-glow-box">
+                    <div class="fame-cobweb" aria-hidden="true">
+                        <svg viewBox="0 0 100 100" fill="none" stroke="#ff7700" stroke-width="0.8">
+                            <path d="M100,0 L0,0 M100,0 L0,100 M100,0 L100,100"></path>
+                            <path d="M100,25 Q75,25 75,0 M100,50 Q50,50 50,0 M100,75 Q25,75 25,0"></path>
+                        </svg>
+                    </div>
+
+                    <!-- Flanking Guardian Jack-o'-Lanterns with Stop-Motion Animation -->
+                    <div class="guardian-pumpkin pumpkin-left stop-motion-bob" aria-hidden="true">
+                        <span class="pumpkin-emoji">🎃</span>
+                        <span class="pumpkin-tag">#2788</span>
+                    </div>
+                    <div
+                        class="guardian-pumpkin pumpkin-right stop-motion-bob"
+                        style="animation-delay: 0.5s"
+                        aria-hidden="true"
+                    >
+                        <span class="pumpkin-emoji">🎃</span>
+                        <span class="pumpkin-tag">HOLLYWOOD</span>
+                    </div>
+
+                    <div class="fame-star-icon animate-candle">
+                        <span class="material-symbols-outlined">star</span>
+                    </div>
+
+                    <span class="fame-kicker">Hollywood Walk of Fame • Zvijezda #2788</span>
+
+                    <blockquote class="fame-quote">
+                        <p class="hover-chromatic" data-i18n="fameQuote">
+                            „Filmski stvaralac Tim Burton dobio je 2788. zvijezdu na holivudskoj Stazi slavnih 3.
+                            septembra 2024. godine.“
+                        </p>
+                        <cite>— Hollywood Walk of Fame</cite>
+                    </blockquote>
+
+                    <p class="disclaimer">
+                        <small>
+                            *Detalji biografije preuzeti uz dozvolu arhiva
+                            <a
+                                href="https://www.remindmagazine.com/wp-content/uploads/2024/09/tim-burton-walk-of-fame-star-1420x798.jpg"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                >Tim Burton</a
+                            >.
+                        </small>
+                    </p>
+                </div>
+            </section>
+
+            <!-- WIKIPEDIA TRIBUTE CALL TO ACTION SECTION -->
+            <section id="wiki-section" class="wiki-section scroll-reveal">
+                <div class="wiki-card">
+                    <div class="wiki-icon">
+                        <span class="material-symbols-outlined">menu_book</span>
+                    </div>
+                    <h3 class="wiki-title hover-chromatic glitch-target" data-i18n="wikiTitle">
+                        Zaronite Dublje u Burtonov Svemir
+                    </h3>
+                    <p class="wiki-text" data-i18n="wikiText">
+                        Ako imate vremena, pročitajte više o ovom nevjerovatno talentovanom filmskom stvaraocu na:
+                    </p>
+                    <!-- Animated Gradient Ghost Button (vjezbe3/animated gradient ghost button) -->
+                    <a
+                        href="https://en.wikipedia.org/wiki/Tim_Burton"
+                        id="tribute-link"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <span data-i18n="wikiBtn">Wikipedia Arhiv</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="site-footer">
+                <div class="footer-inner">
+                    <div class="footer-brand">
+                        <span class="material-symbols-outlined icon-orange animate-candle">pest_control</span>
+                        <span class="hover-chromatic" data-i18n="footerBrand">Arhiv posvećen Timu Burtonu</span>
+                    </div>
+                    <div class="footer-meta">
+                        <span class="meta-live">
+                            <span class="ping-dot"></span>
+                            <span data-i18n="footerCurated">Uredili ljubitelji gotskog filma</span>
+                        </span>
+                        <span>•</span>
+                        <span data-i18n="footerInk">U tinti i sjenkama</span>
+                    </div>
+                    <div class="footer-copy">
+                        © <span id="footer-year">2026</span>
+                        <span data-i18n="footerCopy">Ekspresionistička Odiseja. Sve gotske duše su dobrodošle.</span>
+                    </div>
+                </div>
             </footer>
         </div>
+
+        <script src="script.js"></script>
     </body>
 </html>

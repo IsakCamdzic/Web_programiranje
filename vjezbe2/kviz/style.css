@@ -1,0 +1,80 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #eef5f9;
+    color: #222;
+    margin: 0;
+    padding: 20px;
+}
+
+/* Centriranje naslova i uvodnog teksta */
+h1 {
+    text-align: center;
+    letter-spacing: 5px;
+    margin-bottom: 10px;
+}
+
+.uvod {
+    text-align: center;
+    font-size: 16px;
+    margin-bottom: 25px;
+}
+
+/* Obrub i razmaci oko forme */
+form {
+    background-color: #d8e6ed;
+    max-width: 650px;
+    margin: 0 auto; /* Centriranje forme na sredinu ekrana */
+    padding: 25px 35px;
+    border: 2px solid #8fa8b5;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.pitanje {
+    margin-bottom: 20px;
+}
+
+h3 {
+    margin-bottom: 10px;
+    font-size: 17px;
+}
+
+label {
+    margin-right: 15px;
+    line-height: 1.8;
+    cursor: pointer;
+}
+
+/* Stil za dugme i efekat lebdenja (hover) */
+.dugme-okvir {
+    text-align: center;
+    margin-top: 25px;
+}
+
+button {
+    background-color: #49a0b5;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 10px 25px;
+    border: 1px solid #357d8f;
+    border-radius: 6px;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    transition:
+        background-color 0.3s ease,
+        transform 0.1s ease;
+}
+
+button:hover {
+    background-color: #357d8f; /* Tamnija nijansa kada se pređe mišem */
+    transform: scale(1.02);
+}
+
+/* Stil za footer */
+footer {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 14px;
+    color: #333;
+}
