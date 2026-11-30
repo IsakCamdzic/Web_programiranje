@@ -1,0 +1,143 @@
+/* 1. RESET I OSNOVNA PODEŠAVANJA */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #737373; 
+  color: #333333;
+  line-height: 1.5;
+}
+
+/* 2. GLAVNI BIJELI KONTEJNER (CENTRIČAN) */
+.stranica-kontejner {
+  width: 80%;
+  max-width: 1000px;
+  margin: 0 auto; /* Centrira kontejner vodoravno */
+  background-color: #ffffff;
+  min-height: 50vh;
+  
+}
+
+/* 3. ZAGLAVLJE (LOGO I NAZIV AKADEMIJE) */
+.zaglavlje {
+  display: flex;
+  align-items: center;
+  padding: 20px 30px;
+  gap: 20px;
+}
+
+.logo-slika {
+  width: 60%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* 4. CRVENA NAVIGACIJSKA TRAKA */
+.glavna-navigacija {
+  background-color: #bf1818; 
+}
+
+.glavna-navigacija ul {
+  list-style: none;
+  display: flex; /* Postavlja linkove vodoravno */
+  justify-content: space-around; /* Ravnomjerno raspoređuje stavke */
+  padding: 12px 10px;
+}
+
+.glavna-navigacija li a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+.glavna-navigacija li a:hover {
+  text-decoration: underline;
+}
+
+/* 5. GLAVNI SADRŽAJ */
+.sadrzaj {
+  padding: 30px 40px;
+}
+
+.naslov-sekcije {
+  color: #bf1818;
+  font-size: 1.4rem;
+  margin-bottom: 20px;
+}
+
+/* Gornji dio: tekst s lijeve strane, slika s desne */
+.red-sadrzaja {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 30px;
+  margin-bottom: 20px;
+}
+
+.tekstualni-dio {
+  flex: 1; /* Zauzima preostali prostor s lijeve strane */
+}
+
+.tekstualni-dio p {
+  margin-bottom: 14px;
+  font-size: 0.95rem;
+}
+
+.popis-skupina {
+  margin-left: 25px;
+  margin-bottom: 14px;
+  font-size: 0.95rem;
+}
+
+.popis-skupina li {
+  margin-bottom: 5px;
+}
+
+/* Slika s okvirom i sjenom */
+.slika-dio {
+  flex-shrink: 0;
+}
+
+.slika-okvir {
+  width: 280px;
+  height: auto;
+  border: 1px solid #dcdcdc;
+  padding: 4px;
+  background-color: #ffffff;
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.15); /* Blaga sjena oko slike */
+}
+
+/* Donji tekstualni dio */
+.donji-tekst p {
+  margin-bottom: 14px;
+  font-size: 0.95rem;
+}
+
+/* 6. POSEBNI CRVENI LINKOVI I NAGLAŠAVANJA */
+.naglaseno-crveno {
+  color: #bf1818;
+  font-weight: bold;
+}
+
+.crveni-link {
+  color: #bf1818;
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+/* 7. PODNOŽJE (FOOTER) */
+.podnozje {
+  background-color: #737373; /* Ista siva boja kao i pozadina */
+  color: #ffffff;
+  text-align: center;
+  padding: 15px;
+  font-size: 0.85rem;
+  margin-top: 40px;
+  border-top: 2px solid #bf1818;
+}

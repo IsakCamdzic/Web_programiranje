@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeskFlow — Practice</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header id="site_header">
+        <a href="#overview" class="brand">DeskFlow</a>
+        <nav aria-label="Main navigation">
+            <ul class="nav_list">
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#resources">Resources</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="overview">
+            <p class="hero_pill">HTML &amp; CSS Practice Target</p>
+            <h1>Build clean layouts from visual structure</h1>
+            <p class="hero_lead">
+                Interact with every section, switch viewport widths, and toggle layout guides to study how Flexbox and CSS Grid align.
+            </p>
+            <div class="hero_actions">
+                <button type="button" class="btn_primary">Explore Resources</button>
+                <button type="button" class="btn_secondary">Log Practice</button>
+            </div>
+            <div class="progress_card">
+                <div class="progress_header">
+                    <label for="progress_bar">Weekly Study Goal</label>
+                    <span>72% (18 of 25)</span>
+                </div>
+                <progress id="progress_bar" value="72" max="100">72%</progress>
+            </div>
+        </section>
+
+        <section id="resources">
+            <div id="grid_header">
+                <h2 class="section_title">Study Resources</h2>
+                <div class="filter_buttons">
+                    <button type="button" class="filter_btn active">All</button>
+                    <button type="button" class="filter_btn">Layout</button>
+                    <button type="button" class="filter_btn">Typography</button>
+                    <button type="button" class="filter_btn">Forms</button>
+                </div>
+            </div>
+
+            <div class="cards_grid">
+                <article class="grid_box">
+                    <div class="article_header">
+                        <span class="card_category">Layout</span>
+                        <button type="button" class="save_btn">Save</button>
+                    </div>
+                    <h3>Flexbox Alignment Field Guide</h3>
+                    <p>Master main-axis and cross-axis alignment for navbars, toolbars, and equal-height card footers.</p>
+                    <div class="article_footer">
+                        <div class="card_tags">
+                            <span class="tag">Flexbox</span>
+                            <span class="tag">Alignment</span>
+                        </div>
+                        <span class="read_time">12 min read</span>
+                    </div>
+                </article>
+
+                <article class="grid_box">
+                    <div class="article_header">
+                        <span class="card_category">Layout</span>
+                        <button type="button" class="save_btn">Save</button>
+                    </div>
+                    <h3>Responsive CSS Grid Cookbook</h3>
+                    <p>Build adaptive multi-column galleries and asymmetric page splits using fractional tracks, minmax bounds, and clean gap spacing. Notice how this longer description pushes the card height down while neighboring cards match it seamlessly.</p>
+                    <div class="article_footer">
+                        <div class="card_tags">
+                            <span class="tag">CSS Grid</span>
+                            <span class="tag">Tracks</span>
+                        </div>
+                        <span class="read_time">18 min read</span>
+                    </div>
+                </article>
+
+                <article class="grid_box">
+                    <div class="article_header">
+                        <span class="card_category">Typography</span>
+                        <button type="button" class="save_btn">Save</button>
+                    </div>
+                    <h3>Fluid Type and Spacing Scales</h3>
+                    <p>Establish readable hierarchy using consistent line heights and restrained contrast.</p>
+                    <div class="article_footer">
+                        <div class="card_tags">
+                            <span class="tag">Scale</span>
+                            <span class="tag">Rhythm</span>
+                        </div>
+                        <span class="read_time">9 min read</span>
+                    </div>
+                </article>
+
+                <article class="grid_box">
+                    <div class="article_header">
+                        <span class="card_category">Forms</span>
+                        <button type="button" class="save_btn">Save</button>
+                    </div>
+                    <h3>Accessible Interactive Controls</h3>
+                    <p>Pair explicit labels, grouped radio fieldsets, and live range readouts so keyboard and screen-reader users can complete forms effortlessly.</p>
+                    <div class="article_footer">
+                        <div class="card_tags">
+                            <span class="tag">Forms</span>
+                            <span class="tag">Focus</span>
+                        </div>
+                        <span class="read_time">15 min read</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="practice">
+            <h2 class="section_title">Practice Log &amp; Suggestions</h2>
+            <div class="split_layout">
+                <div class="table_container">
+                    <table>
+                        <caption>Study Progress Log</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Module</th>
+                                <th scope="col">Topic</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Hours</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Semantic Page Landmarks</td>
+                                <td>HTML</td>
+                                <td><span class="badge badge_completed">Completed</span></td>
+                                <td>3.5h</td>
+                            </tr>
+                            <tr>
+                                <td>Box Model and Positioning</td>
+                                <td>CSS</td>
+                                <td><span class="badge badge_completed">Completed</span></td>
+                                <td>4.0h</td>
+                            </tr>
+                            <tr>
+                                <td>Flexbox Navbar and Cards</td>
+                                <td>CSS</td>
+                                <td><span class="badge badge_completed">Completed</span></td>
+                                <td>5.5h</td>
+                            </tr>
+                            <tr>
+                                <td>Auto-Fit Grid Gallery</td>
+                                <td>CSS</td>
+                                <td><span class="badge badge_progress">In Progress</span></td>
+                                <td>3.0h</td>
+                            </tr>
+                            <tr>
+                                <td>Accessible Form Controls</td>
+                                <td>HTML/CSS</td>
+                                <td><span class="badge badge_planned">Planned</span></td>
+                                <td>2.0h</td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="3">Total logged</td>
+                                <td>18.0h</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+                <form action="" id="resource_form">
+                    <h3 class="form_title">Suggest a Resource</h3>
+
+                    <div class="form_field">
+                        <label class="input_label" for="title_input">Resource Title</label>
+                        <input id="title_input" name="title" type="text" placeholder="e.g., CSS Subgrid Basics" required>
+                    </div>
+
+                    <div class="form_field">
+                        <label class="input_label" for="email_input">Your Email (optional)</label>
+                        <input id="email_input" name="email" type="email" placeholder="you@example.com">
+                    </div>
+
+                    <div class="form_field">
+                        <label class="input_label" for="category_dropdown">Category</label>
+                        <select name="category" id="category_dropdown">
+                            <option value="layout">Layout</option>
+                            <option value="typography">Typography</option>
+                            <option value="forms">Forms</option>
+                        </select>
+                    </div>
+
+                    <fieldset class="form_fieldset">
+                        <legend class="input_label">Difficulty</legend>
+                        <div class="radio_group">
+                            <label><input type="radio" name="difficulty" value="beginner" checked> Beginner</label>
+                            <label><input type="radio" name="difficulty" value="intermediate"> Intermediate</label>
+                            <label><input type="radio" name="difficulty" value="advanced"> Advanced</label>
+                        </div>
+                    </fieldset>
+
+                    <div class="form_field">
+                        <div class="range_header">
+                            <label class="input_label" for="reading_range">Estimated Reading Time</label>
+                            <output for="reading_range">15 min</output>
+                        </div>
+                        <input id="reading_range" name="minutes" type="range" min="5" max="60" value="15">
+                    </div>
+
+                    <div class="form_field">
+                        <label class="input_label" for="notes">Notes</label>
+                        <textarea id="notes" name="notes" rows="3" placeholder="Why is this helpful?"></textarea>
+                    </div>
+
+                    <label class="checkbox_label">
+                        <input type="checkbox" name="digest">
+                        Feature in weekly digest
+                    </label>
+
+                    <button type="submit" id="submit_button" class="btn_primary">Submit Suggestion</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="faq">
+            <h2 class="section_title">Layout Questions</h2>
+            <div class="faq_list">
+                <details open>
+                    <summary>How should I structure the page before adding colors?</summary>
+                    <p>Start with semantic landmarks (header, nav, main, section, footer) and verify the reading order on a single column. Add spacing and layout containers next, then apply surface colors last.</p>
+                </details>
+
+                <details>
+                    <summary>Why do the cards stay equal even with different text lengths?</summary>
+                    <p>CSS Grid stretches items in the same row to match the tallest card. Inside each card, a vertical Flexbox column pushes the footer down with automatic top margin so tags and read times align along the bottom edge.</p>
+                </details>
+
+                <details>
+                    <summary>When should the two-column table and form section stack vertically?</summary>
+                    <p>Stack the split section into a single column once the container becomes too narrow for both the 4-column table and the form inputs to remain comfortable—switch to Tablet or Mobile above to see the breakpoint in action.</p>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <footer id="site_footer">
+        <div class="footer_brand">
+            <span class="brand">DeskFlow</span>
+            <p>A compact interactive reference layout for practicing semantic HTML, Flexbox, and CSS Grid.</p>
+        </div>
+
+        <div class="footer_links">
+            <div class="footer_col">
+                <h3>Sections</h3>
+                <ul>
+                    <li><a href="#overview">Overview</a></li>
+                    <li><a href="#resources">Resources</a></li>
+                    <li><a href="#practice">Practice Log</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+            </div>
+
+            <div class="footer_col">
+                <h3>Concepts</h3>
+                <ul>
+                    <li>Sticky Header</li>
+                    <li>Equal-Height Cards</li>
+                    <li>Native Disclosures</li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

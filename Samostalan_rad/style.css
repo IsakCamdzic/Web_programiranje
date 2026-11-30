@@ -1,0 +1,334 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --background-color: #0F172A;
+    --surface-color: #1E293B;
+    --subtle-surface-color: #273449;
+    --primary-text-color: #F8FAFC;
+    --secondary-text-color: #94A3B8;
+    --divider-color: #334155;
+    --primary-accent-color: #4F46E5;
+    --accent-hover-color: #6366F1;
+    --accent-text-color: #818CF8;
+    --accent-tint-color: #1E1B4B;
+    --status-completed-color: #052E16;
+    --status-inprogress-color: #052E16;
+    --status-planned-color: #082F49;
+}
+
+body {
+    background-color: var(--background-color);
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+a {
+    color: var(--primary-text-color);
+    text-decoration: none;
+}
+
+#site_header {
+    height: 6vh;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: row;
+    background-color: var(--surface-color);
+    color: var(--primary-text-color);
+    border-bottom: 2px solid var(--divider-color);
+    border-top: 2px solid var(--divider-color);
+}
+
+.brand {
+    width: 15%;
+    align-content: center;
+    text-align: center;
+    font-size: 20px;
+}
+
+.nav_list {
+    width: 400px;
+    height: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    align-items: center;
+    padding: 1em;
+}
+
+.nav_list li {
+    list-style: none;
+}
+
+.nav_list li a {
+    color: var(--secondary-text-color)
+}
+
+.nav_list li a:hover {
+    color: var(--primary-text-color)
+}
+
+#overview {
+    color: var(--primary-text-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 3rem;
+    border-bottom: 2px solid var(--divider-color);
+}
+
+.hero_pill {
+    background-color: var(--surface-color);
+    color: var(--secondary-text-color);
+    width: 15%;
+    text-align: center;
+    padding: 0.7em;
+    margin-bottom: 2rem;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+h1 {
+    margin-bottom: 2rem;
+}
+
+.hero_lead {
+    margin-bottom: 1.5rem;
+    color: var(--secondary-text-color);
+    width: 700px;
+    text-align: center;
+    font-size: 16px;
+}
+
+.hero_actions {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    width: 400px;
+}
+
+.hero_actions button {
+    padding: 1em 1.5em;
+    margin: 0.5em;
+    background-color: var(--surface-color);
+    color: var(--primary-text-color);
+    font-size: 14px;
+    border: none;
+    border-radius: 25px;
+}
+
+.hero_actions .btn_secondary:hover {
+    cursor: pointer;
+    background-color: var(--subtle-surface-color);
+}
+
+.hero_actions .btn_primary {
+    cursor: pointer;
+    background-color: var(--primary-accent-color);
+}
+
+.progress_card{
+    width: 500px;
+    background-color: var(--surface-color);
+    padding: 1em;
+    border-radius: 20px;
+}
+
+.progress_header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.progress_header label {
+    color: var(--secondary-text-color);
+}
+
+#progress_bar {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 0.625rem;
+  border: none;
+  border-radius: 9999px;
+  background-color: var(--surface-color);
+  overflow: hidden;
+  display: block;
+}
+
+/* Track for Chrome, Edge, Brave, and Safari */
+#progress_bar::-webkit-progress-bar {
+  background-color: var(--subtle-surface-color);
+  border-radius: 9999px;
+}
+
+/* Filled bar for Chrome, Edge, Brave, and Safari */
+#progress_bar::-webkit-progress-value {
+  background-color: var(--primary-accent-color);
+  border-radius: 9999px;
+}
+
+
+/* Kontejner cijele sekcije (poravnanje sa ostatkom stranice) */
+#resources {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: 4rem 1.5rem;
+}
+
+/* Zaglavlje sekcije: naslov lijevo, filter dugmad desno */
+#grid_header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.section_title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+/* Grupa dugmadi za filtriranje */
+.filter_buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filter_btn {
+  padding: 0.45rem 0.95rem;
+  border-radius: 9999px;
+  border: 1px solid #334155;
+  background-color: #1e293b;
+  color: #94a3b8;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.filter_btn:hover {
+  border-color: #4f46e5;
+  color: #f8fafc;
+}
+
+.filter_btn.active {
+  background-color: #4f46e5;
+  border-color: #4f46e5;
+  color: #ffffff;
+}
+
+/* 2D Grid koji automatski raspoređuje kartice i drži ih iste visine */
+.cards_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Pojedinačna kartica — vertikalni Flexbox */
+.grid_box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  padding: 1.5rem;
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 0.875rem;
+  transition: transform 150ms ease, border-color 150ms ease;
+}
+
+.grid_box:hover {
+  transform: translateY(-2px);
+  border-color: #4f46e5;
+}
+
+/* Gornji red kartice: kategorija lijevo, Save dugme desno */
+.article_header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.card_category {
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  background-color: #1e1b4b;
+  color: #a5b4fc;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.save_btn {
+  padding: 0.3rem 0.7rem;
+  border-radius: 0.45rem;
+  border: 1px solid #334155;
+  background-color: transparent;
+  color: #94a3b8;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.save_btn:hover {
+  background-color: #273449;
+  color: #f8fafc;
+}
+
+/* Naslov i opis unutar kartice */
+.grid_box h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #f8fafc;
+}
+
+.grid_box p {
+  margin: 0;
+  font-size: 0.925rem;
+  line-height: 1.6;
+  color: #94a3b8;
+}
+
+/* Donji red kartice: margin-top: auto gura sve na samo dno */
+.article_footer {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid #334155;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.card_tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tag {
+  padding: 0.2rem 0.55rem;
+  border-radius: 0.375rem;
+  background-color: #273449;
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.read_time {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  white-space: nowrap;
+}
