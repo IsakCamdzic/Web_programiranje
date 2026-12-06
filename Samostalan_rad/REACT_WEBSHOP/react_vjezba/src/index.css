@@ -1,0 +1,151 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  max-width: 1280px;
+  margin-inline: auto;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  background-color: var(--bg-page);
+}
+
+:root {
+  /* Dark Theme (Default — sampled from KeyCraft preview) */
+  --bg-page: #0B0F1A;
+  --bg-surface: #111625;
+  --bg-subtle: #1A2136;
+  --border: #232B42;
+  --border-subtle: #1D2438;
+
+  --text-primary: #F8FAFC;
+  --text-muted: #94A3B8;
+
+  --accent: #6366F1;
+  --accent-hover: #818CF8;
+  --accent-soft: #1E2243;
+  --accent-text: #A5B4FC;
+
+  /* Status & Accents */
+  --success: #34D399;
+  --success-bg: #132A2E;
+  --warning: #FBBF24;
+  --danger: #F43F5E;
+  --danger-bg: #2D182B;
+
+  /* Subtle hero corner glow */
+  --hero-gradient: radial-gradient(
+    circle at top right,
+    rgba(99, 102, 241, 0.14),
+    transparent 55%
+  );
+}
+
+[data-theme="light"] {
+  --bg-page: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F1F5F9;
+  --border: #E2E8F0;
+  --border-subtle: #CBD5E1;
+
+  --text-primary: #0F172A;
+  --text-muted: #475569;
+
+  --accent: #4F46E5;
+  --accent-hover: #4338CA;
+  --accent-soft: #EEF2FF;
+  --accent-text: #4338CA;
+
+  --success: #059669;
+  --success-bg: #ECFDF5;
+  --warning: #D97706;
+  --danger: #E11D48;
+  --danger-bg: #FFF1F2;
+
+  --hero-gradient: radial-gradient(
+    circle at top right,
+    rgba(79, 70, 229, 0.08),
+    transparent 55%
+  );
+}
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    display: flex;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+    width: 100%;
+    color: var(--text-primary);
+}
+
+.logo_naziv {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    align-items: center;
+}
+
+.logo {
+    background-color: var(--accent);
+    padding: 5px 10px;
+    font-size: large;
+    font-weight: 700;
+    border-radius: 5px;
+}
+
+.header_buttons {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 30px;
+    margin-left: auto;
+}
+.header_buttons .theme {
+    border: 1px solid var(--border);
+}
+
+.header_buttons .theme:hover {
+    border: 1px solid var(--accent-hover);
+}
+
+.header_buttons button {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 0.5rem;
+    border-radius: 10px;
+    border: none;
+    color: var(--accent-text);
+    background-color: var(--bg-page);
+    font-size: 16px;
+}
+
+.header_button:hover {
+    cursor: pointer;
+    color: var(--accent-hover);
+}
+svg {
+    width: 16px;
+    height: 16px;
+    margin-right: 3px;
+    
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    color: var(--text-muted);
+    padding: 1rem;
+}
+
+footer strong {
+    color: var(--accent-text);
+}
