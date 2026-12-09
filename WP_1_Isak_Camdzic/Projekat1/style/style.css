@@ -1,0 +1,200 @@
+/* 1. RESET I OSNOVNA PODEŠAVANJA */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Instrument Sans", sans-serif;
+}
+
+:root {
+  --primary: #1F108E;
+  --on-primary: #FFFFFF;
+  --primary-container: #3730A3;
+  --on-primary-container: #E2DFFF;
+  --secondary: #9B4500;
+  --on-secondary: #FFFFFF;
+  --secondary-container: #FFDBCA;
+  --on-secondary-container: #331200;
+  --tertiary: #511C00;
+  --on-tertiary: #FFFFFF;
+  --tertiary-container: #FFDBCC;
+  --on-tertiary-container: #351000;
+  --error: #BA1A1A;
+  --on-error: #FFFFFF;
+  --error-container: #FFDAD6;
+  --on-error-container: #93000A;
+  --background: #FCF9F4;
+  --on-background: #1C1C19;
+  --surface: #FCF9F4;
+  --surface-dim: #DCDAD5;
+  --surface-bright: #FCF9F4;
+  --surface-container-lowest: #FFFFFF;
+  --surface-container-low: #F6F3EE;
+  --surface-container: #F0EDE9;
+  --surface-container-high: #EBE8E3;
+  --surface-container-highest: #E5E2DD;
+  --on-surface: #1C1C19;
+  --surface-variant: #E4E0F1;
+  --on-surface-variant: #464553;
+  --outline: #777584;
+  --outline-variant: #C8C4D5;
+  --inverse-surface: #31302D;
+  --inverse-on-surface: #F3F0EB;
+  --inverse-primary: #C3C0FF;
+}
+
+:root.dark {
+  --primary: #C3C0FF;
+  --on-primary: #231691;
+  --primary-container: #3730A3;
+  --on-primary-container: #E2DFFF;
+  --secondary: #FFB68E;
+  --on-secondary: #532200;
+  --secondary-container: #AB4C00;
+  --on-secondary-container: #FFE2D5;
+  --tertiary: #FFB694;
+  --on-tertiary: #571F00;
+  --tertiary-container: #752C00;
+  --on-tertiary-container: #FE9562;
+  --error: #FFB4AB;
+  --on-error: #690005;
+  --error-container: #93000A;
+  --on-error-container: #FFDAD6;
+  --background: #131411;
+  --on-background: #E5E2DD;
+  --surface: #131411;
+  --surface-dim: #131411;
+  --surface-bright: #3A3936;
+  --surface-container-lowest: #0E0E0C;
+  --surface-container-low: #1C1C19;
+  --surface-container: #20201D;
+  --surface-container-high: #2A2A27;
+  --surface-container-highest: #353532;
+  --on-surface: #E5E2DD;
+  --surface-variant: #464553;
+  --on-surface-variant: #C8C4D5;
+  --outline: #918F9E;
+  --outline-variant: #464553;
+  --inverse-surface: #E5E2DD;
+  --inverse-on-surface: #31302D;
+  --inverse-primary: #544FC0;
+}
+
+aside {
+  width: 280px;               /* Širina sidebara prema dizajnu */
+  height: 100vh;              /* Od samog vrha do samog dna */
+  position: fixed;            /* Fiksiran uz lijevu ivicu */
+  top: 0;
+  left: 0;
+  padding: 28px 24px;         /* Unutrašnji razmak od ivica */
+  display: flex;
+  flex-direction: column;     /* Slaganje sekcija jedne ispod druge */
+  border-right: 1px solid #e0e0e0; /* Tanka linija sa desne strane */
+  background-color: var(--background);
+}
+
+/* --- 1. GORNJI DIO (Logo i naslovi) --- */
+.ipia_aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;    /* Poravnanje uz lijevu ivicu */
+  margin-bottom: 32px;        /* Razmak prije početka navigacije */
+}
+
+.ipia_aside img {
+  display: block;
+  width: 80px;                /* Veličina logotipa */
+  height: auto;
+  margin: 18px auto;
+
+}
+
+.ipia_aside p {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 10px;
+}
+
+.ipia_aside small {
+  font-size: 12.5px;
+  line-height: 1.45;
+  display: block;             /* Da bi margin i line-height radili pravilno */
+}
+
+/* --- 2. GLAVNA NAVIGACIJA --- */
+.main_nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;                   /* Razmak između linkova */
+}
+
+.main_nav a {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 18px;                  /* Razmak između ikonice i teksta */
+  padding: 11px 18px;         /* Daje oblik "dugmeta/pilule" kao na slici */
+  border-radius: 9999px;        /* Potpuno zaobljene ivice */
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--on-surface-variant);
+}
+
+.sidebar_footer small {
+  display: block;
+  font-size: 11.5px;
+}
+
+.main_nav a i {
+  font-size: 18px;
+  line-height: 1; /* Sprječava pomjeranje po visini */
+}
+
+.main_nav .active {
+  background-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.main_nav a:not(.active):hover {
+  background-color: var(--surface-container-low);
+  font-weight: 600;
+  color: var(--on-surface);
+}
+
+.main_nav a:not(.active):hover i {
+  color: var(--primary);
+  transform: translateX(3px); /* Blago pomjeri ikonicu udesno */
+}
+
+/* --- 3. FOOTER SIDEBARA (Na samom dnu) --- */
+.sidebar_footer {
+  margin-top: auto;           /* Gura ovaj blok skroz na dno sidebara */
+  display: flex;
+  flex-direction: column;
+  gap: 4px;                   /* Mali razmak između dva <small> teksta */
+  padding-top: 20px;
+  border-top: 1px solid var(--outline-variant);
+}
+
+.sidebar_footer small {
+  font-size: 12px;
+}
+
+#ipi_mail {
+  font-weight: 600;
+  color: var(--primary);
+}
+
+main {
+  width: 85%;
+  height: 100vh;
+  margin-left: 280px;
+  padding: 3rem;
+  background-color: var(--on-primary);
+}
