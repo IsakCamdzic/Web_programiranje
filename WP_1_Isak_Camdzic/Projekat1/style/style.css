@@ -173,16 +173,16 @@ aside {
 .radial_nav_item:hover .radial_sub {
   opacity: 1;
   pointer-events: auto;
-  transform: rotate(var(--angle)) translate(85px) rotate(calc(-1 * var(--angle))) scale(1);
+  transform: rotate(var(--angle)) translate(110px) rotate(calc(-1 * var(--angle))) scale(1);
 }
 
 .radial_nav_item:hover::after {
   content: "";
   position: absolute;
-  top: -40px;
-  right: -135px;
-  width: 260px;
-  height: 260px;
+  top: 50%;
+  right: -160px;
+  width: 310px;
+  height: 310px;
   transform: translateY(-50%);
   border-radius: 50%;
   z-index: -1; /* Iza kružića, ali drži :hover aktivnim dok prelaziš mišem */

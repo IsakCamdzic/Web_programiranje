@@ -1,0 +1,132 @@
+/* Uvodni tekst iznad tabele ("Pronadji nekoga ko...") */
+main > p:first-of-type {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+
+main table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 12px;
+  table-layout: fixed; 
+  margin: 0 -12px 1.5rem -12px;
+  width: calc(100% + 24px);
+}
+
+main table th,
+main table td {
+  height: 92px;
+  padding: 14px 12px;
+  text-align: center;
+  vertical-align: middle;
+  border-radius: 14px;
+  border: 1px solid var(--border-color);
+  font-size: 13.5px;
+  line-height: 1.35;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
+}
+
+
+main table th {
+  background-color: var(--icon-circle-bg);
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+main table td {
+  background-color: var(--card-bg);
+  color: var(--text-main);
+  font-weight: 500;
+}
+
+main table th:hover,
+main table td:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(31, 16, 142, 0.08);
+  border-color: var(--link-accent);
+}
+
+main table td:has(b) {
+  background-color: var(--badge-warm-bg);
+  color: var(--badge-warm-text);
+  border-color: var(--badge-warm-bg);
+}
+
+main table td b {
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+main table + p {
+  background-color: var(--panel-bg);
+  border: 1px solid var(--border-color);
+  border-bottom: none;
+  border-radius: 16px 16px 0 0;
+  padding: 18px 24px 4px 24px;
+  margin-bottom: 0;
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--text-main);
+}
+
+main table + p + p {
+  background-color: var(--panel-bg);
+  border: 1px solid var(--border-color);
+  border-top: none;
+  border-radius: 0 0 16px 16px;
+  padding: 2px 24px 18px 24px;
+  margin-bottom: 2rem;
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+
+main table .oznaceno {
+  background-color: var(--primary-bg);
+  color: var(--primary-text);
+  border-color: var(--primary-bg);
+}
+
+
+@media (max-width: 900px) {
+  main table {
+    border-spacing: 6px;
+    width: calc(100% + 12px);
+    margin-left: -6px;
+    margin-right: -6px;
+  }
+
+  main table th,
+  main table td {
+    height: 75px;
+    padding: 8px 6px;
+    font-size: 11.5px;
+  }
+}
+
+.save_btns {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 1rem;
+    gap: 20px;
+}
+
+.save_btns button {
+    padding: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 9999px;
+    cursor: pointer;
+    background-color: var(--icon-circle-bg);
+    color: var(--text-muted);
+}
+
+.save_btns button:hover {
+    border: 1px solid var(--primary-hover);
+    background-color: #C3C0FF;
+}
