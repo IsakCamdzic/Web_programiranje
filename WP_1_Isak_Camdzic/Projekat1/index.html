@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <title>IPI Akademija - O kursevima</title>
   <link rel="stylesheet" href="style/style.css">
+  <link rel="stylesheet" href="style/o_kursevima.css">
   <link rel="icon" type="favicon" href="photos/favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,7 +25,7 @@
 
       <!-- Glavna navigacija -->
       <nav class="main_nav">
-        <a href="#" class="active">
+        <a href="index.html" class="active">
           <i class="bi bi-mortarboard-fill"></i>
           <span>O kursevima</span>
         </a>
@@ -36,10 +37,25 @@
             <i class="bi bi-calendar3"></i>
             <span>Raspored kurseva</span>
           </a>
-          <a href="#">
-            <i class="bi bi-controller"></i>
-            <span>Student Fun Zone</span>
-          </a>
+          <!-- Student fun zone sa radijalnim menijem -->
+          <div class="radial_nav_item">
+            <a href="#">
+              <i class="bi bi-controller"></i>
+              <span>Student Fun Zone</span>
+            </a>
+              <a href="whiteboard.html" class="radial_sub" style="--angle: -60deg;" title="Whiteboard">
+                <i class="bi bi-easel"></i>
+              </a>
+              <a href="#igre" class="radial_sub" style="--angle: -20deg;" title="Mini igre">
+                <i class="bi bi-joystick"></i>
+              </a>
+              <a href="#nagrade" class="radial_sub" style="--angle: 20deg;" title="Rang lista">
+                <i class="bi bi-trophy"></i>
+              </a>
+              <a href="#" class="radial_sub" style="--angle: 60deg;" title="Nesto">
+                <i class="bi bi-lightning-charge"></i>
+              </a>
+          </div>
           <a href="#">
             <i class="bi bi-envelope"></i>
             <span>Kontakt</span>
@@ -54,29 +70,84 @@
     </aside>
 
     <main>
+      <div class="content_container">
       <!-- Gornja sekcija sa tekstom -->
       <section class="main_header">
-        <p>5+ godina ICT edukacije</p>
+        <span class="hero_pill">5+ godina ICT edukacije</span>
         <h1>O kursevima</h1>
-        <p><strong>IPI akademija</strong> više od pet godina održava stručne kurseve iz područja ICT-a.</p>
-        <p>Kursevi IPI namijenjeni su svima zainteresovanima za stjecanje osnovnih znanja o upotrebi informaciono-komunikacijskih tehnologija.</p>
+        <p id="ict"><strong>IPI akademija</strong> više od pet godina održava stručne kurseve iz područja ICT-a.</p>
+        <p class="namjena">Kursevi IPI namijenjeni su svima zainteresovanima za stjecanje osnovnih znanja o upotrebi informaciono-komunikacijskih tehnologija.</p>
       </section>
 
+      <h3>Kursevi su podijeljeni u nekoliko skupina:</h3>
       <div class="layout">
         <!-- Kartice za kurseve -->
+        
         <section class="skupine_grid">
-          <h3>Kursevi su podijeljeni u nekoliko skupina:</h3>
-          <div class="kurs_kartice"></div>
-          <div class="kurs_kartice"></div>
-          <div class="kurs_kartice"></div>
-          <div class="kurs_kartice"></div>
-          <div class="prijava"></div>
+          <div class="kurs_kartice">
+            <div class="ikone">
+                <i class="bi bi-laptop"></i>
+                <i class="bi bi-arrow-right"></i>
+            </div>
+            <p>Kursevi iz osnova upotrebe računara i Interneta</p>
+          </div>
+          <div class="kurs_kartice">
+            <div class="ikone">
+              <i class="bi bi-globe"></i>
+              <i class="bi bi-arrow-right"></i>
+            </div>
+            <p>Kursevi o web-tehnologijama, izradi web-stranica i web-sjedišta</p>
+          </div>
+          <div class="kurs_kartice">
+            <div class="ikone">
+              <i class="bi bi-shield-lock"></i>
+              <i class="bi bi-arrow-right"></i>
+            </div>
+            <p>Kursevi o Informatičkoj sigrnosti</p>
+          </div>
+          <div class="kurs_kartice">
+            <div class="ikone">
+              <i class="bi bi-terminal"></i>
+              <i class="bi bi-arrow-right"></i>
+            </div>
+              <p>Uvodni kursevi o Linuxu i drugi</p>
+          </div>
+          <div class="prijava">
+            <div class="naslov_prijava">
+              <i class="bi bi-info-circle"></i>
+              <h4>Prijava i posebne pogodnosti</h4>
+            </div>
+            <p class="placanje_info">Na osnovne kurseve mogu se prijaviti svi zainteresirani polaznici. Za polaznike koji su članovi akademske zajednice (studenti, nastavnici te uposlenici visokih učilišta i javnih znanstvenih instituta) osigurane su posebne pogodnosti (znatno niže cijene ili <strong>besplatni kursevi</strong>), a neke od pogodnosti primjenjuju se i na polaznike koji nisu članovi akademske zajednice.</p>
+            <p>I za nezaposlene su osigurani popusti za pohađanje kurseva.</p>
+          </div>
         </section>
         
         <!-- Desna strana pored kartica -->
          <section class="informacije">
-          <div class="ucionica"></div>
-          <div class="termini"></div>
+          <div class="ucionica">
+            <img src="photos/ipi_classroom_students.jpeg" alt="IPI Classroom Students">
+            <div class="ucionica_naslov">
+              <small>Savremena učionica</small>
+              <small id="kvadratura">50m<sup>2</sup></small>
+            </div>
+            <small>Kursevi se održavaju u moderno opremljenim klimatiziranim učionicama veličine 50m<sup>2</sup></small>
+          </div>
+          <div class="termini">
+              <div class="termini_section">
+                <h3 class="status_heading">
+                  Aktuelni termini
+                </h3>
+                <p>Objavljen je <strong>raspored kuresva</strong> za tekući mjesec.</p>
+                <button class="raspored_kurseva_btn">Raspored kurseva</button>
+              </div>
+              <div class="termini_footer">
+                <p>Za sva pitanja vezano za kurseve obratite se na e-mail adresu info@ipi-akademija.ba</p>
+                <button class="mail_btn">
+                  <i class="bi bi-envelope"></i> <strong>info@ipi-akademija.ba</strong>
+                </button>
+              </div>
+
+          </div>
          </section>
       </div>
 
@@ -84,6 +155,7 @@
         <small>&copy; Internacionalna poslovno-informaciona akademija Tuzla</small>
         <small>Tuzla, Bosna i Hercegovina</small>
       </footer>
+      </div>
     </main>
 </body>
 </html>

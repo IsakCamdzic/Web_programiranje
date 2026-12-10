@@ -1,0 +1,39 @@
+.whiteboard_naslov {
+    align-items: left;
+    margin-bottom: 4rem;
+}
+
+.whiteboard_naslov h1 {
+    margin-top: 1rem;
+}
+
+.hero_pill {
+  font-size: 14px;
+  background-color: var(--badge-warm-bg);
+  padding: 0.1rem 0.75rem;
+  font-weight: 500;
+  color: var(--badge-warm-text);
+  border-radius: 9999px;
+}
+
+.toolbar {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    line-height: 1;
+    margin-bottom: 1rem;
+    background-color: var(--panel-bg);
+    padding: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+}
+
+canvas {
+ background: white;
+ border-radius: 12px;
+ box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+ touch-action: none;
+ max-width: 90vw;
+ max-height: 70vh;
+ /* Koristite elegantni kursor markera */
+}

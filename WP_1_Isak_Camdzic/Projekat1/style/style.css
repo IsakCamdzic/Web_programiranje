@@ -1,99 +1,93 @@
-/* 1. RESET I OSNOVNA PODEŠAVANJA */
+/* RESET I OSNOVNA PODEŠAVANJA */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: "Instrument Sans", sans-serif;
+  max-width: 1360px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 288px 1fr;
+  min-height: 100vh;
+
 }
 
 :root {
-  --primary: #1F108E;
-  --on-primary: #FFFFFF;
-  --primary-container: #3730A3;
-  --on-primary-container: #E2DFFF;
-  --secondary: #9B4500;
-  --on-secondary: #FFFFFF;
-  --secondary-container: #FFDBCA;
-  --on-secondary-container: #331200;
-  --tertiary: #511C00;
-  --on-tertiary: #FFFFFF;
-  --tertiary-container: #FFDBCC;
-  --on-tertiary-container: #351000;
-  --error: #BA1A1A;
-  --on-error: #FFFFFF;
-  --error-container: #FFDAD6;
-  --on-error-container: #93000A;
-  --background: #FCF9F4;
-  --on-background: #1C1C19;
-  --surface: #FCF9F4;
-  --surface-dim: #DCDAD5;
-  --surface-bright: #FCF9F4;
-  --surface-container-lowest: #FFFFFF;
-  --surface-container-low: #F6F3EE;
-  --surface-container: #F0EDE9;
-  --surface-container-high: #EBE8E3;
-  --surface-container-highest: #E5E2DD;
-  --on-surface: #1C1C19;
-  --surface-variant: #E4E0F1;
-  --on-surface-variant: #464553;
-  --outline: #777584;
-  --outline-variant: #C8C4D5;
-  --inverse-surface: #31302D;
-  --inverse-on-surface: #F3F0EB;
-  --inverse-primary: #C3C0FF;
+  /* Backgrounds */
+  --page-bg: #FCF9F4;
+  --sidebar-bg: #F6F3EE;
+  --card-bg: #FFFFFF;
+  --panel-bg: #F6F3EE;           /* Discounts box, Schedule box, Form box */
+  --hover-bg: #EBE8E3;           /* Sidebar & secondary button hover */
+
+  /* Text */
+  --text-main: #1C1C19;          /* Headings & body text */
+  --text-muted: #464553;         /* Subtitles, inactive nav, footer */
+
+  /* Borders */
+  --border-color: #C8C4D5;       /* Card outlines & dividers */
+
+  /* Primary Brand (Indigo) */
+  --primary-bg: #1F108E;         /* Active nav pill & main CTA buttons */
+  --primary-hover: #3730A3;
+  --primary-text: #FFFFFF;       /* Text inside primary buttons */
+  --link-accent: #1F108E;        /* Highlighted links & icons */
+
+  /* Secondary Accents */
+  --icon-circle-bg: #E4E0F1;     /* Course card icon circles & 50m² badge */
+  --badge-warm-bg: #FFDBCA;      /* "5+ godina ICT edukacije" pill */
+  --badge-warm-text: #331200;
+  --dot-accent: #9B4500;         /* Small dot next to "Aktuelni termini" */
 }
 
 :root.dark {
-  --primary: #C3C0FF;
-  --on-primary: #231691;
-  --primary-container: #3730A3;
-  --on-primary-container: #E2DFFF;
-  --secondary: #FFB68E;
-  --on-secondary: #532200;
-  --secondary-container: #AB4C00;
-  --on-secondary-container: #FFE2D5;
-  --tertiary: #FFB694;
-  --on-tertiary: #571F00;
-  --tertiary-container: #752C00;
-  --on-tertiary-container: #FE9562;
-  --error: #FFB4AB;
-  --on-error: #690005;
-  --error-container: #93000A;
-  --on-error-container: #FFDAD6;
-  --background: #131411;
-  --on-background: #E5E2DD;
-  --surface: #131411;
-  --surface-dim: #131411;
-  --surface-bright: #3A3936;
-  --surface-container-lowest: #0E0E0C;
-  --surface-container-low: #1C1C19;
-  --surface-container: #20201D;
-  --surface-container-high: #2A2A27;
-  --surface-container-highest: #353532;
-  --on-surface: #E5E2DD;
-  --surface-variant: #464553;
-  --on-surface-variant: #C8C4D5;
-  --outline: #918F9E;
-  --outline-variant: #464553;
-  --inverse-surface: #E5E2DD;
-  --inverse-on-surface: #31302D;
-  --inverse-primary: #544FC0;
+  /* Backgrounds */
+  --page-bg: #131411;
+  --sidebar-bg: #1C1C19;
+  --card-bg: #0E0E0C;
+  --panel-bg: #1C1C19;
+  --hover-bg: #2A2A27;
+
+  /* Text */
+  --text-main: #E5E2DD;
+  --text-muted: #C8C4D5;
+
+  /* Borders */
+  --border-color: #464553;
+
+  /* Primary Brand (Soft Lavender-Indigo) */
+  --primary-bg: #C3C0FF;
+  --primary-hover: #3730A3;
+  --primary-text: #231691;
+  --link-accent: #C3C0FF;
+
+  /* Secondary Accents */
+  --icon-circle-bg: #464553;
+  --badge-warm-bg: #AB4C00;
+  --badge-warm-text: #FFE2D5;
+  --dot-accent: #FFB68E;
 }
 
+
 aside {
-  width: 280px;               /* Širina sidebara prema dizajnu */
-  height: 100vh;              /* Od samog vrha do samog dna */
-  position: fixed;            /* Fiksiran uz lijevu ivicu */
+  width: 288px;               
+  height: 100vh;             
+  position: sticky;           
   top: 0;
-  left: 0;
-  padding: 28px 24px;         /* Unutrašnji razmak od ivica */
+  padding: 28px 24px;        
   display: flex;
-  flex-direction: column;     /* Slaganje sekcija jedne ispod druge */
-  border-right: 1px solid #e0e0e0; /* Tanka linija sa desne strane */
-  background-color: var(--background);
+  flex-direction: column;    
+  border-right: 1px solid var(--border-color); 
+  border-left: 1px solid var(--border-color);
+  background-color: var(--sidebar-bg);
+  z-index: 100;
 }
 
 /* --- 1. GORNJI DIO (Logo i naslovi) --- */
@@ -143,7 +137,55 @@ aside {
   border-radius: 9999px;        /* Potpuno zaobljene ivice */
   font-size: 14.5px;
   font-weight: 500;
-  color: var(--on-surface-variant);
+  color: var(--text-muted);
+}
+
+.radial_nav_item {
+  position: relative;
+}
+
+.main_nav a.radial_sub {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  margin-top: -21px;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  gap: 0;
+  background-color: var(--icon-circle-bg);
+  color: var(--link-accent);
+  border-radius: 50%;
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  text-decoration: none;
+  font-size: 17px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.5);
+  transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.radial_nav_item:hover .radial_sub {
+  opacity: 1;
+  pointer-events: auto;
+  transform: rotate(var(--angle)) translate(85px) rotate(calc(-1 * var(--angle))) scale(1);
+}
+
+.radial_nav_item:hover::after {
+  content: "";
+  position: absolute;
+  top: -40px;
+  right: -135px;
+  width: 260px;
+  height: 260px;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  z-index: -1; /* Iza kružića, ali drži :hover aktivnim dok prelaziš mišem */
 }
 
 .sidebar_footer small {
@@ -157,18 +199,18 @@ aside {
 }
 
 .main_nav .active {
-  background-color: var(--primary);
-  color: var(--on-primary);
+  background-color: var(--link-accent);
+  color: var(--hover-bg);
 }
 
 .main_nav a:not(.active):hover {
-  background-color: var(--surface-container-low);
+  background-color: var(--hover-bg);
   font-weight: 600;
-  color: var(--on-surface);
+  color: var(--text-main);
 }
 
-.main_nav a:not(.active):hover i {
-  color: var(--primary);
+.main_nav a:not(.active):not(.radial_sub):hover i {
+  color: var(--primary-bg);
   transform: translateX(3px); /* Blago pomjeri ikonicu udesno */
 }
 
@@ -179,7 +221,7 @@ aside {
   flex-direction: column;
   gap: 4px;                   /* Mali razmak između dva <small> teksta */
   padding-top: 20px;
-  border-top: 1px solid var(--outline-variant);
+  border-top: 1px solid var(--border-color);
 }
 
 .sidebar_footer small {
@@ -188,13 +230,24 @@ aside {
 
 #ipi_mail {
   font-weight: 600;
-  color: var(--primary);
+  color: var(--primary-bg);
 }
 
 main {
-  width: 85%;
-  height: 100vh;
-  margin-left: 280px;
-  padding: 3rem;
-  background-color: var(--on-primary);
+  min-height: 100vh;
+  padding: 3rem 4rem;
+  background-color: var(--page-bg);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+}
+
+footer {
+  margin-top: auto;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border-color);
+  font-size: 13px;
+  display: flex;
+
+  justify-content: space-between;
 }
