@@ -1,9 +1,9 @@
-.whiteboard_naslov {
+.naslov {
     align-items: left;
     margin-bottom: 4rem;
 }
 
-.whiteboard_naslov h1 {
+.naslov h1 {
     margin-top: 1rem;
 }
 
@@ -18,14 +18,20 @@
 
 .toolbar {
     display: flex;
-    flex-direction: row;
     justify-content: space-between;
-    line-height: 1;
+    align-items: center;
     margin-bottom: 1rem;
     background-color: var(--panel-bg);
-    padding: 1rem;
+    padding: 12px 24px;
+    gap: 20px;
     border: 1px solid var(--border-color);
     border-radius: 16px;
+}
+
+.colorPicker, .brushPicker {
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
 canvas {
@@ -36,4 +42,59 @@ canvas {
  max-width: 90vw;
  max-height: 70vh;
  /* Koristite elegantni kursor markera */
+}
+
+.boardBtns {
+    width: 30%;
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.boardBtns button {
+    padding: 0.3rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 9999px;
+    font-weight: 550;
+    cursor: pointer;
+}
+
+.boardBtns #eraserBtn , #clearBtn {
+    background-color: var(--icon-circle-bg);
+    color: var(--text-muted);
+}
+
+.boardBtns #eraserBtn:hover , #clearBtn:hover {
+    background-color: var(--hover-accent);
+}
+
+.boardBtns #saveBtn {
+    background-color: var(--primary-bg);
+    color: var(--primary-text);
+}
+
+.boardBtns #saveBtn:hover {
+    background-color: var(--icon-circle-bg);
+    color: var(--text-muted);
+}
+
+.save_btns {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 2rem;
+    gap: 20px;
+}
+
+.save_btns button {
+    padding: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 9999px;
+    cursor: pointer;
+    background-color: var(--icon-circle-bg);
+    color: var(--text-muted);
+}
+
+.save_btns button:hover {
+    border: 1px solid var(--primary-hover);
+    background-color: #C3C0FF;
 }

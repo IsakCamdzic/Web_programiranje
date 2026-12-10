@@ -1,0 +1,109 @@
+.naslov {
+    align-items: left;
+    margin-bottom: 4rem;
+}
+
+.naslov h1 {
+    margin-top: 1rem;
+}
+
+.hero_pill {
+  font-size: 14px;
+  background-color: var(--badge-warm-bg);
+  padding: 0.1rem 0.75rem;
+  font-weight: 500;
+  color: var(--badge-warm-text);
+  border-radius: 9999px;
+}
+
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    background-color: var(--panel-bg);
+    padding: 12px 24px;
+    gap: 30px;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+}
+
+.toolbar button {
+    padding: 0.5rem 1rem;
+    border-radius: 9999px;
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+    background-color: var(--icon-circle-bg);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.toolbar .addBtns button:hover {
+    background-color: var(--hover-accent);
+}
+
+.addBtns,
+.updateBtns {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+
+.toolbar button:hover {
+  background-color: var(--hover-bg);
+  color: var(--text-main);
+}
+
+
+.updateBtns button:first-child {
+  background-color: var(--primary-bg);
+  color: var(--primary-text);
+  border-color: var(--primary-bg);
+}
+
+.updateBtns button:first-child:hover {
+  background-color: var(--primary-hover);
+  color: #FFFFFF;
+}
+
+
+#board {
+  min-height: 620px;
+  padding: 24px;
+  margin-bottom: 2rem;
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  background-color: var(--panel-bg);
+  
+  background-image: radial-gradient(var(--border-color) 1.25px, transparent 1.25px);
+  background-size: 20px 20px;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.save_btns {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 1rem;
+    gap: 20px;
+}
+
+.save_btns button {
+    padding: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 9999px;
+    cursor: pointer;
+    background-color: var(--icon-circle-bg);
+    color: var(--text-muted);
+}
+
+.save_btns button:hover {
+    border: 1px solid var(--primary-hover);
+    background-color: #C3C0FF;
+}

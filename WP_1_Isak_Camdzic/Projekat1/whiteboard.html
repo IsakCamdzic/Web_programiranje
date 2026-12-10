@@ -43,14 +43,14 @@
               <i class="bi bi-controller"></i>
               <span>Student Fun Zone</span>
             </a>
-              <a href="#kviz" class="radial_sub" style="--angle: -60deg;" title="Kvizovi">
-                <i class="bi bi-patch-question"></i>
+              <a href="whiteboard.html" class="radial_sub" style="--angle: -60deg;" title="Kvizovi">
+                <i class="bi bi-easel"></i>
               </a>
-              <a href="#igre" class="radial_sub" style="--angle: -20deg;" title="Mini igre">
-                <i class="bi bi-joystick"></i>
+              <a href="vision_board.html" class="radial_sub" style="--angle: -20deg;" title="Vision board">
+                <i class="bi bi-stickies"></i>
               </a>
-              <a href="#nagrade" class="radial_sub" style="--angle: 20deg;" title="Rang lista">
-                <i class="bi bi-trophy"></i>
+              <a href="kanban_board.html" class="radial_sub" style="--angle: 20deg;" title="Kanban board">
+                <i class="bi bi-kanban"></i>
               </a>
               <a href="#" class="radial_sub" style="--angle: 60deg;" title="Nesto">
                 <i class="bi bi-lightning-charge"></i>
@@ -72,7 +72,7 @@
 
     <!-- Whiteboard section -->
       <main>
-        <div class="whiteboard_naslov">
+        <div class="naslov">
             <span class="hero_pill">Student Fun Zone: Web Programiranje 2026</span>
             <h1>Interaktivni Whiteboard</h1>
         </div>
@@ -96,7 +96,18 @@
         </div>
 
         <!-- Drawing section -->
-         <canvas id="board" width="900" height="500"></canvas>
+        <canvas id="board" width="900" height="500"></canvas>
+
+        <div class="save_btns">
+            <button>
+                <i class="bi bi-filetype-pdf"></i>
+                Save as PDF
+            </button>
+            <button>
+                <i class="bi bi-envelope"></i>
+                Send by mail
+            </button>
+        </div>
 
         <footer>
             <small>&copy; Internacionalna poslovno-informaciona akademija Tuzla</small>

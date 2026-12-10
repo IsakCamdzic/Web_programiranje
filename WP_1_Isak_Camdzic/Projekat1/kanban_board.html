@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <title>Vision Board</title>
+  <link rel="stylesheet" href="style/style.css">
+  <link rel="stylesheet" href="style/kanban_board.css">
+  <link rel="icon" type="favicon" href="photos/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside>
+      <div class="ipia_aside">
+        <img src="photos/images-modified.png" alt="IPI Akademija logo">
+        <p>Internacionalna poslovno-informaciona akademija Tuzla</p>
+        <small>Visoka škola za savremeno poslovanje, informacione tehnologije i tržišne komunikacije</small>
+      </div>
+
+      <!-- Glavna navigacija -->
+      <nav class="main_nav">
+        <a href="index.html" >
+          <i class="bi bi-mortarboard-fill"></i>
+          <span>O kursevima</span>
+        </a>
+        <a href="#">
+            <i class="bi bi-book"></i>
+            <span>Popis kurseva</span>
+          </a>
+          <a href="#">
+            <i class="bi bi-calendar3"></i>
+            <span>Raspored kurseva</span>
+          </a>
+          <!-- Student fun zone sa radijalnim menijem -->
+          <div class="radial_nav_item">
+            <a href="#" class="active">
+              <i class="bi bi-controller"></i>
+              <span>Student Fun Zone</span>
+            </a>
+              <a href="whiteboard.html" class="radial_sub" style="--angle: -60deg;" title="Whiteboard">
+                <i class="bi bi-easel"></i>
+              </a>
+              <a href="vision_board.html" class="radial_sub" style="--angle: -20deg;" title="Vision board">
+                <i class="bi bi-stickies"></i>
+              </a>
+              <a href="kanban_board.html" class="radial_sub" style="--angle: 20deg;" title="Kanban board">
+                <i class="bi bi-kanban"></i>
+              </a>
+              <a href="#" class="radial_sub" style="--angle: 60deg;" title="Nesto">
+                <i class="bi bi-lightning-charge"></i>
+              </a>
+          </div>
+          <a href="#">
+            <i class="bi bi-envelope"></i>
+            <span>Kontakt</span>
+          </a>
+      </nav>
+      
+
+      <!-- "Footer sidebara" -->
+       <div class="sidebar_footer">
+          <small>KONTAKT ZA INFORMACIJE</small>
+          <small id="ipi_mail">info@ipi-akademija.ba</small>
+       </div>
+    </aside>
+
+    <!-- Vision board section -->
+    <main> 
+        <div class="naslov">
+            <span class="hero_pill">Student Fun Zone: Web Programiranje 2026</span>
+            <h1>Kanban Board</h1>
+        </div>
+
+        <div class="toolbar">
+            <!-- Buttons za dodavanje na vision board -->
+            <div class="addBtns">
+                <button>+ Dodaj zadatak</button>
+            </div>
+            <!-- Snimi i ocisti plocu -->
+            <div class="updateBtns">
+                <button>Snimi</button>
+                <button>Očisti ploču</button>
+            </div>
+        </div>
+
+        <!-- Kanban board -->
+        <div class="kanban_board">
+            <!-- To Do -->
+            <div class="kanban_column" id="todo_column">
+                <div class="column_header">
+                <h3>To Do</h3>
+                <span class="task_count badge_todo">0</span>
+                </div>
+                <div class="task_list" id="todo_list"></div>
+            </div>
+
+            <!-- In Progress -->
+            <div class="kanban_column" id="inprogress_column">
+                <div class="column_header">
+                <h3>In Progress</h3>
+                <span class="task_count badge_progress">0</span>
+                </div>
+                <div class="task_list" id="inprogress_list"></div>
+            </div>
+
+            <!-- Done -->
+            <div class="kanban_column" id="done_column">
+                <div class="column_header">
+                <h3>Done</h3>
+                <span class="task_count badge_done">0</span>
+                </div>
+                <div class="task_list" id="done_list"></div>
+            </div>
+        </div>
+                
+
+        <div class="save_btns">
+            <button>
+                <i class="bi bi-filetype-pdf"></i>
+                Save as PDF
+            </button>
+            <button>
+                <i class="bi bi-envelope"></i>
+                Send by mail
+            </button>
+        </div>
+
+        <footer>
+            <small>&copy; Internacionalna poslovno-informaciona akademija Tuzla</small>
+            <small>Tuzla, Bosna i Hercegovina</small>
+        </footer>
+    </main>
+</body>
+</html>
