@@ -1,32 +1,23 @@
-/* 1. Zaključavanje visine main-a da se stranica ne razvlači u beskonačnost */
 main {
   height: 100vh;
-  overflow: hidden; /* Sprječava skrol cijele stranice */
+  overflow: hidden;
 }
 
-/* Smanjujemo donju marginu naslova da stane više pitanja na ekran */
 main .naslov {
   margin-bottom: 1.5rem;
 }
 
-/* 2. Forma postaje fleksibilni kontejner koji zauzima sav preostali prostor */
 form {
   flex: 1;
-  min-height: 0; /* Ključno za Flexbox da bi unutrašnji skrol radio! */
+  min-height: 0;
   display: flex;
   flex-direction: column;
   margin-bottom: 1rem;
-}
-
-/* 3. Unutrašnji kontejner samo za pitanja (ako dodaš div oko pitanja) 
-      ILI direktno skrolovanje forme uz fiksirano dugme na dnu: */
-form {
   overflow-y: auto;
-  padding-right: 12px; /* Mali razmak da scrollbar ne dira ivicu kartica */
+  padding-right: 12px;
   gap: 16px;
 }
 
-/* Ljepši, tanak scrollbar usklađen s tvojim bojama */
 form::-webkit-scrollbar {
   width: 6px;
 }
@@ -40,20 +31,26 @@ form::-webkit-scrollbar-thumb {
   border-radius: 9999px;
 }
 
-/* 4. Stil pojedinačne kartice pitanja (.pitanje) */
 .pitanje {
   background-color: var(--card-bg);
   border: 1px solid var(--border-color);
   border-radius: 16px;
   padding: 20px 24px;
-  
-  /* Pametni Grid: automatski slaže odgovore u redove ili stupce */
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 10px 12px;
 }
 
-/* Naslov pitanja uvijek ide preko cijele širine kartice */
+.pitanje.tacno {
+  border-color: #22c55e;
+  background-color: rgba(34, 197, 94, 0.08);
+}
+
+.pitanje.netacno {
+  border-color: #ef4444;
+  background-color: rgba(239, 68, 68, 0.08);
+}
+
 .pitanje h3 {
   grid-column: 1 / -1;
   font-size: 15.5px;
@@ -63,8 +60,6 @@ form::-webkit-scrollbar-thumb {
   line-height: 1.4;
 }
 
-/* Ako pitanje u HTML-u ima <br> tagove (npr. Pitanje 1, 7, 15), 
-   sakrij <br> i razvuci odgovore jedan ispod drugog preko cijele širine! */
 .pitanje br {
   display: none;
 }
@@ -73,13 +68,10 @@ form::-webkit-scrollbar-thumb {
   grid-template-columns: 1fr;
 }
 
-/* Ako pitanje ima tačno 4 odgovora (checkbox pitanja 3, 5, 8, 11, 14), 
-   složi ih u 2x2 mrežu kao na slici */
 .pitanje:has(label:nth-of-type(4)) {
   grid-template-columns: repeat(2, 1fr);
 }
 
-/* 5. Stil pilula za odgovore (<label>) */
 .pitanje label {
   display: flex;
   align-items: center;
@@ -100,14 +92,28 @@ form::-webkit-scrollbar-thumb {
   border-color: var(--link-accent);
 }
 
-/* Kada je odgovor označen, istakni cijelu pilulu */
 .pitanje label:has(input:checked) {
   background-color: var(--icon-circle-bg);
   border-color: var(--primary-bg);
   font-weight: 600;
 }
 
-/* Boja kružića/kvadratića unutar labele */
+.pitanje label.tacanOdgovor,
+.pitanje label.tacanOdgovor:has(input:checked) {
+  background-color: rgba(34, 197, 94, 0.2);
+  border-color: #22c55e;
+  color: #16a34a;
+  font-weight: 600;
+}
+
+.pitanje label.netacanOdgovor,
+.pitanje label.netacanOdgovor:has(input:checked) {
+  background-color: rgba(239, 68, 68, 0.2);
+  border-color: #ef4444;
+  color: #dc2626;
+  font-weight: 600;
+}
+
 .pitanje input[type="radio"],
 .pitanje input[type="checkbox"] {
   accent-color: var(--primary-bg);
@@ -117,8 +123,10 @@ form::-webkit-scrollbar-thumb {
   cursor: pointer;
 }
 
-/* 6. Dugme "Provjerite odgovore" ostaje zalijepljeno na dnu skrol zone */
-.dugme-okvir {
+.dugme_okvir {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   position: sticky;
   bottom: 0;
   background-color: var(--page-bg);
@@ -128,7 +136,24 @@ form::-webkit-scrollbar-thumb {
   z-index: 10;
 }
 
-.dugme-okvir button {
+.dugme_okvir div {
+  display: none; 
+  padding: 11px 22px;
+  background-color: rgba(34, 197, 94, 0.2);
+  border: 1px solid #22c55e;
+  color: #16a34a;
+  border-radius: 9999px;
+  font-size: 14px;
+  font-weight: 600;
+  align-items: center;
+  gap: 8px;
+}
+
+.dugme_okvir div.prikazi {
+  display: inline-flex;
+}
+
+.dugme_okvir button {
   padding: 11px 22px;
   background-color: var(--primary-bg);
   color: var(--primary-text);
@@ -143,12 +168,11 @@ form::-webkit-scrollbar-thumb {
   transition: background-color 0.2s ease;
 }
 
-.dugme-okvir button:hover {
+.dugme_okvir button:hover {
   background-color: var(--primary-hover);
   color: #FFFFFF;
 }
 
-/* Responzivnost za manje ekrane */
 @media (max-width: 900px) {
   .pitanje,
   .pitanje:has(label:nth-of-type(4)) {
@@ -156,25 +180,24 @@ form::-webkit-scrollbar-thumb {
   }
 }
 
-
 .save_btns {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 1rem;
-    gap: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 1rem;
+  gap: 20px;
 }
 
 .save_btns button {
-    padding: 1rem;
-    border: 1px solid var(--border-color);
-    border-radius: 9999px;
-    cursor: pointer;
-    background-color: var(--icon-circle-bg);
-    color: var(--text-muted);
+  padding: 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 9999px;
+  cursor: pointer;
+  background-color: var(--icon-circle-bg);
+  color: var(--text-muted);
 }
 
 .save_btns button:hover {
-    border: 1px solid var(--primary-hover);
-    background-color: #C3C0FF;
+  border: 1px solid var(--primary-hover);
+  background-color: #C3C0FF;
 }

@@ -2,9 +2,11 @@
 <html lang="hr">
 <head>
   <meta charset="UTF-8">
-  <title>Vision Board</title>
+  <title>Kviz</title>
   <link rel="stylesheet" href="style/style.css">
   <link rel="stylesheet" href="style/kviz.css">
+  <script src="js/theme.js" defer></script>
+  <script src="js/provjeraKviza.js" defer></script>
   <link rel="icon" type="favicon" href="photos/favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -77,143 +79,132 @@
     </aside>
 
     <!-- KVIZ -->
-    <main> 
+    <main>
+        <button id="theme_toggle" class="theme_btn">
+          <i class="bi bi-moon"></i>
+        </button> 
         <div class="naslov">
             <span class="hero_pill">Student Fun Zone: Web Programiranje 2026</span>
             <h1>KVIZ</h1>
         </div>
 
-        <form>
-            <!-- Pitanje 1 (Radio button - jedan tačan odgovor) -->
-            <div class="pitanje">
+        <form id="kviz_form">
+            
+            <fieldset class="pitanje" data-type="single">
                 <h3>1. Šta znači skraćenica HTML?</h3>
-                <label> <input type="radio" name="q1" value="a" /> HyperText Markup Language </label><br />
+                <label> <input type="radio" name="q1" value="a" data-correct="true"/> HyperText Markup Language </label><br />
                 <label> <input type="radio" name="q1" value="b" /> HyperLinks and Text Markup Language </label><br />
                 <label> <input type="radio" name="q1" value="c" /> Home Tool Markup Language </label>
-            </div>
+            </fieldset>
 
-            <!-- Pitanje 2 (Radio button - jedan tačan odgovor) -->
-            <div class="pitanje">
+            <fieldset class="pitanje" data-type="single">
                 <h3>2. Koji se tag koristi za najveći naslov?</h3>
                 <label> <input type="radio" name="q2" value="h6" /> &lt;h6&gt; </label>
-                <label> <input type="radio" name="q2" value="h1" /> &lt;h1&gt; </label>
+                <label> <input type="radio" name="q2" value="h1" data-correct="true"/> &lt;h1&gt; </label>
                 <label> <input type="radio" name="q2" value="head" /> &lt;head&gt; </label>
-            </div>
+            </fieldset>
 
-            <!-- Pitanje 3 (Checkbox - više tačnih odgovora) -->
-            <div class="pitanje">
+            <fieldset class="pitanje" data-type="multiple">
                 <h3>3. Koji od navedenih su HTML elementi za liste? (Označite sve tačne)</h3>
-                <label> <input type="checkbox" name="q3" value="ul" /> &lt;ul&gt; </label>
-                <label> <input type="checkbox" name="q3" value="li" /> &lt;li&gt; </label>
-                <label> <input type="checkbox" name="q3" value="ol" /> &lt;ol&gt; </label>
+                <label> <input type="checkbox" name="q3" value="ul" data-correct="true"/> &lt;ul&gt; </label>
+                <label> <input type="checkbox" name="q3" value="li" data-correct="true"/> &lt;li&gt; </label>
+                <label> <input type="checkbox" name="q3" value="ol" data-correct="true"/> &lt;ol&gt; </label>
                 <label> <input type="checkbox" name="q3" value="list" /> &lt;list&gt; </label>
-            </div>
+            </fieldset>
 
-            <!-- Pitanje 4 (Radio button - jedan tačan odgovor) -->
-            <div class="pitanje">
+            <fieldset class="pitanje" data-type="single">
                 <h3>4. Koji atribut se koristi za otvaranje linka u novom prozoru?</h3>
-                <label> <input type="radio" name="q4" value="blank" /> target="_blank" </label>
+                <label> <input type="radio" name="q4" value="blank" data-correct="true"/> target="_blank" </label>
                 <label> <input type="radio" name="q4" value="href" /> href </label>
                 <label> <input type="radio" name="q4" value="new" /> new </label>
-            </div>
+            </fieldset>
 
-            <!-- Pitanje 5 (Checkbox - više tačnih odgovora) -->
-            <div class="pitanje">
+            <fieldset class="pitanje" data-type="multiple">
                 <h3>5. Koje od navedenih su ispravne HTML oznake? (Označite sve tačne)</h3>
-                <label> <input type="checkbox" name="q5" value="p" /> &lt;p&gt; </label>
-                <label> <input type="checkbox" name="q5" value="a" /> &lt;a&gt; </label>
-                <label> <input type="checkbox" name="q5" value="div" /> &lt;div&gt; </label>
+                <label> <input type="checkbox" name="q5" value="p" data-correct="true"/> &lt;p&gt; </label>
+                <label> <input type="checkbox" name="q5" value="a" data-correct="true"/> &lt;a&gt; </label>
+                <label> <input type="checkbox" name="q5" value="div" data-correct="true"/> &lt;div&gt; </label>
                 <label> <input type="checkbox" name="q5" value="bold" /> &lt;bold&gt; </label>
-            </div>
+            </fieldset>
 
-            <!-- Pitanje 6 (Radio button - jedan tačan odgovor) -->
-            <div class="pitanje">
+            <fieldset class="pitanje" data-type="single">
                 <h3>6. Koji se tag koristi za umetanje slike u HTML-u?</h3>
-                <label> <input type="radio" name="q6" value="img" /> &lt;img&gt; </label>
+                <label> <input type="radio" name="q6" value="img" data-correct="true"/> &lt;img&gt; </label>
                 <label> <input type="radio" name="q6" value="image" /> &lt;image&gt; </label>
                 <label> <input type="radio" name="q6" value="pic" /> &lt;pic&gt; </label>
-            </div>
+            </fieldset>
 
-            <!-- Pitanje 7 (Radio button - jedan tačan odgovor) -->
-            <div class="pitanje">
+            <fieldset class="pitanje" data-type="single">
                 <h3>7. Šta znači skraćenica CSS?</h3>
-                <label> <input type="radio" name="q7" value="a" /> Cascading Style Sheets </label><br />
+                <label> <input type="radio" name="q7" value="a" data-correct="true"/> Cascading Style Sheets </label><br />
                 <label> <input type="radio" name="q7" value="b" /> Creative Style Sheets </label><br />
                 <label> <input type="radio" name="q7" value="c" /> Computer Style Sheets </label>
-            </div>
+            </fieldset>
 
-            <!-- Pitanje 8 (Checkbox - više tačnih odgovora) -->
-            <div class="pitanje">
+            <fieldset class="pitanje" data-type="multiple">
                 <h3>8. Koji atributi se obično koriste uz &lt;img&gt; tag? (Označite sve tačne)</h3>
-                <label> <input type="checkbox" name="q8" value="src" /> src </label>
-                <label> <input type="checkbox" name="q8" value="alt" /> alt </label>
+                <label> <input type="checkbox" name="q8" value="src" data-correct="true"/> src </label>
+                <label> <input type="checkbox" name="q8" value="alt" data-correct="true"/> alt </label>
                 <label> <input type="checkbox" name="q8" value="href" /> href </label>
-                <label> <input type="checkbox" name="q8" value="width" /> width </label>
-            </div>
+                <label> <input type="checkbox" name="q8" value="width" data-correct="true"/> width </label>
+            </fieldset>
 
-            <!-- Pitanje 9 (Radio button - jedan tačan odgovor) -->
-            <div class="pitanje">
+            <fieldset class="pitanje" data-type="single">
                 <h3>9. Koji tag se koristi za prelazak u novi red bez kreiranja novog paragrafa?</h3>
-                <label> <input type="radio" name="q9" value="br" /> &lt;br&gt; </label>
+                <label> <input type="radio" name="q9" value="br" data-correct="true"/> &lt;br&gt; </label>
                 <label> <input type="radio" name="q9" value="lb" /> &lt;lb&gt; </label>
                 <label> <input type="radio" name="q9" value="break" /> &lt;break&gt; </label>
-            </div>
+            </fieldset>
 
-            <!-- Pitanje 10 (Radio button - jedan tačan odgovor) -->
-            <div class="pitanje">
+            <fieldset class="pitanje" data-type="single">
                 <h3>10. Kako se u CSS-u selektuje element sa određenim ID-em (npr. id="zaglavlje")?</h3>
-                <label> <input type="radio" name="q10" value="hash" /> #zaglavlje </label>
+                <label> <input type="radio" name="q10" value="hash" data-correct="true"/> #zaglavlje </label>
                 <label> <input type="radio" name="q10" value="dot" /> .zaglavlje </label>
                 <label> <input type="radio" name="q10" value="star" /> *zaglavlje </label>
-            </div>
+            </fieldset>
 
-            <!-- Pitanje 11 (Checkbox - više tačnih odgovora) -->
-            <div class="pitanje">
+            <fieldset class="pitanje" data-type="multiple">
                 <h3>11. Koji od navedenih tagova su semantički HTML5 elementi? (Označite sve tačne)</h3>
-                <label> <input type="checkbox" name="q11" value="header" /> &lt;header&gt; </label>
-                <label> <input type="checkbox" name="q11" value="footer" /> &lt;footer&gt; </label>
-                <label> <input type="checkbox" name="q11" value="article" /> &lt;article&gt; </label>
+                <label> <input type="checkbox" name="q11" value="header" data-correct="true"/> &lt;header&gt; </label>
+                <label> <input type="checkbox" name="q11" value="footer" data-correct="true"/> &lt;footer&gt; </label>
+                <label> <input type="checkbox" name="q11" value="article" data-correct="true"/> &lt;article&gt; </label>
                 <label> <input type="checkbox" name="q11" value="span" /> &lt;span&gt; </label>
-            </div>
+            </fieldset>
 
-            <!-- Pitanje 12 (Radio button - jedan tačan odgovor) -->
-            <div class="pitanje">
+            <fieldset class="pitanje" data-type="single">
                 <h3>12. Koje CSS svojstvo se koristi za promjenu boje teksta?</h3>
-                <label> <input type="radio" name="q12" value="color" /> color </label>
+                <label> <input type="radio" name="q12" value="color" data-correct="true"/> color </label>
                 <label> <input type="radio" name="q12" value="text-color" /> text-color </label>
                 <label> <input type="radio" name="q12" value="font-color" /> font-color </label>
-            </div>
+            </fieldset>
 
-            <!-- Pitanje 13 (Radio button - jedan tačan odgovor) -->
-            <div class="pitanje">
+            <fieldset class="pitanje" data-type="single">
                 <h3>13. Koji HTML tag se koristi za kreiranje tabele?</h3>
-                <label> <input type="radio" name="q13" value="table" /> &lt;table&gt; </label>
+                <label> <input type="radio" name="q13" value="table" data-correct="true"/> &lt;table&gt; </label>
                 <label> <input type="radio" name="q13" value="tab" /> &lt;tab&gt; </label>
                 <label> <input type="radio" name="q13" value="tbody" /> &lt;tbody&gt; </label>
-            </div>
+            </fieldset>
 
-            <!-- Pitanje 14 (Checkbox - više tačnih odgovora) -->
-            <div class="pitanje">
+            <fieldset class="pitanje" data-type="multiple"> 
                 <h3>14. Koji tipovi polja za unos (&lt;input&gt;) postoje u HTML-u? (Označite sve tačne)</h3>
-                <label> <input type="checkbox" name="q14" value="text" /> text </label>
-                <label> <input type="checkbox" name="q14" value="password" /> password </label>
-                <label> <input type="checkbox" name="q14" value="email" /> email </label>
+                <label> <input type="checkbox" name="q14" value="text" data-correct="true"/> text </label>
+                <label> <input type="checkbox" name="q14" value="password" data-correct="true"/> password </label>
+                <label> <input type="checkbox" name="q14" value="email" data-correct="true"/> email </label>
                 <label> <input type="checkbox" name="q14" value="dropdown" /> dropdown </label>
-            </div>
+            </fieldset>
 
-            <!-- Pitanje 15 (Radio button - jedan tačan odgovor) -->
-            <div class="pitanje">
+            <fieldset class="pitanje" data-type="single">
                 <h3>
                     15. Gdje se u HTML dokumentu pravilno postavlja &lt;link&gt; tag za povezivanje eksternog CSS fajla?
                 </h3>
-                <label> <input type="radio" name="q15" value="head" /> Unutar &lt;head&gt; sekcije </label><br />
+                <label> <input type="radio" name="q15" value="head" data-correct="true"/> Unutar &lt;head&gt; sekcije </label><br />
                 <label> <input type="radio" name="q15" value="body" /> Na dnu &lt;body&gt; sekcije </label><br />
                 <label> <input type="radio" name="q15" value="footer" /> Unutar &lt;footer&gt; sekcije </label>
-            </div>
+            </fieldset>
 
-            <!-- 7. Dugme na kraju forme -->
-            <div class="dugme-okvir">
-                <button type="button">Provjerite odgovore</button>
+            <div class="dugme_okvir">
+                <button type="submit">Provjerite odgovore</button>
+                <div id="rezultati"></div>
             </div>
         </form>
                 
@@ -234,5 +225,5 @@
             <small>Tuzla, Bosna i Hercegovina</small>
         </footer>
     </main>
-</body>
+</body> 
 </html>

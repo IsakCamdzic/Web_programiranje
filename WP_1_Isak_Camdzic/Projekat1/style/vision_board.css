@@ -70,6 +70,7 @@
 
 
 #board {
+  position: relative;
   min-height: 620px;
   padding: 24px;
   margin-bottom: 2rem;
@@ -84,6 +85,125 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
   align-items: start;
+}
+
+.note.boja1 {
+  background-color: var(--note-apricot-bg);
+  color: var(--note-apricot-text);
+}
+
+.note.boja2 {
+  background-color: var(--note-lavender-bg);
+  color: var(--note-lavender-text);
+}
+
+.note.boja3 {
+  background-color: var(--note-sage-bg);
+  color: var(--note-sage-text);
+}
+
+.note.boja4 {
+  background-color: var(--note-butter-bg);
+  color: var(--note-butter-text);
+}
+
+.note.boja5 {
+  background-color: var(--note-rose-bg);
+  color: var(--note-rose-text);
+}
+
+.note.boja6 {
+  background-color: var(--note-sky-bg);
+  color: var(--note-sky-text);
+}
+
+.note {
+  position: absolute;
+  min-height: 180px;
+  padding: 18px 20px;
+  border-radius: 14px;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+
+  font-size: 14.5px;
+  line-height: 1.5;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+
+  cursor: text;
+  outline: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.note:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.09);
+}
+
+.note:focus {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+  border-color: var(--primary-bg);
+}
+
+.note.slika-note {
+  padding: 8px;
+  min-height: auto;
+  width: 240px;
+}
+
+.note.slika-note img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+}
+
+.quote {
+  position: absolute;
+  width: 270px;
+  min-height: 130px;
+  padding: 18px 20px;
+  background-color: var(--card-bg);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--primary-bg);
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  outline: none;
+  cursor: text;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.quote:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.1);
+}
+
+.quote:focus {
+  border-color: var(--primary-bg);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+
+.quote-tekst {
+  margin: 0;
+  font-style: italic;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--text-main);
+}
+
+.quote-autor {
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-align: right;
 }
 
 .save_btns {

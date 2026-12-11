@@ -16,63 +16,109 @@ body {
   display: grid;
   grid-template-columns: 288px 1fr;
   min-height: 100vh;
-
+  background-color: var(--page-bg);
+  color: var(--text-main);
 }
 
 :root {
-  /* Backgrounds */
   --page-bg: #FCF9F4;
   --sidebar-bg: #F6F3EE;
   --card-bg: #FFFFFF;
-  --panel-bg: #F6F3EE;           /* Discounts box, Schedule box, Form box */
-  --hover-bg: #EBE8E3;           /* Sidebar & secondary button hover */
+  --panel-bg: #F6F3EE;           
+  --hover-bg: #EBE8E3;           
 
-  /* Text */
-  --text-main: #1C1C19;          /* Headings & body text */
-  --text-muted: #464553;         /* Subtitles, inactive nav, footer */
+  --text-main: #1C1C19;          
+  --text-muted: #464553;         
 
-  /* Borders */
-  --border-color: #C8C4D5;       /* Card outlines & dividers */
-
-  /* Primary Brand (Indigo) */
-  --primary-bg: #1F108E;         /* Active nav pill & main CTA buttons */
+  --border-color: #C8C4D5;       
+  --primary-bg: #1F108E;         
   --primary-hover: #3730A3;
-  --primary-text: #FFFFFF;       /* Text inside primary buttons */
-  --link-accent: #1F108E;        /* Highlighted links & icons */
+  --primary-text: #FFFFFF;       
+  --link-accent: #1F108E;        
 
-  /* Secondary Accents */
-  --icon-circle-bg: #E4E0F1;     /* Course card icon circles & 50m² badge */
-  --badge-warm-bg: #FFDBCA;      /* "5+ godina ICT edukacije" pill */
+  --icon-circle-bg: #E4E0F1;     
+  --badge-warm-bg: #FFDBCA;      
   --badge-warm-text: #331200;
-  --dot-accent: #9B4500;         /* Small dot next to "Aktuelni termini" */
+  --dot-accent: #9B4500;    
+
+  --note-apricot-bg: #FFDBCA;
+  --note-apricot-text: #331200;
+
+  --note-lavender-bg: #E4E0F1;
+  --note-lavender-text: #1E1B3A;
+
+  --note-sage-bg: #DCECE0;
+  --note-sage-text: #152E1E;
+
+  --note-butter-bg: #F7E8C3;
+  --note-butter-text: #332506;
+
+  --note-rose-bg: #F5D6D4;
+  --note-rose-text: #3B1313;
+
+  --note-sky-bg: #D9E6F2;
+  --note-sky-text: #12263A;
 }
 
 :root.dark {
-  /* Backgrounds */
-  --page-bg: #131411;
-  --sidebar-bg: #1C1C19;
-  --card-bg: #0E0E0C;
-  --panel-bg: #1C1C19;
-  --hover-bg: #2A2A27;
 
-  /* Text */
-  --text-main: #E5E2DD;
-  --text-muted: #C8C4D5;
+  --page-bg: #232429;
+  --sidebar-bg: #2B2C33;
+  --card-bg: #2F3038;
+  --panel-bg: #2B2C33;
+  --hover-bg: #3A3B45;
 
-  /* Borders */
-  --border-color: #464553;
+  --text-main: #F2EFE9;
+  --text-muted: #D0CDD9;
 
-  /* Primary Brand (Soft Lavender-Indigo) */
+  --border-color: #555666;
+
   --primary-bg: #C3C0FF;
   --primary-hover: #3730A3;
   --primary-text: #231691;
   --link-accent: #C3C0FF;
 
-  /* Secondary Accents */
-  --icon-circle-bg: #464553;
+  --icon-circle-bg: #3E3F4D;
   --badge-warm-bg: #AB4C00;
   --badge-warm-text: #FFE2D5;
   --dot-accent: #FFB68E;
+
+  --note-apricot-bg: #5E3422;
+  --note-apricot-text: #FFE2D5;
+
+  --note-lavender-bg: #383654;
+  --note-lavender-text: #E2DFFF;
+
+  --note-sage-bg: #284232;
+  --note-sage-text: #D8F0DF;
+
+  --note-butter-bg: #4D3E1E;
+  --note-butter-text: #FAEDC8;
+
+  --note-rose-bg: #542B2D;
+  --note-rose-text: #FFDAD8;
+
+  --note-sky-bg: #293C4F;
+  --note-sky-text: #DCEBFB;
+}
+
+#theme_toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+  background-color: var(--btn-bg);
+  color: var(--text-color);
+  border: 1px solid #ccc;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
 }
 
 
@@ -132,9 +178,9 @@ aside {
   display: flex;
   align-items: center;
   text-align: left;
-  gap: 18px;                  /* Razmak između ikonice i teksta */
-  padding: 11px 18px;         /* Daje oblik "dugmeta/pilule" kao na slici */
-  border-radius: 9999px;        /* Potpuno zaobljene ivice */
+  gap: 18px;                  
+  padding: 11px 18px;         
+  border-radius: 9999px;     
   font-size: 14.5px;
   font-weight: 500;
   color: var(--text-muted);
