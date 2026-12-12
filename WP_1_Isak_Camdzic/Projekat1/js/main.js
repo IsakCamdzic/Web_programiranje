@@ -1,12 +1,18 @@
+function sacuvajKaoSliku(element, nazivFajla = "slika.jpg") {
+  if (!element) {
+    console.error("Element za snimanje nije pronađen!");
+    return;
+  }
 
-const themeBtn = document.getElementById("theme_toggle");
-const icon = themeBtn.querySelector("i");
+  html2canvas(element, {
+    useCORS: true,
+    scale: 2
+  }).then((canvas) => {
+    const slikaUrl = canvas.toDataURL("image/jpeg", 0.95);
 
-themeBtn.addEventListener("click", () => {
-    const isDark = document.documentElement.classList.toggle("dark");
-    if (isDark) {
-        icon.classList.replace("bi-moon", "bi-sun");
-    } else {
-        icon.classList.replace("bi-sun", "bi-moon");
-    }
-})
+    const link = document.createElement("a");
+    link.download = nazivFajla;
+    link.href = slikaUrl;
+    link.click();
+  });
+}

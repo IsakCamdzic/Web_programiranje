@@ -78,7 +78,7 @@ slikaBtn.addEventListener("click", () => {
     slikaInput.click();
 });
 
-// 2. Kada korisnik odabere sliku sa računara
+//Kada korisnik odabere sliku sa računara
 slikaInput.addEventListener("change", (event) => {
   const fajl = event.target.files[0];
   if (!fajl) return;
@@ -133,6 +133,7 @@ citatBtn.addEventListener("click", () => {
   makeDraggable(q);
   board.appendChild(q);
 });
+
 //Brisanje notes sa desnim klikom 
 board.addEventListener("contextmenu", (event) => {
     const kliknutaKartica = event.target.closest(".note");
@@ -144,17 +145,7 @@ board.addEventListener("contextmenu", (event) => {
 
 // SNimanje boarda kao jpeg
 snimiBtn.addEventListener("click", () => {
-  html2canvas(board, {
-    useCORS: true,
-    scale: 2 
-  }).then((canvas) => {
-    const slikaUrl = canvas.toDataURL("image/jpeg", 0.95);
-
-    const link = document.createElement("a");
-    link.download = "moja-tabla.jpg";
-    link.href = slikaUrl;
-    link.click();
-  });
+  sacuvajKaoSliku(board, "whiteboard_crtez.jpeg");
 });
 
 //Ocisti plocu 
@@ -164,4 +155,11 @@ ocistiBtn.addEventListener("click", () => {
     }
 });
 
+
+//Sacuvaj kao pdf
+const saveBtn = document.getElementById("save_pdf");
+
+saveBtn.addEventListener("click", () => {
+  html2pdf().from(board).save("vision_board.pdf");
+})
 

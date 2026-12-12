@@ -47,3 +47,10 @@ function izracunajRezultatKviza(event) {
 
 
 kvizForm.addEventListener("submit", izracunajRezultatKviza);
+
+const saveBtn = document.getElementById("save_pdf");
+const form = document.getElementById("kviz_form");
+
+saveBtn.addEventListener("click", () => {
+    html2pdf().from(form).save("kviz.pdf")
+});

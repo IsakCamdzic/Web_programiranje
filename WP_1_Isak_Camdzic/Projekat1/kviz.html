@@ -5,8 +5,13 @@
   <title>Kviz</title>
   <link rel="stylesheet" href="style/style.css">
   <link rel="stylesheet" href="style/kviz.css">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
   <script src="js/theme.js" defer></script>
   <script src="js/provjeraKviza.js" defer></script>
+  <script src="js/main.js"></script>
+
   <link rel="icon" type="favicon" href="photos/favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -210,7 +215,7 @@
                 
 
         <div class="save_btns">
-            <button>
+            <button id="save_pdf">
                 <i class="bi bi-filetype-pdf"></i>
                 Save as PDF
             </button>
