@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Aquarium</title>
+    <link rel="stylesheet" href="style/style.css">
+    <link rel="stylesheet" href="style/aquarium.css">
+
+
+    <script src="js/theme.js" defer></script>
+    <script src="js/aquarium.js" defer></script>
+    <script src="js/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+
+
+    <link rel="icon" type="favicon" href="photos/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside>
+      <div class="ipia_aside">
+        <img src="photos/images-modified.png" alt="IPI Akademija logo">
+        <p>Internacionalna poslovno-informaciona akademija Tuzla</p>
+        <small>Visoka škola za savremeno poslovanje, informacione tehnologije i tržišne komunikacije</small>
+      </div>
+
+      <!-- Glavna navigacija -->
+      <nav class="main_nav">
+        <a href="index.html" >
+          <i class="bi bi-mortarboard-fill"></i>
+          <span>O kursevima</span>
+        </a>
+        <a href="#">
+            <i class="bi bi-book"></i>
+            <span>Popis kurseva</span>
+          </a>
+          <a href="#">
+            <i class="bi bi-calendar3"></i>
+            <span>Raspored kurseva</span>
+          </a>
+          <!-- Student fun zone sa radijalnim menijem -->
+          <div class="radial_nav_item">
+            <a href="#" class="active">
+              <i class="bi bi-controller"></i>
+              <span>Student Fun Zone</span>
+            </a>
+              <a href="whiteboard.html" class="radial_sub" style="--angle: -75deg;" title="Whiteboard">
+                <i class="bi bi-easel"></i>
+              </a>
+              <a href="vision_board.html" class="radial_sub" style="--angle: -45deg;" title="Vision Board">
+                <i class="bi bi-stickies"></i>
+              </a>
+              <a href="kanban_board.html" class="radial_sub" style="--angle: -15deg;" title="Kanban">
+                <i class="bi bi-kanban"></i>
+              </a>
+              <a href="kviz.html" class="radial_sub" style="--angle: 15deg;" title="Kviz">
+                <i class="bi bi-patch-question"></i>
+              </a>
+              <a href="bingo.html" class="radial_sub" style="--angle: 45deg;" title="Bingo">
+                <i class="bi bi-grid-3x3"></i>
+              </a>
+              <a href="akvarijum.html" class="radial_sub" style="--angle: 75deg;" title="Akvarijum">
+                <i class="bi bi-water"></i>
+              </a>
+          </div>
+          <a href="#">
+            <i class="bi bi-envelope"></i>
+            <span>Kontakt</span>
+          </a>
+      </nav>
+     
+      <!-- "Footer sidebara" -->
+       <div class="sidebar_footer">
+          <small>KONTAKT ZA INFORMACIJE</small>
+          <small id="ipi_mail">info@ipi-akademija.ba</small>
+       </div>
+    </aside>
+
+     <main>
+        <button id="theme_toggle" class="theme_btn">
+          <i class="bi bi-moon"></i>
+        </button>
+        <div class="naslov">
+            <span class="hero_pill">Student Fun Zone: Web Programiranje 2026</span>
+            <h1>Aquarium</h1>
+            <p>Prevuci ribe u gornju, srednju ili donju zonu akvarija i sortiraj vrste prema dubini na kojoj najviše vole živjeti.</p>
+        </div>         
+        
+        <!-- Glavni dio u kojem se nalazi akvarijum i selektor riba -->
+        <div class="container">
+            <div class="lijeva_sekcija">
+                <p class="poruke">Cisto da vidim</p>
+                <div class="resetDeleteBtns">
+                    <button id="resetBtn">
+                        <i class="bi bi-arrow-counterclockwise"></i>
+                        Resetuj
+                    </button>
+                    <button>
+                        <i class="bi bi-trash3"></i>
+                        Isprazni
+                    </button>
+                </div>
+                <div class="akvarijum">
+                    <div class="top">
+                        <span class="lokacija">Povrsina</span>
+                    </div>
+                    <div class="middle">
+                        <span class="lokacija">Sredina</span>
+                    </div>
+                    <div class="bottom">
+                        <span class="lokacija">dno</span>
+                    </div>
+                </div>
+                
+            </div>
+            <div class="desna_sekcija">
+                <div class="naslov">
+                    <h4>Vrste riba</h4>
+                </div>
+                <div class="filterBtns">
+                    <button>Sve</button>
+                    <button>Povrsina</button>
+                    <button>Sredina</button>
+                    <button>Dno</button>
+                </div>
+                <div class="ribe">
+                    <div class="kartice_ribe">
+                        <img src="photos/ribice/sijamski_borac.png" alt="Sijamski borac">
+                        <div class="opis">
+                            <h5>Sijamski borac</h5>
+                            <p>Voli mirnu povrsinu i tople spojeve vode</p>
+                        </div>
+                        <span class="dubina">Povrsina</span>
+                    </div>
+
+                    <div class="kartice_ribe">
+                        <img src="photos/ribice/neon.png" alt="Leptir riba">
+                        <div class="opis">
+                            <h5>Leptir-riba</h5>
+                            <p>Pliva tik ispod same vodene povrsine</p>
+                        </div>
+                        <span class="dubina">Povrsina</span>
+                    </div>
+
+                    <div class="kartice_ribe">
+                        <img src="photos/ribice/clownfish.png" alt="Klaun-riba">
+                        <div class="opis">
+                            <h5>Klaun-riba</h5>
+                            <p>Najaktivnija u sredini akvarijuma oko koralja</p>
+                        </div>
+                        <span class="dubina">Sredina</span>
+                    </div>
+
+                    <div class="kartice_ribe">
+                        <img src="photos/ribice/neon.png" alt="Neonka">
+                        <div class="opis">
+                            <h5>Neonka</h5>
+                            <p>Krstari srednjim dijelom u brzim jatima</p>
+                        </div>
+                        <span class="dubina">Sredina</span>
+                    </div>
+
+                    <div class="kartice_ribe">
+                        <img src="photos/ribice/indigo.png" alt="Oklopljeni som">
+                        <div class="opis">
+                            <h5>Oklopljeni som</h5>
+                            <p>Cisti pjescano dno i trazi hranu pri dnu</p>
+                        </div>
+                        <span class="dubina">Dno</span>
+                    </div>
+
+                    <div class="kartice_ribe">
+                        <img src="photos/ribice/seahorse.png" alt="Morski konjic">
+                        <div class="opis">
+                            <h5>Morski konjic</h5>
+                            <p>Krije se medju biljkama na samom dnu</p>
+                        </div>
+                        <span class="dubina">Dno</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+
+        <div class="save_btns">
+            <button id="save_pdf">
+                <i class="bi bi-filetype-pdf"></i>
+                Save as PDF
+            </button>
+            <button>
+                <i class="bi bi-envelope"></i>
+                Send by mail
+            </button>
+        </div>
+
+        <footer>
+            <small>&copy; Internacionalna poslovno-informaciona akademija Tuzla</small>
+            <small>Tuzla, Bosna i Hercegovina</small>
+        </footer>
+    </main>
+</body>
+</html>

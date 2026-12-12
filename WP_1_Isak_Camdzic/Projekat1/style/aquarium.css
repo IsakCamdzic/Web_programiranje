@@ -1,0 +1,326 @@
+.naslov {
+    align-items: left;
+    margin-bottom: 4rem;
+}
+
+.naslov h1 {
+    margin-top: 1rem;
+}
+
+.hero_pill {
+  font-size: 14px;
+  background-color: var(--badge-warm-bg);
+  padding: 0.1rem 0.75rem;
+  font-weight: 500;
+  color: var(--badge-warm-text);
+  border-radius: 9999px;
+}
+
+.naslov p {
+    margin-top: 1rem;
+    color: var(--text-muted);
+} 
+
+/* Glavni kontejner - dvije kolone (lijevo akvarijum, desno kartice) */
+.container {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 24px;
+  align-items: start;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  font-family: 'Instrument Sans', sans-serif;
+  color: var(--text-main);
+}
+
+/*LIJEVA SEKCIJA*/
+.lijeva_sekcija {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+
+.poruke {
+  margin: 0;
+  padding: 8px 16px;
+  background-color: var(--panel-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-main);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: auto;
+  visibility: hidden;
+}
+
+.resetDeleteBtns button {
+  padding: 8px 16px;
+  background-color: var(--icon-circle-bg);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.resetDeleteBtns button:hover {
+  background-color: var(--hover-bg);
+  transform: translateY(-1px);
+}
+
+/*AKVARIJUM*/
+.akvarijum {
+  width: 100%;
+  height: 520px;
+  padding: 10px;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 22px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Zajednički stil za sve 3 zone vode (top, middle, bottom) */
+.akvarijum .top,
+.akvarijum .middle,
+.akvarijum .bottom {
+  flex: 1;
+  width: 100%;
+  padding: 14px 16px;
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+/* Gradijenti vode od svijetlo plave pri vrhu do tamno plave pri dnu */
+.akvarijum .top {
+  background: linear-gradient(180deg, var(--note-sky-bg, #dff3fa) 0%, #bce6f5 100%);
+  border-radius: 14px 14px 0 0;
+  border-bottom: 1.5px dashed rgba(255, 255, 255, 0.65);
+}
+
+.akvarijum .middle {
+  background: linear-gradient(180deg, #9dd8ee 0%, #68b8d6 100%);
+  border-bottom: 1.5px dashed rgba(255, 255, 255, 0.55);
+}
+
+.akvarijum .bottom {
+  background: linear-gradient(180deg, #4b9bbd 0%, #276887 82%, var(--note-butter-bg) 82%, #c9ab70 100%);
+  border-radius: 0 0 14px 14px;
+}
+
+/* Oznake zona: POVRŠINA, SREDINA, DNO */
+.lokacija {
+  background-color: var(--card-bg);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+/* Stil za ribu ubačenu u akvarijum (kad je dodaš preko JS-a) */
+.riba_u_akvarijumu {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  animation: plivanje 3s ease-in-out infinite alternate;
+}
+
+.riba_u_akvarijumu span {
+  background-color: var(--card-bg);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 999px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+@keyframes plivanje {
+  from { transform: translateX(0px); }
+  to { transform: translateX(18px); }
+}
+
+/*DESNA SEKCIJA (VRSTE RIBA)*/
+.desna_sekcija {
+  background-color: var(--panel-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 22px;
+  padding: 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.desna_sekcija .naslov {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0;
+}
+
+.desna_sekcija .naslov h4 {
+  margin: 0;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+/* Filter dugmad: Sve, Površina, Sredina, Dno */
+.filterBtns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filterBtns button {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background-color: var(--card-bg);
+  color: var(--text-main);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.filterBtns button:hover {
+  background-color: var(--hover-bg);
+}
+
+/* Aktivno dugme filtera */
+.filterBtns button.active,
+.filterBtns button:first-child {
+  background-color: var(--primary-bg);
+  color: var(--primary-text);
+  border-color: var(--primary-bg);
+}
+
+.filterBtns button.active:hover,
+.filterBtns button:first-child:hover {
+  background-color: var(--primary-hover);
+}
+
+/* Lista kartica riba */
+.ribe {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Pojedinačna kartica ribe */
+.kartice_ribe {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 14px 16px;
+  cursor: grab;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.kartice_ribe:hover {
+  background-color: var(--hover-bg);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+}
+
+.kartice_ribe img {
+  width: 48px;
+  height: 40px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.kartice_ribe .opis {
+  flex: 1;
+  text-align: left;
+}
+
+.kartice_ribe .opis h5 {
+  margin: 0 0 4px 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.kartice_ribe .opis p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--text-muted);
+}
+
+/* Badge za dubinu (Površina, Sredina, Dno) */
+.dubina {
+  background-color: var(--badge-warm-bg);
+  color: var(--badge-warm-text);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.save_btns {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 1rem;
+    gap: 20px;
+}
+
+.save_btns button {
+    padding: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 9999px;
+    cursor: pointer;
+    background-color: var(--icon-circle-bg);
+    color: var(--text-muted);
+}
+
+.save_btns button:hover {
+    border: 1px solid var(--primary-hover);
+    background-color: #C3C0FF;
+}
