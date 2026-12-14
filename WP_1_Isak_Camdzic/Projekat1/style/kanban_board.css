@@ -65,7 +65,7 @@
 
 .updateBtns button:first-child:hover {
   background-color: var(--primary-hover);
-  color: #FFFFFF;
+  color: var(--primary-hover-text);
 }
 
 
@@ -156,7 +156,7 @@
 
 .save_btns button:hover {
     border: 1px solid var(--primary-hover);
-    background-color: #C3C0FF;
+    background-color: var(--hover-accent);
 }
 
 /* Kontejner za kartice unutar stupca */
@@ -172,11 +172,11 @@
 .task_card {
   width: 100%;
   box-sizing: border-box;
-  background-color: #2b2b2b;
-  color: #f5f5f5;
+  background-color: var(--task-card-bg);
+  color: var(--task-card-text);
   padding: 14px 16px;
   border-radius: 12px;
-  border-left: 5px solid #b35300;
+  border-left: 5px solid var(--dot-accent);
   
   display: flex;
   justify-content: space-between;
@@ -202,17 +202,17 @@
 }
 
 #inprogress_list .task_card {
-  border-left-color: #0d6efd; 
+  border-left-color: var(--status-progress); 
 }
 
 #done_list .task_card {
-  border-left-color: #198754; 
+  border-left-color: var(--status-done); 
   opacity: 0.85;
 }
 
 #done_list .task_text {
   text-decoration: line-through;
-  color: #aaaaaa;
+  color: var(--task-muted-text);
 }
 
 .task_text {
@@ -227,7 +227,7 @@
 .delete_task_btn {
   background: transparent;
   border: none;
-  color: #999;
+  color: var(--task-icon-muted);
   font-size: 16px;
   cursor: pointer;
   padding: 2px 6px;
@@ -236,7 +236,7 @@
 }
 
 .delete_task_btn:hover {
-  color: #ff4d4d;
+  color: var(--danger-hover);
   background: rgba(255, 77, 77, 0.12);
 }
 
@@ -252,8 +252,8 @@
   padding: 24px;
   width: 340px;
   max-width: 90vw; 
-  background-color: #242424;
-  color: #fff;
+  background-color: var(--modal-dark-bg);
+  color: var(--modal-dark-text);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
   font-family: 'Instrument Sans', sans-serif;
   z-index: 1000;
@@ -275,9 +275,9 @@
   box-sizing: border-box;
   padding: 10px 12px;
   border-radius: 8px;
-  border: 1px solid #444;
-  background: #1a1a1a;
-  color: #fff;
+  border: 1px solid var(--modal-dark-border);
+  background: var(--modal-dark-input-bg);
+  color: var(--modal-dark-text);
   font-size: 15px;
   margin-bottom: 16px;
 }
@@ -297,11 +297,11 @@
 }
 
 #cancelModalBtn {
-  background: #3a3a3a;
-  color: #ddd;
+  background: var(--modal-cancel-bg);
+  color: var(--modal-cancel-text);
 }
 
 #confirmTaskBtn {
-  background: #d96b00;
-  color: #fff;
+  background: var(--modal-confirm-bg);
+  color: var(--modal-dark-text);
 }

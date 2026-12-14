@@ -96,5 +96,5 @@ canvas {
 
 .save_btns button:hover {
     border: 1px solid var(--primary-hover);
-    background-color: #C3C0FF;
+    background-color: var(--hover-accent);
 }

@@ -35,7 +35,7 @@
 
 .save_btns button:hover {
     border: 1px solid var(--primary-hover);
-    background-color: #C3C0FF;
+    background-color: var(--hover-accent);
 }
 
 .raspored {
@@ -126,8 +126,8 @@
   border-radius: 28px;
   padding: 2rem;
   width: min(92vw, 460px);
-  background-color: #ffffff;
-  color: #18181b;
+  background-color: var(--card-bg);
+  color: var(--text-main);
   box-shadow: 0 24px 48px rgba(0, 0, 0, 0.18);
   font-family: 'Instrument Sans', 'Roboto', sans-serif;
   margin: auto;
@@ -150,7 +150,7 @@
   font-family: 'Bricolage Grotesque', sans-serif;
   font-size: 1.55rem;
   font-weight: 700;
-  color: #111118;
+  color: var(--text-main);
   letter-spacing: -0.02em;
 }
 
@@ -164,7 +164,7 @@
 .form_group label {
   font-size: 0.9rem;
   font-weight: 600;
-  color: #27272a;
+  color: var(--text-main);
 }
 
 /* Sva input i select polja */
@@ -175,25 +175,25 @@
   box-sizing: border-box;
   height: 48px;
   padding: 0 1rem;
-  border: 1.5px solid #d4d4dc;
+  border: 1.5px solid var(--border-color);
   border-radius: 14px;
-  background-color: #f9f9fb;
+  background-color: var(--panel-bg);
   font-family: inherit;
   font-size: 0.98rem;
-  color: #18181b;
+  color: var(--text-main);
   outline: none;
   transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
 }
 
 #prompt_forma input::placeholder {
-  color: #8e8e9a;
+  color: var(--text-muted);
 }
 
 /* Tamnoplavi fokus okvir kao na slici */
 #prompt_forma input:focus,
 #prompt_forma select:focus {
-  border-color: #24197a;
-  background-color: #ffffff;
+  border-color: var(--primary-bg);
+  background-color: var(--card-bg);
   box-shadow: 0 0 0 3px rgba(36, 25, 122, 0.12);
 }
 
@@ -215,7 +215,7 @@
   position: absolute;
   right: 1rem;
   pointer-events: none;
-  color: #52525b;
+  color: var(--text-muted);
   font-size: 0.9rem;
 }
 
@@ -249,21 +249,22 @@
 }
 
 .btn_cancel {
-  background-color: #e4e2f2;
-  color: #1e1b38;
+  background-color: var(--note-lavender-bg);
+  color: var(--note-lavender-text);
 }
 
 .btn_cancel:hover {
-  background-color: #d6d3eb;
+  background-color: var(--hover-bg);
 }
 
 .btn_submit {
-  background-color: #190e78;
-  color: #ffffff;
+  background-color: var(--primary-bg);
+  color: var(--primary-text);
 }
 
 .btn_submit:hover {
-  background-color: #25179c;
+  background-color: var(--primary-hover);
+  color: var(--primary-hover-text);
 }
 
 .btn_cancel:active,

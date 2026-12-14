@@ -1,0 +1,1159 @@
+<!doctype html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>React osnove – Vježbe 1</title>
+<style>
+  :root {
+    --bg: #f6f5f1;
+    --surface: #ffffff;
+    --text: #1b1d22;
+    --muted: #5b616c;
+    --border: #e2e0d9;
+    --accent: #0a7fa8;
+    --accent-soft: #e2f2f8;
+    --react: #61dafb;
+    --code-bg: #1f222a;
+    --code-text: #e6e6e6;
+    --ok: #2e7d4f;
+    --ok-soft: #e5f3ea;
+    --bad: #c0392b;
+    --bad-soft: #fbe9e7;
+    --warn: #a35a00;
+    --warn-soft: #fdf1e0;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body { overflow: hidden; }
+
+  /* ---------- deck ---------- */
+  .progress { position: fixed; top: 0; left: 0; height: 4px; background: var(--accent); transition: width .25s; z-index: 10; }
+  .slide { position: absolute; inset: 0; padding: 3.5vh 4vw 8vh; display: none; flex-direction: column; gap: 1.6vh; }
+  .slide.active { display: flex; }
+  .kicker { font-size: clamp(12px, 1vw, 16px); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0; }
+  .slide h2 { font-size: clamp(24px, 3vw, 46px); margin: 0; letter-spacing: -.01em; line-height: 1.15; }
+  .lead { font-size: clamp(15px, 1.35vw, 22px); color: var(--muted); margin: 0; line-height: 1.45; }
+  .lead code, .big code, .card code, td code { font-family: var(--mono); font-size: .9em; background: var(--accent-soft); color: var(--text); padding: .05em .35em; border-radius: 4px; }
+  .try { font-size: clamp(14px, 1.2vw, 20px); background: var(--warn-soft); border-left: 4px solid var(--warn); padding: .5em .9em; border-radius: 0 8px 8px 0; margin: 0; }
+  .try strong { color: var(--warn); }
+  .try code { font-family: var(--mono); font-size: .92em; }
+  ul.big { font-size: clamp(18px, 1.75vw, 30px); line-height: 1.55; margin: 0; padding-left: 1.2em; }
+  ul.big li { margin: .25em 0; }
+  ul.big li::marker { color: var(--accent); }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2vw; flex: 1; min-height: 0; align-content: start; }
+  .cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4vw; flex: 1; min-height: 0; align-content: start; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.4vw 1.6vw; font-size: clamp(15px, 1.3vw, 22px); line-height: 1.5; }
+  .card h3 { margin: 0 0 .4em; font-size: 1.15em; }
+  .card ul { margin: 0; padding-left: 1.1em; }
+  .card.good { border-color: var(--ok); background: var(--ok-soft); }
+  .card.bad { border-color: var(--bad); background: var(--bad-soft); }
+
+  pre.static { background: var(--code-bg); color: var(--code-text); border-radius: 10px; padding: 14px 18px; margin: 0;
+    font: clamp(13px, 1.1vw, 19px)/1.5 var(--mono); overflow: auto; }
+  pre.static code { font: inherit; }
+  .file { font: 600 clamp(12px, .95vw, 15px) var(--mono); color: var(--muted); margin: 0 0 .4em; }
+
+  table.cheat { width: 100%; border-collapse: collapse; font-size: clamp(14px, 1.25vw, 21px); }
+  table.cheat th, table.cheat td { text-align: left; padding: .45em .6em; border-bottom: 1px solid var(--border); vertical-align: top; }
+  table.cheat th { color: var(--muted); font-size: .8em; text-transform: uppercase; letter-spacing: .04em; }
+
+  /* ---------- title ---------- */
+  .title-slide { justify-content: center; align-items: flex-start; padding-left: 8vw; }
+  .title-slide h1 { font-size: clamp(40px, 6vw, 96px); margin: 0; letter-spacing: -.02em; line-height: 1; }
+  .title-slide .sub { font-size: clamp(18px, 2vw, 32px); color: var(--muted); margin: .4em 0 0; }
+  .title-slide .hint { margin-top: 4vh; font-size: clamp(13px, 1.1vw, 18px); color: var(--muted); }
+  .title-slide .hint kbd, .navbar kbd, .toolbar kbd { font: 600 .85em var(--mono); background: var(--surface); border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 4px; padding: 0 .35em; }
+  .atom { width: clamp(80px, 10vw, 160px); margin-bottom: 3vh; }
+  .pause-slide { justify-content: center; align-items: center; text-align: center; }
+  .pause-slide h2 { font-size: clamp(40px, 6vw, 96px); }
+
+  /* ---------- live demo ---------- */
+  .demo { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.3fr 1fr; gap: 1.4vw; }
+  .editor-wrap, .out-wrap { display: flex; flex-direction: column; min-height: 0; gap: 6px; }
+  .pane-label { font-size: clamp(11px, .85vw, 14px); font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+  .pane-label span { font-weight: 400; text-transform: none; letter-spacing: 0; }
+  .editor { position: relative; flex: 1; min-height: 0; background: var(--code-bg); border-radius: 10px; overflow: hidden; }
+  .editor pre, .editor textarea {
+    position: absolute; inset: 0; margin: 0; padding: 14px 16px; border: 0;
+    font: clamp(13px, 1.02vw, 18px)/1.5 var(--mono); font-variant-ligatures: none;
+    white-space: pre; overflow-wrap: normal; tab-size: 2; letter-spacing: 0;
+  }
+  .editor pre { pointer-events: none; color: var(--code-text); overflow: hidden; }
+  .editor pre code { font: inherit; }
+  .editor textarea { color: transparent; background: transparent; caret-color: #fff; resize: none; outline: none; overflow: auto; }
+  .editor textarea::selection { background: rgba(97, 218, 251, .3); color: transparent; }
+  .editor:focus-within { box-shadow: 0 0 0 3px var(--react); }
+  .toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: clamp(12px, .95vw, 15px); }
+  .toolbar button { font: inherit; font-weight: 600; padding: 6px 12px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface); cursor: pointer; }
+  .toolbar button.run { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .toolbar label { color: var(--muted); display: flex; align-items: center; gap: 4px; margin-left: auto; cursor: pointer; }
+  .preview { flex: 2; min-height: 0; overflow: auto; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+  .console { flex: 1; min-height: 60px; max-height: 32%; overflow: auto; background: #15171c; color: #d5d8de; border-radius: 10px; padding: 8px 12px; font: clamp(12px, .9vw, 15px)/1.5 var(--mono); }
+  .console:empty::before { content: "console.log() ispis i greške pojavljuju se ovdje"; color: #6c7280; }
+  .console .line { white-space: pre-wrap; border-bottom: 1px solid #23262d; padding: 2px 0; }
+  .console .error { color: #ff8a80; }
+  .console .warn { color: #ffd180; }
+  .render-error { color: var(--bad); font-weight: 600; }
+
+  /* preview defaults so demos look decent */
+  .preview-root { font-size: clamp(15px, 1.15vw, 19px); line-height: 1.45; color: #1b1d22; }
+  .preview-root h1, .preview-root h2, .preview-root h3 { margin: .3em 0; }
+  .preview-root button { font: inherit; padding: 6px 12px; margin: 4px 6px 4px 0; border-radius: 6px; border: 1px solid #bbb; background: #f2f2f2; cursor: pointer; }
+  .preview-root input { font: inherit; padding: 6px 10px; border: 1px solid #bbb; border-radius: 6px; margin: 4px 6px 4px 0; }
+  .preview-root .naslov { color: #0a7fa8; }
+
+  /* prism tokens */
+  .token.comment, .token.prolog { color: #7f8b99; font-style: italic; }
+  .token.keyword { color: #c792ea; }
+  .token.string, .token.attr-value, .token.template-string { color: #c3e88d; }
+  .token.function { color: #82aaff; }
+  .token.tag { color: #f07178; }
+  .token.attr-name { color: #ffcb6b; }
+  .token.number, .token.boolean { color: #f78c6c; }
+  .token.punctuation, .token.operator { color: #89ddff; }
+  .token.class-name { color: #ffcb6b; }
+  .token.script { color: var(--code-text); }
+
+  /* ---------- nav ---------- */
+  .navbar { position: fixed; left: 0; right: 0; bottom: 0; height: 5.5vh; min-height: 36px; display: flex; align-items: center; justify-content: space-between; padding: 0 4vw; font-size: clamp(12px, .95vw, 15px); color: var(--muted); }
+  .navbar button { font: inherit; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 3px 12px; cursor: pointer; color: var(--text); }
+  .navbar .group { display: flex; gap: 8px; align-items: center; }
+
+  @media (max-width: 900px) {
+    body { overflow: auto; }
+    .demo, .cols, .cols3 { grid-template-columns: 1fr; }
+    .editor { min-height: 320px; }
+    .preview { min-height: 200px; }
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<!-- ============ 1. NASLOV ============ -->
+<section class="slide title-slide">
+  <svg class="atom" viewBox="-11.5 -10.23 23 20.46" aria-hidden="true">
+    <circle r="2.05" fill="#61dafb"/>
+    <g stroke="#61dafb" stroke-width="1" fill="none">
+      <ellipse rx="11" ry="4.2"/><ellipse rx="11" ry="4.2" transform="rotate(60)"/><ellipse rx="11" ry="4.2" transform="rotate(120)"/>
+    </g>
+  </svg>
+  <h1>React – osnove</h1>
+  <p class="sub">Web programiranje · Auditorne vježbe 1</p>
+  <p class="hint"><kbd>←</kbd> <kbd>→</kbd> navigacija · <kbd>F</kbd> fullscreen · kod na slajdovima možete mijenjati i odmah se pokreće</p>
+</section>
+
+<!-- ============ 2. PLAN ============ -->
+<section class="slide">
+  <p class="kicker">Danas</p>
+  <h2>Plan časa</h2>
+  <table class="cheat">
+    <thead><tr><th>Vrijeme</th><th>Tema</th></tr></thead>
+    <tbody>
+      <tr><td>0–10</td><td>Zašto React?</td></tr>
+      <tr><td>10–25</td><td>Novi projekat sa Vite-om</td></tr>
+      <tr><td>25–45</td><td>JSX i komponente</td></tr>
+      <tr><td>45–65</td><td>Props</td></tr>
+      <tr><td>65–70</td><td>☕ Pauza</td></tr>
+      <tr><td>70–95</td><td>State (<code>useState</code>) i događaji</td></tr>
+      <tr><td>95–120</td><td>Liste i uslovno renderovanje</td></tr>
+    </tbody>
+  </table>
+  <p class="try"><strong>Kako koristiti primjere:</strong> lijevo je pravi React kod, desno rezultat. Mijenjajte kod, a rezultat se osvježava sam. <kbd>Ctrl</kbd>+<kbd>Enter</kbd> pokreće ručno, <kbd>Esc</kbd> izlazi iz editora.</p>
+</section>
+
+<!-- ============ 3. VANILLA ============ -->
+<section class="slide">
+  <p class="kicker">Zašto React?</p>
+  <h2>Problem: ručno ažuriranje DOM-a</h2>
+  <p class="lead">Mi mijenjamo podatke <em>i</em> moramo sami pamtiti da ažuriramo svaki dio stranice. Kad aplikacija naraste, ovo postaje haos.</p>
+  <div class="demo">
+<textarea class="src" data-mode="dom">
+// Vanilla JS: sve radimo ručno
+let broj = 0;
+
+const tekst = document.createElement("p");
+const dugme = document.createElement("button");
+
+function osvjezi() {
+  tekst.textContent = "Kliknuto " + broj + " puta";
+  dugme.textContent = broj < 5 ? "Klikni me" : "Dosta je 🙂";
+}
+
+dugme.addEventListener("click", () => {
+  broj++;
+  osvjezi(); // zaboravimo li ovo, UI više ne prati podatke!
+});
+
+root.append(tekst, dugme);
+osvjezi();
+</textarea>
+  </div>
+  <p class="try"><strong>Probajte:</strong> zakomentarišite <code>osvjezi()</code> unutar click handlera. Broj se i dalje povećava, ali stranica to ne pokazuje.</p>
+</section>
+
+<!-- ============ 4. REACT COUNTER ============ -->
+<section class="slide">
+  <p class="kicker">Zašto React?</p>
+  <h2>Isti primjer u Reactu</h2>
+  <p class="lead">Opisujemo <strong>kako UI izgleda za dato stanje</strong>. Kad se stanje promijeni, React sam ažurira stranicu.</p>
+  <div class="demo">
+<textarea class="src">
+import { useState } from "react";
+
+function App() {
+  const [broj, setBroj] = useState(0);
+
+  return (
+    <div>
+      <p>Kliknuto {broj} puta</p>
+      <button onClick={() => setBroj(broj + 1)}>
+        {broj < 5 ? "Klikni me" : "Dosta je 🙂"}
+      </button>
+    </div>
+  );
+}
+</textarea>
+  </div>
+</section>
+
+<!-- ============ 5. ŠTA JE REACT ============ -->
+<section class="slide">
+  <p class="kicker">Zašto React?</p>
+  <h2>Šta je React?</h2>
+  <div class="cols">
+    <ul class="big">
+      <li>JavaScript <strong>biblioteka za korisnički interfejs</strong> (Meta, 2013)</li>
+      <li><strong>Deklarativno:</strong> kažemo <em>šta</em> želimo, a ne <em>kako</em> mijenjati DOM</li>
+      <li><strong>Komponente:</strong> UI slažemo od malih dijelova koji se mogu ponovo koristiti</li>
+      <li><strong>UI = f(state):</strong> isti podaci daju isti prikaz</li>
+      <li>Podaci teku u <strong>jednom smjeru</strong>: od roditelja ka djeci</li>
+    </ul>
+    <div class="card">
+      <h3>Aplikacija kao stablo komponenti</h3>
+<pre class="static"><code class="language-jsx">&lt;App&gt;
+  &lt;Navbar /&gt;
+  &lt;ProductList&gt;
+    &lt;ProductCard /&gt;
+    &lt;ProductCard /&gt;
+    &lt;ProductCard /&gt;
+  &lt;/ProductList&gt;
+  &lt;Footer /&gt;
+&lt;/App&gt;</code></pre>
+      <p style="margin:.6em 0 0">Koristi se za <strong>SPA</strong> (Single Page Application): jedan HTML fajl, a JavaScript mijenja sadržaj bez ponovnog učitavanja stranice.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. VITE ============ -->
+<section class="slide">
+  <p class="kicker">Setup</p>
+  <h2>Novi projekat sa Vite-om</h2>
+  <div class="cols">
+    <div style="display:flex;flex-direction:column;gap:1.4vh">
+      <p class="file">Terminal</p>
+<pre class="static"><code># provjera da je Node instaliran
+node -v
+
+# novi projekat
+npm create vite@latest moja-app -- --template react
+cd moja-app
+npm install
+
+# pokretanje dev servera
+npm run dev
+# → http://localhost:5173</code></pre>
+      <p class="try"><strong>Zapamtite:</strong> <code>node_modules</code> se ne commita na Git (već je u <code>.gitignore</code>). Ko klonira projekat, pokrene <code>npm install</code>.</p>
+    </div>
+    <div>
+      <p class="file">Struktura projekta</p>
+<pre class="static"><code>moja-app/
+├── node_modules/     ← instalirani paketi
+├── public/           ← statički fajlovi (slike, ikone)
+├── src/
+│   ├── App.jsx       ← glavna komponenta
+│   ├── App.css
+│   ├── main.jsx      ← ulazna tačka
+│   └── index.css
+├── index.html        ← jedini HTML fajl
+├── package.json      ← zavisnosti i skripte
+└── vite.config.js</code></pre>
+      <p class="lead" style="margin-top:1vh"><code>npm run dev</code> za razvoj · <code>npm run build</code> za produkciju (folder <code>dist/</code>)</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. TOK POKRETANJA ============ -->
+<section class="slide">
+  <p class="kicker">Setup</p>
+  <h2>Kako se aplikacija pokreće?</h2>
+  <div class="cols3">
+    <div>
+      <p class="file">index.html</p>
+<pre class="static"><code class="language-markup">&lt;body&gt;
+  &lt;div id="root"&gt;&lt;/div&gt;
+  &lt;script type="module"
+    src="/src/main.jsx"&gt;
+  &lt;/script&gt;
+&lt;/body&gt;</code></pre>
+      <p class="lead" style="margin-top:1vh">Prazan <code>div</code> u koji React „ubacuje“ cijelu aplikaciju.</p>
+    </div>
+    <div>
+      <p class="file">src/main.jsx</p>
+<pre class="static"><code class="language-jsx">import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import App from "./App.jsx";
+
+createRoot(document.getElementById("root"))
+  .render(
+    &lt;StrictMode&gt;
+      &lt;App /&gt;
+    &lt;/StrictMode&gt;
+  );</code></pre>
+      <p class="lead" style="margin-top:1vh">Ovaj fajl uglavnom ne diramo.</p>
+    </div>
+    <div>
+      <p class="file">src/App.jsx</p>
+<pre class="static"><code class="language-jsx">function App() {
+  return &lt;h1&gt;Zdravo, React!&lt;/h1&gt;;
+}
+
+export default App;</code></pre>
+      <p class="lead" style="margin-top:1vh">Ovdje počinje naš kod. Obrišemo demo sadržaj i krećemo od nule.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. JSX IZRAZI ============ -->
+<section class="slide">
+  <p class="kicker">JSX</p>
+  <h2>JSX: HTML unutar JavaScripta</h2>
+  <p class="lead">Unutar <code>{ }</code> može ići bilo koji JavaScript <strong>izraz</strong>: varijabla, račun, poziv funkcije, ternarni operator.</p>
+  <div class="demo">
+<textarea class="src">
+function App() {
+  const ime = "Amra";
+  const godine = 21;
+  const predmeti = ["WP", "Baze podataka", "OOP"];
+  const danas = new Date().toLocaleDateString("bs-BA");
+
+  return (
+    <div>
+      <h2>Zdravo, {ime}!</h2>
+      <p>Za 5 godina imaćeš {godine + 5} godina.</p>
+      <p>Broj predmeta: {predmeti.length}</p>
+      <p>Prvi predmet: {predmeti[0].toUpperCase()}</p>
+      <p>Danas je {danas}</p>
+      {/* Ovo je komentar u JSX-u */}
+    </div>
+  );
+}
+</textarea>
+  </div>
+  <p class="try"><strong>Probajte:</strong> promijenite ime, dodajte predmet u niz ili ispišite <code>{godine &gt;= 18 ? "punoljetan" : "maloljetan"}</code>.</p>
+</section>
+
+<!-- ============ 9. JSX PRAVILA ============ -->
+<section class="slide">
+  <p class="kicker">JSX</p>
+  <h2>JSX pravila</h2>
+  <p class="lead">JSX liči na HTML, ali nije HTML. Četiri pravila koja najčešće zbunjuju:</p>
+  <div class="demo">
+<textarea class="src">
+function App() {
+  // 1. Samo JEDAN root element → koristimo fragment <>...</>
+  return (
+    <>
+      {/* 2. className umjesto class */}
+      <h2 className="naslov">JSX pravila</h2>
+
+      {/* 3. Svi tagovi moraju biti zatvoreni */}
+      <img src="https://picsum.photos/seed/react/240/90" alt="slika" />
+      <br />
+      <input placeholder="Self-closing tag" />
+
+      {/* 4. style je objekat, svojstva su camelCase */}
+      <p style={{ color: "white", backgroundColor: "teal", padding: 8 }}>
+        Stilizovan paragraf
+      </p>
+    </>
+  );
+}
+</textarea>
+  </div>
+  <p class="try"><strong>Probajte:</strong> obrišite <code>&lt;&gt;</code> i <code>&lt;/&gt;</code>, ili <code>/</code> iz <code>&lt;br /&gt;</code>, i pogledajte grešku u konzoli.</p>
+</section>
+
+<!-- ============ 10. KOMPONENTE ============ -->
+<section class="slide">
+  <p class="kicker">Komponente</p>
+  <h2>Komponenta = funkcija koja vraća JSX</h2>
+  <p class="lead">Ime komponente počinje <strong>velikim slovom</strong>. Koristimo je kao HTML tag i možemo je koristiti više puta.</p>
+  <div class="demo">
+<textarea class="src">
+function Header() {
+  return (
+    <header style={{ borderBottom: "2px solid teal" }}>
+      <h2>🛒 Moja prodavnica</h2>
+    </header>
+  );
+}
+
+function Footer() {
+  const godina = new Date().getFullYear();
+  return <footer><small>© {godina} WP vježbe</small></footer>;
+}
+
+function App() {
+  return (
+    <div>
+      <Header />
+      <p>Sadržaj stranice...</p>
+      <Footer />
+    </div>
+  );
+}
+</textarea>
+  </div>
+  <p class="try"><strong>Probajte:</strong> dodajte još jedan <code>&lt;Footer /&gt;</code>, napravite komponentu <code>Sidebar</code>, pa preimenujte <code>Header</code> u <code>header</code> i pogledajte šta se desi.</p>
+</section>
+
+<!-- ============ 11. FAJLOVI ============ -->
+<section class="slide">
+  <p class="kicker">Komponente</p>
+  <h2>U projektu: jedna komponenta = jedan fajl</h2>
+  <div class="cols">
+    <div>
+      <p class="file">src/components/Header.jsx</p>
+<pre class="static"><code class="language-jsx">export default function Header() {
+  return (
+    &lt;header className="header"&gt;
+      &lt;h1&gt;🛒 Moja prodavnica&lt;/h1&gt;
+    &lt;/header&gt;
+  );
+}</code></pre>
+    </div>
+    <div>
+      <p class="file">src/App.jsx</p>
+<pre class="static"><code class="language-jsx">import Header from "./components/Header.jsx";
+import Footer from "./components/Footer.jsx";
+
+export default function App() {
+  return (
+    &lt;&gt;
+      &lt;Header /&gt;
+      &lt;main&gt;...&lt;/main&gt;
+      &lt;Footer /&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+    </div>
+  </div>
+  <ul class="big">
+    <li><code>export default</code> u fajlu komponente, a <code>import</code> tamo gdje je koristimo</li>
+    <li>Ime fajla = ime komponente (<code>Header.jsx</code>), a višekratne komponente idu u <code>src/components/</code></li>
+  </ul>
+</section>
+
+<!-- ============ 12. PROPS ============ -->
+<section class="slide">
+  <p class="kicker">Props</p>
+  <h2>Props: podaci za komponentu</h2>
+  <p class="lead">Props su <strong>argumenti komponente</strong>. Roditelj ih šalje kao atribute, a komponenta ih čita (najčešće destrukturiranjem). Props se <strong>ne mijenjaju</strong>.</p>
+  <div class="demo">
+<textarea class="src">
+function ProductCard({ naziv, cijena, naPopustu = false }) {
+  return (
+    <div style={{ border: "1px solid #ccc", borderRadius: 8, padding: 12, marginBottom: 8 }}>
+      <h3 style={{ margin: 0 }}>{naziv}</h3>
+      <p style={{ margin: "4px 0 0" }}>
+        {cijena} KM {naPopustu && <strong>🔥 Akcija</strong>}
+      </p>
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <div>
+      <ProductCard naziv="Laptop" cijena={1200} naPopustu />
+      <ProductCard naziv="Miš" cijena={35} />
+      <ProductCard naziv="Monitor" cijena={450} naPopustu={true} />
+    </div>
+  );
+}
+</textarea>
+  </div>
+  <p class="try"><strong>Probajte:</strong> dodajte novi prop <code>slika</code> i prikažite <code>&lt;img src={slika} /&gt;</code>. Slike možete uzeti sa <code>https://picsum.photos/seed/1/120</code>.</p>
+</section>
+
+<!-- ============ 13. PROPS TIPOVI ============ -->
+<section class="slide">
+  <p class="kicker">Props</p>
+  <h2>Navodnici ili vitičaste zagrade?</h2>
+  <p class="lead"><code>"..."</code> uvijek šalje <strong>string</strong>. Sve ostalo (broj, boolean, niz, objekat, funkcija) ide u <code>{ }</code>.</p>
+  <div class="demo">
+<textarea class="src">
+function Cijena({ iznos }) {
+  return (
+    <p>
+      {iznos} + 100 = <strong>{iznos + 100}</strong>
+      {"  "}(tip: {typeof iznos})
+    </p>
+  );
+}
+
+function App() {
+  return (
+    <div>
+      <Cijena iznos="1200" />
+      <Cijena iznos={1200} />
+    </div>
+  );
+}
+</textarea>
+  </div>
+  <p class="try"><strong>Pitanje za studente:</strong> zašto prvi red ispisuje <code>1200100</code>?</p>
+</section>
+
+<!-- ============ 14. FUNKCIJE KAO PROPS ============ -->
+<section class="slide">
+  <p class="kicker">Props</p>
+  <h2>Funkcije kao props</h2>
+  <p class="lead">Kroz props možemo poslati i <strong>funkciju</strong>. Tako dijete javlja roditelju da se nešto desilo, i ovo ćemo stalno koristiti.</p>
+  <div class="demo">
+<textarea class="src">
+function Dugme({ tekst, boja = "teal", naKlik }) {
+  return (
+    <button
+      onClick={naKlik}
+      style={{ background: boja, color: "white", border: 0 }}
+    >
+      {tekst}
+    </button>
+  );
+}
+
+function App() {
+  function spasi() {
+    console.log("Spašeno!");
+  }
+
+  return (
+    <div>
+      <Dugme tekst="Spasi" naKlik={spasi} />
+      <Dugme tekst="Obriši" boja="crimson" naKlik={() => console.log("Obrisano!")} />
+      <Dugme tekst="Info" boja="steelblue" naKlik={() => alert("Ovo je alert")} />
+    </div>
+  );
+}
+</textarea>
+  </div>
+</section>
+
+<!-- ============ 15. CHILDREN ============ -->
+<section class="slide">
+  <p class="kicker">Props</p>
+  <h2>Specijalni prop: <code>children</code></h2>
+  <p class="lead">Sve što stavimo <strong>između</strong> otvorenog i zatvorenog taga komponente stiže kao <code>children</code>. Koristi se za „omotače“: kartice, modale, layout.</p>
+  <div class="demo">
+<textarea class="src">
+function Kartica({ naslov, children }) {
+  return (
+    <div style={{ border: "1px solid #ccc", borderRadius: 8, marginBottom: 10 }}>
+      <div style={{ background: "#e2f2f8", padding: "6px 12px", fontWeight: "bold" }}>
+        {naslov}
+      </div>
+      <div style={{ padding: 12 }}>{children}</div>
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <div>
+      <Kartica naslov="📢 Obavještenje">
+        <p>Ispit je u petak u 10h.</p>
+      </Kartica>
+
+      <Kartica naslov="🔗 Linkovi">
+        <ul>
+          <li>react.dev</li>
+          <li>vite.dev</li>
+        </ul>
+      </Kartica>
+    </div>
+  );
+}
+</textarea>
+  </div>
+</section>
+
+<!-- ============ 16. PAUZA ============ -->
+<section class="slide pause-slide">
+  <h2>☕ Pauza</h2>
+  <p class="lead">5 minuta. Nakon pauze: state, tj. kako aplikacija „pamti“ stvari.</p>
+</section>
+
+<!-- ============ 17. OBIČNA VARIJABLA ============ -->
+<section class="slide">
+  <p class="kicker">State</p>
+  <h2>Zašto obična varijabla ne radi?</h2>
+  <p class="lead">Kliknite dugme nekoliko puta i gledajte konzolu: varijabla se mijenja, ali ekran ostaje na 0. React <strong>ne zna</strong> da treba ponovo nacrtati komponentu.</p>
+  <div class="demo">
+<textarea class="src">
+function App() {
+  let broj = 0;
+
+  function povecaj() {
+    broj = broj + 1;
+    console.log("broj je sada:", broj);
+  }
+
+  return (
+    <div>
+      <p>Broj: {broj}</p>
+      <button onClick={povecaj}>+1</button>
+    </div>
+  );
+}
+</textarea>
+  </div>
+</section>
+
+<!-- ============ 18. useState ============ -->
+<section class="slide">
+  <p class="kicker">State</p>
+  <h2><code>useState</code>: memorija komponente</h2>
+  <p class="lead">Poziv <code>setX(nova)</code> sačuva novu vrijednost i <strong>ponovo renderuje</strong> komponentu, odnosno ponovo poziva funkciju <code>App</code>.</p>
+  <div class="demo">
+<textarea class="src">
+import { useState } from "react";
+
+function App() {
+  const [broj, setBroj] = useState(0);
+  //     ↑ vrijednost   ↑ funkcija za promjenu   ↑ početna vrijednost
+
+  console.log("Render! broj =", broj);
+
+  return (
+    <div>
+      <p style={{ fontSize: 32, margin: 0 }}>{broj}</p>
+      <button onClick={() => setBroj(broj + 1)}>+1</button>
+      <button onClick={() => setBroj(broj - 1)}>-1</button>
+      <button onClick={() => setBroj(0)}>Reset</button>
+    </div>
+  );
+}
+</textarea>
+  </div>
+  <p class="try"><strong>Probajte:</strong> dodajte drugi state <code>const [korak, setKorak] = useState(5)</code> i dugme koje povećava za <code>korak</code>.</p>
+</section>
+
+<!-- ============ 19. DOGAĐAJI ============ -->
+<section class="slide">
+  <p class="kicker">Događaji</p>
+  <h2>Događaji: <code>onClick</code>, <code>onChange</code>…</h2>
+  <p class="lead">Prosljeđujemo <strong>funkciju</strong>, a ne njen poziv. Ako treba argument, omotamo poziv u arrow funkciju.</p>
+  <div class="demo">
+<textarea class="src">
+function App() {
+  function pozdravi() {
+    alert("Zdravo!");
+  }
+
+  function obrisi(id) {
+    console.log("Brišem stavku", id);
+  }
+
+  return (
+    <div>
+      {/* ✅ prosljeđujemo funkciju (bez zagrada!) */}
+      <button onClick={pozdravi}>Pozdravi</button>
+
+      {/* ✅ treba argument → arrow funkcija */}
+      <button onClick={() => obrisi(7)}>Obriši #7</button>
+
+      {/* ❌ poziva se ODMAH pri renderu – odkomentarišite i gledajte konzolu */}
+      {/* <button onClick={obrisi(99)}>Pogrešno</button> */}
+
+      <br />
+      <input
+        placeholder="Kucajte..."
+        onChange={(e) => console.log("Ukucano:", e.target.value)}
+      />
+    </div>
+  );
+}
+</textarea>
+  </div>
+</section>
+
+<!-- ============ 20. CONTROLLED INPUT ============ -->
+<section class="slide">
+  <p class="kicker">State + događaji</p>
+  <h2>Kontrolisani input</h2>
+  <p class="lead">Vrijednost inputa dolazi iz state-a (<code>value</code>), a svaka promjena ide nazad u state (<code>onChange</code>). State je jedini izvor istine.</p>
+  <div class="demo">
+<textarea class="src">
+import { useState } from "react";
+
+function App() {
+  const [ime, setIme] = useState("");
+
+  return (
+    <div>
+      <input
+        value={ime}
+        onChange={(e) => setIme(e.target.value)}
+        placeholder="Vaše ime"
+      />
+      <button onClick={() => setIme("")}>Očisti</button>
+
+      <p>Zdravo, {ime || "nepoznati"}! 👋</p>
+      <p>Broj znakova: {ime.length}</p>
+    </div>
+  );
+}
+</textarea>
+  </div>
+  <p class="try"><strong>Probajte:</strong> obrišite <code>onChange</code>. Input postaje „zaključan“ jer React drži vrijednost na onome što je u state-u.</p>
+</section>
+
+<!-- ============ 21. NIZ U STATE-U ============ -->
+<section class="slide">
+  <p class="kicker">State</p>
+  <h2>Niz u state-u: uvijek <strong>novi</strong> niz</h2>
+  <p class="lead">React upoređuje stari i novi state. Ako promijenimo isti niz (<code>push</code>), React ne vidi promjenu. Pravimo kopiju sa <code>...</code>, <code>filter</code> ili <code>map</code>.</p>
+  <div class="demo">
+<textarea class="src">
+import { useState } from "react";
+
+function App() {
+  const [voce, setVoce] = useState([
+    { id: 1, naziv: "Jabuka" },
+    { id: 2, naziv: "Kruška" },
+  ]);
+  const [novo, setNovo] = useState("");
+
+  function dodaj() {
+    setVoce([...voce, { id: Date.now(), naziv: novo }]); // ✅ novi niz
+    setNovo("");
+  }
+
+  function dodajPogresno() {
+    voce.push({ id: Date.now(), naziv: novo }); // ❌ mijenja postojeći niz
+    setVoce(voce);
+    console.log("U nizu je", voce.length, "elemenata, ali ekran se ne mijenja");
+  }
+
+  function obrisi(id) {
+    setVoce(voce.filter((v) => v.id !== id)); // ✅ filter vraća novi niz
+  }
+
+  return (
+    <div>
+      <input value={novo} onChange={(e) => setNovo(e.target.value)} />
+      <button onClick={dodaj}>Dodaj ✅</button>
+      <button onClick={dodajPogresno}>Dodaj ❌</button>
+      <ul>
+        {voce.map((v) => (
+          <li key={v.id}>
+            {v.naziv} <button onClick={() => obrisi(v.id)}>✕</button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+</textarea>
+  </div>
+</section>
+
+<!-- ============ 22. OBJEKAT U STATE-U ============ -->
+<section class="slide">
+  <p class="kicker">State</p>
+  <h2>Objekat u state-u</h2>
+  <p class="lead">Isto pravilo: kopiramo stari objekat (<code>...student</code>) i prepišemo samo ono što se mijenja.</p>
+  <div class="demo">
+<textarea class="src">
+import { useState } from "react";
+
+function App() {
+  const [student, setStudent] = useState({
+    ime: "Amra",
+    godina: 2,
+    prosjek: 8.4,
+  });
+
+  return (
+    <div>
+      <p>
+        <strong>{student.ime}</strong>, {student.godina}. godina, prosjek {student.prosjek}
+      </p>
+
+      <input
+        value={student.ime}
+        onChange={(e) => setStudent({ ...student, ime: e.target.value })}
+      />
+      <button onClick={() => setStudent({ ...student, godina: student.godina + 1 })}>
+        Sljedeća godina
+      </button>
+    </div>
+  );
+}
+</textarea>
+  </div>
+  <p class="try"><strong>Probajte:</strong> obrišite <code>...student,</code> iz dugmeta i kliknite. Šta se desilo sa imenom i prosjekom?</p>
+</section>
+
+<!-- ============ 23. LISTE ============ -->
+<section class="slide">
+  <p class="kicker">Liste</p>
+  <h2>Liste: <code>map()</code> i <code>key</code></h2>
+  <p class="lead">Niz podataka pretvaramo u niz JSX elemenata. Svaki element treba <code>key</code> koji je <strong>jedinstven i stabilan</strong>, najbolje <code>id</code>, a ne index.</p>
+  <div class="demo">
+<textarea class="src">
+const studenti = [
+  { id: 1, ime: "Amra", prosjek: 8.4 },
+  { id: 2, ime: "Kenan", prosjek: 9.1 },
+  { id: 3, ime: "Lejla", prosjek: 7.6 },
+  { id: 4, ime: "Tarik", prosjek: 6.9 },
+];
+
+function App() {
+  const odlikasi = studenti.filter((s) => s.prosjek >= 8);
+
+  return (
+    <div>
+      <h3>Svi studenti</h3>
+      <ul>
+        {studenti.map((s) => (
+          <li key={s.id}>
+            {s.ime} – {s.prosjek}
+          </li>
+        ))}
+      </ul>
+
+      <h3>Prosjek ≥ 8</h3>
+      <ul>
+        {odlikasi.map((s) => (
+          <li key={s.id}>{s.ime}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+</textarea>
+  </div>
+  <p class="try"><strong>Probajte:</strong> obrišite <code>key={s.id}</code> i pogledajte upozorenje u konzoli. Zatim sortirajte studente po prosjeku sa <code>[...studenti].sort(...)</code>.</p>
+</section>
+
+<!-- ============ 24. USLOVNO ============ -->
+<section class="slide">
+  <p class="kicker">Uslovno renderovanje</p>
+  <h2>Prikaži ovo <em>ili</em> ono</h2>
+  <p class="lead"><code>uslov ? A : B</code> kad biramo između dvije stvari, <code>uslov &amp;&amp; A</code> kad prikazujemo nešto ili ništa.</p>
+  <div class="demo">
+<textarea class="src">
+import { useState } from "react";
+
+function App() {
+  const [prijavljen, setPrijavljen] = useState(false);
+  const [poruke, setPoruke] = useState(0);
+
+  return (
+    <div>
+      {/* ternarni operator: jedno ILI drugo */}
+      {prijavljen ? <p>Dobrodošli nazad! 🎉</p> : <p>Molimo prijavite se.</p>}
+
+      <button onClick={() => setPrijavljen(!prijavljen)}>
+        {prijavljen ? "Odjava" : "Prijava"}
+      </button>
+
+      {/* && : prikaži samo ako je uslov ispunjen */}
+      {prijavljen && (
+        <div>
+          <button onClick={() => setPoruke(poruke + 1)}>Nova poruka</button>
+          <button onClick={() => setPoruke(0)}>Pročitaj sve</button>
+          {poruke > 0 && <p>📬 Imate {poruke} novih poruka</p>}
+        </div>
+      )}
+    </div>
+  );
+}
+</textarea>
+  </div>
+  <p class="try"><strong>Zamka:</strong> zamijenite <code>poruke &gt; 0 &amp;&amp;</code> sa <code>poruke &amp;&amp;</code> pa kliknite „Pročitaj sve“. Na ekranu se pojavi <code>0</code>!</p>
+</section>
+
+<!-- ============ 25. REZIME ============ -->
+<section class="slide">
+  <p class="kicker">Rezime</p>
+  <h2>Šta smo danas naučili</h2>
+  <table class="cheat">
+    <thead><tr><th>Koncept</th><th>Sintaksa</th><th>Zapamtiti</th></tr></thead>
+    <tbody>
+      <tr><td>Komponenta</td><td><code>function Kartica() { return &lt;div/&gt; }</code></td><td>Veliko slovo, vraća JSX</td></tr>
+      <tr><td>JSX izraz</td><td><code>&lt;p&gt;{ime}&lt;/p&gt;</code></td><td><code>className</code>, zatvoreni tagovi, jedan root</td></tr>
+      <tr><td>Props</td><td><code>function Kartica({ naslov, children })</code></td><td>Samo za čitanje; brojevi u <code>{ }</code></td></tr>
+      <tr><td>State</td><td><code>const [x, setX] = useState(0)</code></td><td><code>setX</code> izaziva ponovni render</td></tr>
+      <tr><td>Događaj</td><td><code>onClick={() =&gt; obrisi(id)}</code></td><td>Funkcija, ne poziv funkcije</td></tr>
+      <tr><td>Niz u state-u</td><td><code>[...niz, novi]</code> · <code>filter</code> · <code>map</code></td><td>Nikad <code>push</code>, uvijek novi niz</td></tr>
+      <tr><td>Lista</td><td><code>{niz.map(x =&gt; &lt;li key={x.id}&gt;…)}</code></td><td><code>key</code> je jedinstven i stabilan</td></tr>
+      <tr><td>Uslov</td><td><code>{a ? &lt;A/&gt; : &lt;B/&gt;}</code> · <code>{a &amp;&amp; &lt;A/&gt;}</code></td><td>Pazi na <code>0 &amp;&amp; ...</code></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ 28. KRAJ ============ -->
+<section class="slide">
+  <p class="kicker">Do sljedećeg časa</p>
+  <h2>Resursi i sljedeći čas</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>Resursi</h3>
+      <ul>
+        <li><strong>react.dev/learn</strong>: zvanični tutorijal</li>
+        <li><strong>react.dev/learn/thinking-in-react</strong>: kako razbiti UI na komponente</li>
+        <li>React Developer Tools (ekstenzija za browser)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Sljedeći čas</h3>
+      <ul>
+        <li><code>useEffect</code> i React Router</li>
+        <li>Pravimo <strong>sajt IPI Akademije</strong> (Početna, Nastava, Kontakt)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<nav class="navbar">
+  <span>React osnove · Vježbe 1</span>
+  <div class="group">
+    <button id="prev" aria-label="Prethodni slajd">←</button>
+    <span id="counter">1 / 1</span>
+    <button id="next" aria-label="Sljedeći slajd">→</button>
+    <button id="fs" title="Fullscreen (F)">⛶</button>
+  </div>
+</nav>
+
+<script>window.Prism = window.Prism || {}; Prism.manual = true;</script>
+<script src="vendor/react.development.js"></script>
+<script src="vendor/react-dom.development.js"></script>
+<script src="vendor/babel.min.js"></script>
+<script src="vendor/prism.min.js"></script>
+<script src="vendor/prism-jsx.min.js"></script>
+<script>
+(function () {
+  "use strict";
+  const h = React.createElement;
+
+  /* ---------- error boundary za demo ---------- */
+  class Boundary extends React.Component {
+    constructor(p) { super(p); this.state = { err: null }; }
+    static getDerivedStateFromError(err) { return { err }; }
+    componentDidCatch(err) { this.props.onError(err); }
+    render() {
+      return this.state.err
+        ? h("div", { className: "render-error" }, "💥 Greška pri renderovanju. Pogledajte konzolu ispod.")
+        : this.props.children;
+    }
+  }
+
+  /* ---------- konzola ---------- */
+  let activeDemo = null;
+  const fmt = (v) => {
+    if (typeof v === "string") return v;
+    if (v instanceof Error) return v.message;
+    if (typeof v === "function") return "ƒ " + (v.name || "anonymous") + "()";
+    try { return JSON.stringify(v); } catch (e) { return String(v); }
+  };
+  const formatReact = (args) => {
+    const [first, ...rest] = args;
+    if (typeof first !== "string") return args.map(fmt).join(" ");
+    let i = 0;
+    let s = first.replace(/%[sdoi]/g, () => (i < rest.length ? fmt(rest[i++]) : ""));
+    s = s.split(/\n\s+(at|in) /)[0];
+    return s.replace(/^Warning: /, "").trim().slice(0, 400);
+  };
+  const orig = { log: console.log.bind(console), error: console.error.bind(console), warn: console.warn.bind(console) };
+  console.error = (...a) => { orig.error(...a); if (activeDemo) activeDemo.log(formatReact(a), "error"); };
+  console.warn = (...a) => { orig.warn(...a); if (activeDemo) activeDemo.log(formatReact(a), "warn"); };
+  window.addEventListener("error", (e) => {
+    if (activeDemo) activeDemo.log((e.error && e.error.message) || e.message, "error");
+  });
+
+  /* ---------- live demo ---------- */
+  const TEMPLATE =
+    '<div class="editor-wrap">' +
+      '<div class="pane-label">Kod <span>· možete mijenjati</span></div>' +
+      '<div class="editor"><pre aria-hidden="true"><code></code></pre></div>' +
+      '<div class="toolbar">' +
+        '<button class="run">▶ Pokreni <kbd>Ctrl+↵</kbd></button>' +
+        '<button class="reset">↺ Vrati original</button>' +
+        '<label><input type="checkbox" class="auto" checked> automatski</label>' +
+      '</div>' +
+    '</div>' +
+    '<div class="out-wrap">' +
+      '<div class="pane-label">Rezultat</div>' +
+      '<div class="preview"><div class="preview-root"></div></div>' +
+      '<div class="pane-label">Konzola</div>' +
+      '<div class="console"></div>' +
+    '</div>';
+
+  const stripModules = (code) =>
+    code.replace(/^\s*import\s[^\n]*$/gm, "").replace(/\bexport\s+default\s+/g, "");
+
+  function setupDemo(el) {
+    const src = el.querySelector("textarea.src");
+    const initial = src.value.replace(/\s+$/, "") + "\n";
+    const mode = src.dataset.mode || "react";
+    const langName = mode === "dom" ? "javascript" : "jsx";
+    el.innerHTML = TEMPLATE;
+
+    const editor = el.querySelector(".editor");
+    const pre = editor.querySelector("pre");
+    const codeEl = pre.querySelector("code");
+    const ta = document.createElement("textarea");
+    ta.spellcheck = false;
+    ta.setAttribute("autocapitalize", "off");
+    ta.setAttribute("autocomplete", "off");
+    ta.value = initial;
+    editor.appendChild(ta);
+
+    const rootEl = el.querySelector(".preview-root");
+    const con = el.querySelector(".console");
+    const auto = el.querySelector(".auto");
+    let reactRoot = null, timer = null, last = "";
+
+    const paint = () => {
+      codeEl.innerHTML = Prism.highlight(ta.value + "\n", Prism.languages[langName], langName);
+      pre.scrollTop = ta.scrollTop; pre.scrollLeft = ta.scrollLeft;
+    };
+    const log = (text, type = "log") => {
+      if (!text || text === last || /^The above error occurred/.test(text)) return;
+      last = text;
+      const d = document.createElement("div");
+      d.className = "line " + type;
+      d.textContent = (type === "error" ? "✖ " : type === "warn" ? "⚠ " : "› ") + text;
+      con.appendChild(d);
+      con.scrollTop = con.scrollHeight;
+    };
+    const fakeConsole = {
+      log: (...a) => { orig.log(...a); log(a.map(fmt).join(" ")); },
+      info: (...a) => { orig.log(...a); log(a.map(fmt).join(" ")); },
+      warn: (...a) => { orig.warn(...a); log(a.map(fmt).join(" "), "warn"); },
+      error: (...a) => { orig.error(...a); log(a.map(fmt).join(" "), "error"); },
+    };
+    const unmount = () => { if (reactRoot) { reactRoot.unmount(); reactRoot = null; } rootEl.innerHTML = ""; };
+
+    function run() {
+      con.innerHTML = ""; last = "";
+      const code = ta.value;
+      if (mode === "dom") {
+        unmount();
+        try { new Function("root", "console", code)(rootEl, fakeConsole); }
+        catch (e) { log(e.message, "error"); }
+        return;
+      }
+      let compiled;
+      try {
+        compiled = Babel.transform(stripModules(code), { presets: ["react"], filename: "App.jsx" }).code;
+      } catch (e) {
+        log("Sintaksna greška: " + e.message.split("\n")[0].replace(/^.*?App\.jsx: /, ""), "error");
+        return; // zadržimo stari rezultat dok se kod ne popravi
+      }
+      let App;
+      try {
+        App = new Function("React", "useState", "useEffect", "useRef", "console",
+          compiled + "\n;return typeof App !== 'undefined' ? App : undefined;")(
+          React, React.useState, React.useEffect, React.useRef, fakeConsole);
+      } catch (e) { log(e.message, "error"); return; }
+      if (typeof App !== "function") { log("Nije pronađena komponenta App.", "error"); return; }
+      unmount();
+      reactRoot = ReactDOM.createRoot(rootEl);
+      reactRoot.render(h(Boundary, { onError: (e) => log(e.message, "error") }, h(App)));
+    }
+
+    const insert = (text) => {
+      if (!document.execCommand("insertText", false, text)) {
+        ta.setRangeText(text, ta.selectionStart, ta.selectionEnd, "end");
+        ta.dispatchEvent(new Event("input"));
+      }
+    };
+    ta.addEventListener("input", () => {
+      paint();
+      clearTimeout(timer);
+      if (auto.checked) timer = setTimeout(run, 650);
+    });
+    ta.addEventListener("scroll", () => { pre.scrollTop = ta.scrollTop; pre.scrollLeft = ta.scrollLeft; });
+    ta.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); clearTimeout(timer); run(); return; }
+      if (e.key === "Escape") { ta.blur(); return; }
+      if (e.key === "Tab" && !e.shiftKey) { e.preventDefault(); insert("  "); return; }
+      if (e.key === "Enter") {
+        const start = ta.selectionStart;
+        const lineStart = ta.value.lastIndexOf("\n", start - 1) + 1;
+        const indent = ta.value.slice(lineStart, start).match(/^[ \t]*/)[0];
+        e.preventDefault(); insert("\n" + indent);
+      }
+    });
+    el.querySelector(".run").addEventListener("click", run);
+    el.querySelector(".reset").addEventListener("click", () => { ta.value = initial; paint(); run(); });
+
+    paint();
+    el._demo = { run, log, ran: false };
+  }
+
+  document.querySelectorAll(".demo").forEach(setupDemo);
+  document.querySelectorAll("pre.static code[class*='language-']").forEach((c) => Prism.highlightElement(c));
+
+  /* ---------- navigacija ---------- */
+  const slides = [...document.querySelectorAll(".slide")];
+  const counter = document.getElementById("counter");
+  const progress = document.getElementById("progress");
+  let cur = -1;
+
+  function show(i) {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    if (i === cur) return;
+    if (cur >= 0) slides[cur].classList.remove("active");
+    cur = i;
+    const s = slides[cur];
+    s.classList.add("active");
+    counter.textContent = (cur + 1) + " / " + slides.length;
+    progress.style.width = ((cur + 1) / slides.length * 100) + "%";
+    history.replaceState(null, "", "#" + (cur + 1));
+    const d = s.querySelector(".demo");
+    activeDemo = d ? d._demo : null;
+    if (activeDemo && !activeDemo.ran) { activeDemo.ran = true; activeDemo.run(); }
+  }
+
+  document.getElementById("prev").onclick = () => show(cur - 1);
+  document.getElementById("next").onclick = () => show(cur + 1);
+  const toggleFs = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  document.getElementById("fs").onclick = toggleFs;
+
+  document.addEventListener("keydown", (e) => {
+    const t = e.target;
+    if (t.closest && t.closest("input, textarea, select, [contenteditable]")) return;
+    if (e.key === " " && t.tagName === "BUTTON") return;
+    if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); show(cur + 1); }
+    else if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); show(cur - 1); }
+    else if (e.key === "Home") show(0);
+    else if (e.key === "End") show(slides.length - 1);
+    else if (e.key === "f" || e.key === "F") toggleFs();
+  });
+
+  const fromHash = parseInt(location.hash.slice(1), 10);
+  show(Number.isFinite(fromHash) ? fromHash - 1 : 0);
+})();
+</script>
+</body>
+</html>

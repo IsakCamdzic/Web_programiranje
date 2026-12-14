@@ -2,8 +2,7 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  max-width: 1280px;
-  margin-inline: auto;
+
 }
 
 body {
@@ -77,10 +76,12 @@ body {
     z-index: 1000;
     width: 100%;
     display: flex;
-    padding: 1rem 0;
+    padding: 1rem;
     border-bottom: 1px solid var(--border);
     width: 100%;
     color: var(--text-primary);
+    max-width: 1280px;
+    margin-inline: auto;
 }
 
 .logo_naziv {
@@ -136,7 +137,6 @@ svg {
     width: 16px;
     height: 16px;
     margin-right: 3px;
-    
 }
 
 footer {
@@ -144,8 +144,85 @@ footer {
     justify-content: space-between;
     color: var(--text-muted);
     padding: 1rem;
+    max-width: 1280px;
+    margin-inline: auto;
 }
 
 footer strong {
+    color: var(--accent-text);
+}
+
+.home_page {
+    max-width: 1280px;
+    margin-inline: auto;
+}
+
+.promo {
+    background-color: var(--bg-surface);
+    margin: 2rem;
+    padding: 2rem;
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    display: flex;
+    text-align: left;
+    justify-content: space-between;
+}
+
+
+.promo small {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    justify-content: space-evenly;
+    padding: 0.2rem 0.75rem;
+    border-radius: 9999px;
+    color: var(--accent-text);
+    background: rgba(30, 34, 53, 0.75);
+    border: 1px solid rgba(129, 140, 248, 0.28);
+}
+
+.promo small:hover {
+    cursor: pointer;
+    background-color: var(--accent-soft);
+}
+
+.promo_text h1 {
+    padding: 0.5rem 0 0.5rem 0;
+    color: var(--text-primary);
+    font-size: 36px;
+}
+
+.promo_text p {
+    max-width: 70%;
+    text-align: left;
+    margin-left: 0;
+    color: var(--text-muted);
+}
+
+.promo_pills {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.7rem;
+    
+}
+
+.promo_pills span {
+    display: flex;
+    gap: 0.3rem;
+    align-items: center;
+    color: var(--text-primary);
+    font-size: 15px;
+    padding: 0.5rem 0.7rem;
+    background-color: var(--bg-subtle);
+    border-radius: 10px;
+    margin-left: 0;
+}
+
+.promo_pills .shipping svg {
+    color: var(--success); /* promijeni u boju koju želiš */
+}
+
+.promo_pills .warranty svg {
     color: var(--accent-text);
 }

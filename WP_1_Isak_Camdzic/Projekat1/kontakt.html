@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <title>Raspored kurseva</title>
+  <link rel="stylesheet" href="style/style.css">
+  <link rel="stylesheet" href="style/kontakt.css">
+
+  <script src="js/theme.js" defer></script>
+  <script src="js/kontakt.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+
+
+  <link rel="icon" type="favicon" href="photos/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside>
+      <div class="ipia_aside">
+        <img src="photos/images-modified.png" alt="IPI Akademija logo">
+        <p>Internacionalna poslovno-informaciona akademija Tuzla</p>
+        <small>Visoka škola za savremeno poslovanje, informacione tehnologije i tržišne komunikacije</small>
+      </div>
+
+      <!-- Glavna navigacija -->
+      <nav class="main_nav">
+        <a href="index.html" >
+          <i class="bi bi-mortarboard-fill"></i>
+          <span>O kursevima</span>
+        </a>
+        <a href="#">
+            <i class="bi bi-book"></i>
+            <span>Popis kurseva</span>
+          </a>
+          <a href="raspored_kurseva.html">
+            <i class="bi bi-calendar3"></i>
+            <span>Raspored kurseva</span>
+          </a>
+          <!-- Student fun zone sa radijalnim menijem -->
+          <div class="radial_nav_item">
+            <a href="#">
+              <i class="bi bi-controller"></i>
+              <span>Student Fun Zone</span>
+            </a>
+              <a href="whiteboard.html" class="radial_sub" style="--angle: -75deg;" title="Whiteboard">
+                <i class="bi bi-easel"></i>
+              </a>
+              <a href="vision_board.html" class="radial_sub" style="--angle: -45deg;" title="Vision Board">
+                <i class="bi bi-stickies"></i>
+              </a>
+              <a href="kanban_board.html" class="radial_sub" style="--angle: -15deg;" title="Kanban">
+                <i class="bi bi-kanban"></i>
+              </a>
+              <a href="kviz.html" class="radial_sub" style="--angle: 15deg;" title="Kviz">
+                <i class="bi bi-patch-question"></i>
+              </a>
+              <a href="bingo.html" class="radial_sub" style="--angle: 45deg;" title="Bingo">
+                <i class="bi bi-grid-3x3"></i>
+              </a>
+              <a href="aquarium.html" class="radial_sub" style="--angle: 75deg;" title="Akvarijum">
+                <i class="bi bi-water"></i>
+              </a>
+          </div>
+          <a href="kontakt.html"  class="active">
+            <i class="bi bi-envelope"></i>
+            <span>Kontakt</span>
+          </a>
+      </nav>
+      
+
+      <!-- "Footer sidebara" -->
+       <div class="sidebar_footer">
+          <small>KONTAKT ZA INFORMACIJE</small>
+          <a id="ipi_mail" href="mailto:isakcamdzic12@gmail.com">info@ipi-akademija.ba</a>
+       </div>
+    </aside>
+
+    <main> 
+        
+        <button id="theme_toggle" class="theme_btn">
+          <i class="bi bi-moon"></i>
+        </button>
+        <div class="naslov">
+            <span class="hero_pill">Kulina bana 2, Tuzla Grad 75000</span>
+            <h1>Kontakt</h1>
+            <p>Za sva pitanja vezano za kurseve, upis ili rade studentske službe, obratite nam se putem e-maila, telefona ili lično u prostorijama <strong>IPI akademije</strong> u Tuzli</p>
+        </div>
+
+        <!-- Kontakt forma i mapa -->
+        <div class="map_form">
+            <div class="map_container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2843.7606384977084!2d18.67128447699763!3d44.540533371073714!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x475ead18c8b55eff%3A0x26cffbf67ffbb9e2!2sInternacionalna%20poslovno-informaciona%20akademija!5e0!3m2!1sen!2sba!4v1797253527492!5m2!1sen!2sba" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                <div class="lokacija">
+                    <div class="adresa">
+                        <i class="bi bi-geo-alt"></i>
+                        <p>Kulina bana br. 2, 75000 Tuzla</p>
+                    </div>
+                    <small class="adresa_opis">Bosna i Hercegovina · u neposrednoj blizini Skvera</small>
+                </div>
+                <div class="lokacija_buttons">
+                    <a href="https://www.google.com/maps/dir/?api=1&destination=44.5405334,18.6738594" 
+                        target="_blank" 
+                        rel="noopener noreferrer" 
+                        id="uputeBtn" 
+                        class="btn_upute">
+                        <i class="bi bi-cursor"></i> Upute za dolazak
+                    </a>
+
+                    <a href="https://www.google.com/maps/place/Internacionalna+poslovno-informaciona+akademija/@44.5405334,18.6712845,17z/data=!3m1!4b1!4m6!3m5!1s0x475ead18c8b55eff:0x26cffbf67ffbb9e2!8m2!3d44.5405334!4d18.6738594!16s%2Fg%2F11b5z4ntwf?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" 
+                        target="_blank" 
+                        rel="noopener noreferrer" 
+                        id="mapaBtn" 
+                        class="btn_mapa">
+                        <i class="bi bi-box-arrow-up-right"></i> Otvori mapu
+                    </a>
+                </div>
+            </div>
+            <form id="upit_forma" class="upit_kartica">
+                <div class="upit_header">
+                    <h2>Pošaljite upit</h2>
+                    <p>Odgovaramo u najkraćem roku na vašu e-mail adresu.</p>
+                </div>
+
+                <label>
+                    <span>Ime i prezime</span>
+                    <input type="text" name="ime" required>
+                </label>
+
+                <label>
+                    <span>E-mail adresa</span>
+                    <input type="email" name="email" placeholder="example@gmail.com" required>
+                </label>
+
+                <label>
+                    <span>Tema upita</span>
+                    <select name="tema">
+                    <option value="ICT kursevi i prijava">ICT kursevi i prijava</option>
+                    <option value="Raspored i termini">Raspored i termini</option>
+                    <option value="Informacije">Informacije</option>
+                    <option value="Ostalo">Ostalo</option>
+                    </select>
+                </label>
+
+                <label>
+                    <span>Poruka</span>
+                    <textarea name="poruka" rows="4" placeholder="Napišite vaše pitanje vezano za kurseve ili termin..." required></textarea>
+                </label>
+
+                <button type="submit" class="posalji_btn">
+                    <i class="bi bi-send"></i> Pošaljite poruku
+                </button>
+            </form>
+        </div>
+
+        <footer>
+            <small>&copy; Internacionalna poslovno-informaciona akademija Tuzla</small>
+            <small>Tuzla, Bosna i Hercegovina</small>
+        </footer>
+
+    </main>
+</body>
+</html>

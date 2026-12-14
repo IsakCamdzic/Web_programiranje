@@ -1,0 +1,2613 @@
+<!doctype html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>React – Vježbe 2</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&display=swap">
+<style>
+  :root {
+    --bg: #f6f5f1;
+    --surface: #ffffff;
+    --text: #1b1d22;
+    --muted: #5b616c;
+    --border: #e2e0d9;
+    --accent: #0a7fa8;
+    --accent-soft: #e2f2f8;
+    --react: #61dafb;
+    --code-bg: #1f222a;
+    --code-text: #e6e6e6;
+    --ok: #2e7d4f;
+    --ok-soft: #e5f3ea;
+    --bad: #c0392b;
+    --bad-soft: #fbe9e7;
+    --warn: #a35a00;
+    --warn-soft: #fdf1e0;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body { overflow: hidden; }
+
+  /* ---------- deck ---------- */
+  .progress { position: fixed; top: 0; left: 0; height: 4px; background: var(--accent); transition: width .25s; z-index: 10; }
+  .slide { position: absolute; inset: 0; padding: 3.5vh 4vw 8vh; display: none; flex-direction: column; gap: 1.6vh; }
+  .slide.active { display: flex; }
+  .kicker { font-size: clamp(12px, 1vw, 16px); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0; }
+  .slide h2 { font-size: clamp(24px, 3vw, 46px); margin: 0; letter-spacing: -.01em; line-height: 1.15; }
+  .lead { font-size: clamp(15px, 1.35vw, 22px); color: var(--muted); margin: 0; line-height: 1.45; }
+  .lead code, .big code, .card code, td code { font-family: var(--mono); font-size: .9em; background: var(--accent-soft); color: var(--text); padding: .05em .35em; border-radius: 4px; }
+  .try { font-size: clamp(14px, 1.2vw, 20px); background: var(--warn-soft); border-left: 4px solid var(--warn); padding: .5em .9em; border-radius: 0 8px 8px 0; margin: 0; }
+  .try strong { color: var(--warn); }
+  .try code { font-family: var(--mono); font-size: .92em; }
+  ul.big { font-size: clamp(18px, 1.75vw, 30px); line-height: 1.55; margin: 0; padding-left: 1.2em; }
+  ul.big li { margin: .25em 0; }
+  ul.big li::marker { color: var(--accent); }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2vw; flex: 1; min-height: 0; align-content: start; }
+  .cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4vw; flex: 1; min-height: 0; align-content: start; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.4vw 1.6vw; font-size: clamp(15px, 1.3vw, 22px); line-height: 1.5; }
+  .card h3 { margin: 0 0 .4em; font-size: 1.15em; }
+  .card ul { margin: 0; padding-left: 1.1em; }
+  .card.good { border-color: var(--ok); background: var(--ok-soft); }
+  .card.bad { border-color: var(--bad); background: var(--bad-soft); }
+
+  pre.static { background: var(--code-bg); color: var(--code-text); border-radius: 10px; padding: 14px 18px; margin: 0;
+    font: clamp(13px, 1.1vw, 19px)/1.5 var(--mono); overflow: auto; }
+  pre.static code { font: inherit; }
+  .file { font: 600 clamp(12px, .95vw, 15px) var(--mono); color: var(--muted); margin: 0 0 .4em; }
+
+  table.cheat { width: 100%; border-collapse: collapse; font-size: clamp(14px, 1.25vw, 21px); }
+  table.cheat th, table.cheat td { text-align: left; padding: .45em .6em; border-bottom: 1px solid var(--border); vertical-align: top; }
+  table.cheat th { color: var(--muted); font-size: .8em; text-transform: uppercase; letter-spacing: .04em; }
+
+  /* ---------- title ---------- */
+  .title-slide { justify-content: center; align-items: flex-start; padding-left: 8vw; }
+  .title-slide h1 { font-size: clamp(40px, 6vw, 96px); margin: 0; letter-spacing: -.02em; line-height: 1; }
+  .title-slide .sub { font-size: clamp(18px, 2vw, 32px); color: var(--muted); margin: .4em 0 0; }
+  .title-slide .hint { margin-top: 4vh; font-size: clamp(13px, 1.1vw, 18px); color: var(--muted); }
+  .title-slide .hint kbd, .navbar kbd, .toolbar kbd { font: 600 .85em var(--mono); background: var(--surface); border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 4px; padding: 0 .35em; }
+  .atom { width: clamp(80px, 10vw, 160px); margin-bottom: 3vh; }
+  .pause-slide { justify-content: center; align-items: center; text-align: center; }
+  .pause-slide h2 { font-size: clamp(40px, 6vw, 96px); }
+
+  /* ---------- live demo ---------- */
+  .demo { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.3fr 1fr; gap: 1.4vw; }
+  .editor-wrap, .out-wrap { display: flex; flex-direction: column; min-height: 0; gap: 6px; }
+  .pane-label { font-size: clamp(11px, .85vw, 14px); font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+  .pane-label span { font-weight: 400; text-transform: none; letter-spacing: 0; }
+  .editor { position: relative; flex: 1; min-height: 0; background: var(--code-bg); border-radius: 10px; overflow: hidden; }
+  .editor pre, .editor textarea {
+    position: absolute; inset: 0; margin: 0; padding: 14px 16px; border: 0;
+    font: clamp(13px, 1.02vw, 18px)/1.5 var(--mono); font-variant-ligatures: none;
+    white-space: pre; overflow-wrap: normal; tab-size: 2; letter-spacing: 0;
+  }
+  .editor pre { pointer-events: none; color: var(--code-text); overflow: hidden; }
+  .editor pre code { font: inherit; }
+  .editor textarea { color: transparent; background: transparent; caret-color: #fff; resize: none; outline: none; overflow: auto; }
+  .editor textarea::selection { background: rgba(97, 218, 251, .3); color: transparent; }
+  .editor:focus-within { box-shadow: 0 0 0 3px var(--react); }
+  .toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: clamp(12px, .95vw, 15px); }
+  .toolbar button { font: inherit; font-weight: 600; padding: 6px 12px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface); cursor: pointer; }
+  .toolbar button.run { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .toolbar label { color: var(--muted); display: flex; align-items: center; gap: 4px; margin-left: auto; cursor: pointer; }
+  .preview { flex: 2; min-height: 0; overflow: auto; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+  .console { flex: 1; min-height: 60px; max-height: 32%; overflow: auto; background: #15171c; color: #d5d8de; border-radius: 10px; padding: 8px 12px; font: clamp(12px, .9vw, 15px)/1.5 var(--mono); }
+  .console:empty::before { content: "console.log() ispis i greške pojavljuju se ovdje"; color: #6c7280; }
+  .console .line { white-space: pre-wrap; border-bottom: 1px solid #23262d; padding: 2px 0; }
+  .console .error { color: #ff8a80; }
+  .console .warn { color: #ffd180; }
+  .render-error { color: var(--bad); font-weight: 600; }
+
+  /* preview defaults so demos look decent */
+  .preview-root { font-size: clamp(15px, 1.15vw, 19px); line-height: 1.45; color: #1b1d22; }
+  .preview-root:not(.ipi-mode) h1, .preview-root:not(.ipi-mode) h2, .preview-root:not(.ipi-mode) h3 { margin: .3em 0; }
+  .preview-root:not(.ipi-mode) button { font: inherit; padding: 6px 12px; margin: 4px 6px 4px 0; border-radius: 6px; border: 1px solid #bbb; background: #f2f2f2; cursor: pointer; }
+  .preview-root:not(.ipi-mode) input { font: inherit; padding: 6px 10px; border: 1px solid #bbb; border-radius: 6px; margin: 4px 6px 4px 0; }
+  .preview-root .naslov { color: #0a7fa8; }
+
+  /* Todo app styles (isti kao App.css u projektu) */
+  .preview-root .todo-app { max-width: 460px; margin: 0 auto; }
+  .preview-root .todo-app h1 { font-size: 1.5em; }
+  .preview-root .todo-form { display: flex; gap: 8px; margin-bottom: 12px; }
+  .preview-root .todo-form input { flex: 1; margin: 0; }
+  .preview-root .todo-form button { margin: 0; background: #0a7fa8; color: #fff; border-color: #0a7fa8; }
+  .preview-root .todo-list { list-style: none; padding: 0; margin: 0; }
+  .preview-root .todo-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 4px; border-bottom: 1px solid #eee; }
+  .preview-root .todo-text { cursor: pointer; user-select: none; }
+  .preview-root .todo-text.done { text-decoration: line-through; color: #999; }
+  .preview-root .delete { margin: 0; padding: 3px 10px; background: #fff; color: #c0392b; border-color: #e3b3ad; }
+  .preview-root .empty { color: #777; text-align: center; }
+  .preview-root .stats { color: #555; font-size: .9em; text-align: right; }
+
+  /* prism tokens */
+  .token.comment, .token.prolog { color: #7f8b99; font-style: italic; }
+  .token.keyword { color: #c792ea; }
+  .token.string, .token.attr-value, .token.template-string { color: #c3e88d; }
+  .token.function { color: #82aaff; }
+  .token.tag { color: #f07178; }
+  .token.attr-name { color: #ffcb6b; }
+  .token.number, .token.boolean { color: #f78c6c; }
+  .token.punctuation, .token.operator { color: #89ddff; }
+  .token.class-name { color: #ffcb6b; }
+  .token.script { color: var(--code-text); }
+
+  /* ---------- nav ---------- */
+  .navbar { position: fixed; left: 0; right: 0; bottom: 0; height: 5.5vh; min-height: 36px; display: flex; align-items: center; justify-content: space-between; padding: 0 4vw; font-size: clamp(12px, .95vw, 15px); color: var(--muted); }
+  .navbar button { font: inherit; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 3px 12px; cursor: pointer; color: var(--text); }
+  .navbar .group { display: flex; gap: 8px; align-items: center; }
+
+  @media (max-width: 900px) {
+    body { overflow: auto; }
+    .demo, .cols, .cols3 { grid-template-columns: 1fr; }
+    .editor { min-height: 320px; }
+    .preview { min-height: 200px; }
+  }
+
+  /* simulirani adresni red za router demo */
+  .preview-root .addr { position: sticky; top: -14px; z-index: 2; display: flex; align-items: center; gap: 6px; margin: -14px -16px 12px; padding: 6px 10px; background: #eceff3; border-bottom: 1px solid #d9dde3; font: 13px var(--mono); color: #555; }
+  .preview-root .addr button { margin: 0; padding: 1px 8px; font-size: 13px; background: #fff; }
+  .preview-root .addr .url { flex: 1; background: #fff; border: 1px solid #d9dde3; border-radius: 999px; padding: 2px 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .preview-root .addr .url b { color: #0a7fa8; font-weight: 600; }
+  .preview-root:not(.ipi-mode) a { color: #0a7fa8; }
+  .preview-root:not(.ipi-mode) nav a.active { font-weight: 700; }
+
+  /* ---------- IPI demo ---------- */
+  .toolbar button.run kbd { color: var(--text); }
+  .demo.wide { grid-template-columns: 1fr 1.3fr; }
+  .demo.full { grid-template-columns: .55fr 1.45fr; }
+  .demo.wide .console, .demo.full .console { flex: 0 0 auto; min-height: 36px; max-height: 16%; }
+  .preview.ipi-preview { padding: 0; flex: 5; }
+  .preview-root.ipi-mode { font-size: 16px; line-height: normal; }
+  .preview-root.ipi-mode .addr { margin: 0; top: 0; }
+  .preview-root.ipi-mode .addr .tab { font-family: system-ui, sans-serif; color: #345aaa; white-space: nowrap; max-width: 40%; overflow: hidden; text-overflow: ellipsis; }
+  .preview-root.ipi-mode.mobile { background: #e9ecf1; min-height: 100%; }
+  .preview-root.mobile .ipi { max-width: 390px; margin: 0 auto; box-shadow: 0 0 0 1px #cfd5de; }
+  .ipi { container-type: inline-size; background: #fff; }
+  pre.static.scroll { min-height: 0; max-height: 64vh; overflow: auto; }
+  .cols > *, .cols3 > * { min-width: 0; }
+
+  /* wireframe komponenti */
+  .wire { display: flex; flex-direction: column; gap: 6px; font: 600 clamp(14px, 1.2vw, 20px) var(--mono); }
+  .wire .w { border-radius: 8px; padding: .55em .9em; color: #fff; display: flex; justify-content: space-between; gap: 1em; }
+  .wire .w span { font: 400 .8em system-ui, sans-serif; opacity: .9; }
+  .wire .w-top { background: #345aaa; padding: .3em .9em; }
+  .wire .w-header { background: #4978dc; padding: 1em .9em; }
+  .wire .w-outlet { background: var(--warn-soft); color: var(--warn); border: 2px dashed var(--warn); padding: 3.2em .9em; }
+  .wire .w-cta { background: #2b4a8f; padding: 1em .9em; }
+  .wire .w-partners { background: #e7ebf3; color: #345aaa; }
+  .wire .w-footer { background: #1f2f55; padding: 1em .9em; }
+
+  /* ---------- stilovi sajta (iz ipi-akademija/src/index.css, ograničeni na .ipi) ---------- */
+.ipi * { box-sizing: border-box; }
+.ipi { margin: 0; font-family: "Raleway", sans-serif; color: #323232; line-height: 1.6; }
+.ipi h1, .ipi h2, .ipi h3 { color: #345aaa; }
+.ipi a { color: #345aaa; }
+.ipi img { max-width: 100%; }
+.ipi .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+.ipi .btn { background: #345aaa; color: white; padding: 8px 18px; border: none; border-radius: 4px; font-size: 1rem; text-decoration: none; cursor: pointer; }
+.ipi .topbar { background: #345aaa; text-align: right; font-size: 0.85rem; padding: 4px 0; }
+.ipi .topbar a { color: white; margin-left: 16px; text-decoration: none; }
+.ipi .header { background-image: url("img/header-bg.jpg"); background-size: cover; }
+.ipi .header-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; padding-top: 16px; padding-bottom: 16px; }
+.ipi .logo { height: 64px; }
+.ipi .nav a { color: white; font-size: 1.1rem; text-decoration: none; padding: 6px 12px; }
+.ipi .nav a.active { border: 1px solid white; border-radius: 4px; }
+.ipi .hero { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-top: 30px; }
+.ipi .useful-links { background: #345aaa; color: white; padding: 20px; border-radius: 6px; }
+.ipi .useful-links h3, .ipi .useful-links a { color: white; }
+.ipi .news-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.ipi .news-card { border: 1px solid #ddd; border-radius: 6px; padding: 12px; }
+.ipi .news-card h3 { font-size: 1rem; margin: 8px 0 4px; }
+.ipi .news-card p { margin: 0; font-size: 0.9rem; }
+.ipi .cta { background: #345aaa; color: white; text-align: center; padding: 40px 20px; margin-top: 40px; }
+.ipi .cta h2 { color: white; }
+.ipi .btn-white { background: white; color: #345aaa; }
+.ipi .partners { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+.ipi .partners img { width: 100px; }
+.ipi .footer { background: #1f2f55; color: white; text-align: center; padding: 20px; margin-top: 40px; }
+.ipi .footer p { margin: 4px 0; }
+.ipi .documents li { padding: 6px 0; }
+.ipi .calendar { max-width: 420px; border: 1px solid #ddd; border-radius: 6px; padding: 16px; }
+.ipi .calendar-top { display: flex; justify-content: space-between; align-items: center; }
+.ipi .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 12px; text-align: center; }
+.ipi .calendar-grid span { padding: 6px 0; border-radius: 4px; }
+.ipi .legend span { display: inline-block; padding: 2px 8px; margin: 4px 4px 0 0; border-radius: 4px; font-size: 0.85rem; }
+.ipi .two-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+.ipi .person { background: #f3f6fb; padding: 10px 14px; margin-bottom: 10px; border-radius: 6px; }
+.ipi .person p { margin: 0; }
+.ipi .form input, .ipi .form textarea { display: block; width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 4px; font-family: inherit; font-size: 1rem; }
+.ipi .error { color: red; }
+.ipi .map { width: 100%; height: 300px; border: none; }
+@container (max-width: 640px) {
+.ipi .hero, .ipi .two-columns, .ipi .news-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<!-- ============ 1. NASLOV ============ -->
+<section class="slide title-slide">
+  <svg class="atom" viewBox="-11.5 -10.23 23 20.46" aria-hidden="true">
+    <circle r="2.05" fill="#61dafb"/>
+    <g stroke="#61dafb" stroke-width="1" fill="none">
+      <ellipse rx="11" ry="4.2"/><ellipse rx="11" ry="4.2" transform="rotate(60)"/><ellipse rx="11" ry="4.2" transform="rotate(120)"/>
+    </g>
+  </svg>
+  <h1>React – pravi sajt</h1>
+  <p class="sub">Web programiranje · Auditorne vježbe 2 · useEffect, rute i sajt IPI Akademije</p>
+  <p class="hint"><kbd>←</kbd> <kbd>→</kbd> navigacija · <kbd>F</kbd> fullscreen · kod na slajdovima se može mijenjati i odmah se pokreće</p>
+</section>
+
+<!-- ============ 2. PLAN ============ -->
+<section class="slide">
+  <p class="kicker">Danas</p>
+  <h2>Plan časa</h2>
+  <table class="cheat">
+    <thead><tr><th>Vrijeme</th><th>Tema</th></tr></thead>
+    <tbody>
+      <tr><td>0–5</td><td>Ponavljanje: pronađi greške</td></tr>
+      <tr><td>5–20</td><td><code>useEffect</code> i dohvat podataka sa API-ja</td></tr>
+      <tr><td>20–35</td><td>React Router: više stranica</td></tr>
+      <tr><td><strong>35–105</strong></td><td><strong>🏫 Gradimo sajt IPI Akademije korak po korak</strong></td></tr>
+      <tr><td>105–115</td><td>Build i objava, česte greške</td></tr>
+      <tr><td>115–120</td><td>Pregled i pitanja</td></tr>
+    </tbody>
+  </table>
+  <p class="try"><strong>Cilj:</strong> na kraju časa imamo pravi sajt od 3 stranice: Početna, Nastava i Kontakt sa ipi-akademija.ba.</p>
+</section>
+
+<!-- ============ 3. PONAVLJANJE ============ -->
+<section class="slide">
+  <p class="kicker">Ponavljanje</p>
+  <h2>Pronađite 3 greške sa prošlog časa</h2>
+  <p class="lead">Rezultat odmah puca. Zašto? Popravljajte jednu po jednu i gledajte konzolu.</p>
+  <div class="demo">
+<textarea class="src">
+import { useState } from "react";
+
+function App() {
+  const [stavke, setStavke] = useState([
+    { id: 1, tekst: "Mlijeko" },
+    { id: 2, tekst: "Hljeb" },
+  ]);
+  const [novo, setNovo] = useState("");
+
+  function dodaj() {
+    stavke.push({ id: Date.now(), tekst: novo });
+    setStavke(stavke);
+  }
+
+  function obrisi(id) {
+    setStavke(stavke.filter((s) => s.id !== id));
+  }
+
+  return (
+    <div>
+      <input value={novo} onChange={(e) => setNovo(e.target.value)} />
+      <button onClick={dodaj}>Dodaj</button>
+      <ul>
+        {stavke.map((s) => (
+          <li>
+            {s.tekst} <button onClick={obrisi(s.id)}>✕</button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+</textarea>
+  </div>
+  <p class="try"><strong>Rješenje:</strong> ① <code>onClick={() =&gt; obrisi(s.id)}</code> ② <code>key={s.id}</code> ③ <code>setStavke([...stavke, {...}])</code> umjesto <code>push</code></p>
+</section>
+
+<!-- ============ 4. useEffect UVOD ============ -->
+<section class="slide">
+  <p class="kicker">useEffect</p>
+  <h2>Side effects: sve što nije samo crtanje UI-a</h2>
+  <div class="cols">
+    <div>
+      <ul class="big">
+        <li>dohvat podataka sa servera (<code>fetch</code>)</li>
+        <li>timeri (<code>setInterval</code>)</li>
+        <li><code>localStorage</code>, <code>document.title</code></li>
+        <li>event listeneri na <code>window</code></li>
+      </ul>
+      <p class="lead" style="margin-top:2vh">Ne smiju ići direktno u tijelo komponente, jer bi se izvršavali pri <strong>svakom</strong> renderu. Zato ih stavljamo u <code>useEffect</code>.</p>
+    </div>
+    <div>
+<pre class="static"><code class="language-jsx">useEffect(() =&gt; {
+  // kod koji se izvrši NAKON rendera
+
+  return () =&gt; {
+    // (opcionalno) cleanup: čišćenje
+    // prije sljedećeg pokretanja ili uklanjanja
+  };
+}, [zavisnosti]);</code></pre>
+      <table class="cheat" style="margin-top:2vh">
+        <thead><tr><th>Drugi argument</th><th>Kada se pokreće</th></tr></thead>
+        <tbody>
+          <tr><td><code>[]</code></td><td>samo jednom, nakon prvog rendera</td></tr>
+          <tr><td><code>[id]</code></td><td>na početku i kad se <code>id</code> promijeni</td></tr>
+          <tr><td><em>bez niza</em></td><td>nakon <strong>svakog</strong> rendera (rijetko želimo)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. FETCH ============ -->
+<section class="slide">
+  <p class="kicker">useEffect</p>
+  <h2>Dohvat podataka sa API-ja</h2>
+  <p class="lead">Tri stanja koja svaki fetch treba: <strong>loading</strong>, <strong>error</strong> i <strong>data</strong>. Korisnik uvijek treba vidjeti šta se dešava.</p>
+  <div class="demo">
+<textarea class="src">
+import { useState, useEffect } from "react";
+
+function App() {
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    fetch("https://fakestoreapi.com/products?limit=5")
+      .then((res) => {
+        if (!res.ok) throw new Error("Greška: " + res.status);
+        return res.json();
+      })
+      .then((data) => setProducts(data))
+      .catch((err) => setError(err.message))
+      .finally(() => setLoading(false));
+  }, []);
+
+  if (loading) return <p>⏳ Učitavanje...</p>;
+  if (error) return <p style={{ color: "crimson" }}>❌ {error}</p>;
+
+  return (
+    <ul>
+      {products.map((p) => (
+        <li key={p.id}>
+          {p.title.slice(0, 40)}… – <strong>{p.price} $</strong>
+        </li>
+      ))}
+    </ul>
+  );
+}
+</textarea>
+  </div>
+  <p class="try"><strong>Probajte:</strong> pokvarite URL (npr. <code>/productsXX</code>) i pogledajte error stanje. Na IPI sajtu je sadržaj u <code>data.js</code>, a učitavanje sa servera je bonus.</p>
+</section>
+
+<!-- ============ 8. ROUTER UVOD ============ -->
+<section class="slide">
+  <p class="kicker">React Router</p>
+  <h2>Više stranica u SPA aplikaciji</h2>
+  <div class="cols">
+    <div>
+      <ul class="big">
+        <li>Svaka „stranica“ ima svoj <strong>URL</strong> (<code>/cart</code>, <code>/products/3</code>)</li>
+        <li>Rade dugmad <strong>nazad/naprijed</strong> u browseru</li>
+        <li>Link se može podijeliti i otvoriti direktno</li>
+        <li>Stranica se <strong>ne učitava ponovo</strong>, React samo zamijeni komponentu</li>
+      </ul>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1.2vh">
+      <p class="file">Terminal</p>
+<pre class="static"><code>npm install react-router</code></pre>
+      <p class="file">src/main.jsx</p>
+<pre class="static"><code class="language-jsx">import { BrowserRouter } from "react-router";
+
+createRoot(document.getElementById("root")).render(
+  &lt;BrowserRouter&gt;
+    &lt;App /&gt;
+  &lt;/BrowserRouter&gt;
+);</code></pre>
+      <p class="try"><strong>Pazite:</strong> import je iz <code>"react-router"</code>. Stari tutorijali i AI često pišu <code>react-router-dom</code> i <code>&lt;Switch&gt;</code>, a to je zastarjelo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. ROUTES ============ -->
+<section class="slide">
+  <p class="kicker">React Router</p>
+  <h2><code>Routes</code>, <code>Route</code>, <code>Link</code></h2>
+  <p class="lead">Iznad rezultata je simulirani adresni red. Kliknite linkove i pratite URL.</p>
+  <div class="demo">
+<textarea class="src" data-mode="router">
+import { Routes, Route, Link, NavLink } from "react-router";
+
+function Pocetna() { return <h2>🏠 Početna</h2>; }
+function ONama() { return <h2>👋 O nama</h2>; }
+function Kontakt() { return <h2>✉️ Kontakt</h2>; }
+function NotFound() { return <h2>404 – stranica ne postoji</h2>; }
+
+function App() {
+  return (
+    <div>
+      <nav style={{ display: "flex", gap: 14 }}>
+        {/* NavLink = Link koji dobije klasu "active" kad je ruta otvorena */}
+        <NavLink to="/">Početna</NavLink>
+        <NavLink to="/o-nama">O nama</NavLink>
+        <NavLink to="/kontakt">Kontakt</NavLink>
+        <Link to="/nesto-sto-ne-postoji">Pokvaren link</Link>
+      </nav>
+
+      <Routes>
+        <Route path="/" element={<Pocetna />} />
+        <Route path="/o-nama" element={<ONama />} />
+        <Route path="/kontakt" element={<Kontakt />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </div>
+  );
+}
+</textarea>
+  </div>
+  <p class="try"><strong>Zašto ne <code>&lt;a href&gt;</code>?</strong> Običan link ponovo učita cijelu stranicu i izgubi se sav state (npr. tekst upisan u formu).</p>
+</section>
+
+<!-- ============ IPI: NASLOVNI ============ -->
+<section class="slide pause-slide">
+  <p class="kicker">Projekat</p>
+  <h2>🏫 Sajt IPI Akademije u Reactu</h2>
+  <p class="lead">Pravimo pojednostavljenu kopiju tri stranice: <strong>ipi-akademija.ba</strong>, <strong>/nastava</strong> i <strong>/kontakt</strong></p>
+</section>
+
+<!-- ============ IPI: ŠTA PRAVIMO ============ -->
+<section class="slide">
+  <p class="kicker">Cilj</p>
+  <h2>Šta pravimo?</h2>
+  <p class="lead">Ne kopiramo baš sve sa originala, nego najvažnije dijelove. Svaki dio je jedna React komponenta.</p>
+  <div class="cols3">
+    <div class="card">
+      <h3>🏠 Početna <code>/</code></h3>
+      <ul><li>velika slika + „Korisni linkovi“</li><li>kartice novosti</li></ul>
+    </div>
+    <div class="card">
+      <h3>📚 Nastava <code>/nastava</code></h3>
+      <ul><li>lista dokumenata</li><li>kalendar nastave i ispita</li></ul>
+    </div>
+    <div class="card">
+      <h3>✉️ Kontakt <code>/kontakt</code></h3>
+      <ul><li>adresa, telefon, e-mail</li><li>kontakt osobe</li><li>forma</li><li>Google mapa</li></ul>
+    </div>
+  </div>
+  <p class="try"><strong>Na svakoj stranici isto:</strong> gornja traka, header sa menijem, plavi blok „Odluči se za kvalitet“, partneri i footer.</p>
+</section>
+
+<!-- ============ IPI: KOMPONENTE ============ -->
+<section class="slide">
+  <p class="kicker">Korak 1 · plan</p>
+  <h2>Razbijemo stranicu na komponente</h2>
+  <div class="cols">
+    <div class="wire">
+      <div class="w w-top">TopBar <span>Moodle · Facebook · YouTube…</span></div>
+      <div class="w w-header">Header <span>logo + meni</span></div>
+      <div class="w w-outlet">&lt;Routes&gt; <span>ovdje dolazi Home, Nastava ili Kontakt</span></div>
+      <div class="w w-cta">CtaBanner <span>„Odluči se za kvalitet…“</span></div>
+      <div class="w w-partners">Partners <span>logotipi</span></div>
+      <div class="w w-footer">Footer <span>adresa, telefon, ©</span></div>
+    </div>
+    <div>
+<pre class="static"><code>App
+├── TopBar
+├── Header
+├── &lt;Routes&gt;            ← mijenja se po URL-u
+│    ├── Home          /
+│    │    └── NewsCard × 4
+│    ├── Nastava       /nastava
+│    │    └── Calendar
+│    └── Kontakt       /kontakt
+│         └── ContactForm
+├── CtaBanner
+├── Partners
+└── Footer</code></pre>
+      <p class="lead" style="margin-top:1.4vh">Pravilo: ako se nešto <strong>ponavlja</strong> ili je <strong>samostalna cjelina</strong>, to je komponenta.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IPI: PROJEKAT ============ -->
+<section class="slide">
+  <p class="kicker">Korak 2 · projekat</p>
+  <h2>Novi Vite projekat i struktura foldera</h2>
+  <div class="cols">
+    <div style="display:flex;flex-direction:column;gap:1.2vh">
+      <p class="file">Terminal</p>
+<pre class="static"><code>npm create vite@latest ipi-akademija -- --template react
+cd ipi-akademija
+npm install
+npm install react-router
+npm run dev</code></pre>
+      <p class="file">Slike</p>
+      <p class="lead">Fajl <code>public/images/logo.png</code> se u kodu piše kao <code>/images/logo.png</code>, bez riječi <code>public</code>.</p>
+    </div>
+<pre class="static scroll"><code>ipi-akademija/
+├── index.html
+├── public/
+│   └── images/        logo, slike, partneri
+└── src/
+    ├── main.jsx       BrowserRouter
+    ├── App.jsx        dijelovi sajta + rute
+    ├── data.js        SAV tekst sajta
+    ├── index.css      svi stilovi
+    ├── components/
+    │   ├── TopBar.jsx
+    │   ├── Header.jsx
+    │   ├── CtaBanner.jsx
+    │   ├── Partners.jsx
+    │   ├── Footer.jsx
+    │   ├── NewsCard.jsx
+    │   ├── Calendar.jsx
+    │   └── ContactForm.jsx
+    └── pages/
+        ├── Home.jsx
+        ├── Nastava.jsx
+        ├── Kontakt.jsx
+        └── NotFound.jsx</code></pre>
+  </div>
+</section>
+
+<!-- ============ IPI: DATA ============ -->
+<section class="slide">
+  <p class="kicker">Korak 3 · podaci</p>
+  <h2>Sav tekst na jednom mjestu: <code>data.js</code></h2>
+  <div class="cols" style="grid-template-columns: 1.4fr 1fr">
+    <div style="display:flex;flex-direction:column;min-height:0">
+      <p class="file">src/data.js</p>
+<pre class="static scroll"><code class="language-jsx">// Sav tekst sajta je ovdje. Komponente ga samo prikazuju.
+
+export const socialLinks = [
+  { name: "Moodle", url: "http://ipi-nastava.ba/moodle/login/index.php" },
+  { name: "Facebook", url: "https://www.facebook.com/ipiakademija/" },
+  { name: "YouTube", url: "https://www.youtube.com/channel/UCK0FwOGEVWpRoYuXt038edw" },
+  { name: "Instagram", url: "https://www.instagram.com/ipi_akademija/" },
+];
+
+// ---------- Početna ----------
+export const usefulLinks = [
+  { name: "Agencija za razvoj visokog obrazovanja i osiguranje kvaliteta", url: "http://hea.gov.ba" },
+  { name: "European Higher Education Area and Bologna Process", url: "http://www.ehea.info/" },
+  { name: "Centar za informiranje i priznavanje dokumenata", url: "http://www.cip.gov.ba/" },
+];
+
+export const news = [
+  { id: 1, title: "Obavijest o odbrani završnog rada", text: "Kapetanović Dženita, 02.12.2026. u 09:00 sati.", date: "24.11.2026", image: "/images/novost-1.png" },
+  { id: 2, title: "Obavijest o odbrani završnog rada", text: "Đedović Medina, 23.11.2026. u 15:30 sati.", date: "16.11.2026", image: "/images/novost-2.png" },
+  { id: 3, title: "Obavijest o odbrani završnog rada", text: "Klopić Ena, 19.11.2026. u 15:30 sati.", date: "12.11.2026", image: "/images/novost-3.png" },
+  { id: 4, title: "Obavijest o odbrani završnog rada", text: "Jurišić Mia, 18.11.2026. u 16:15 sati.", date: "11.11.2026", image: "/images/novost-4.png" },
+];
+
+export const partners = [
+  { id: 1, image: "/images/partner-1.jpg" },
+  { id: 2, image: "/images/partner-2.jpg" },
+  { id: 3, image: "/images/partner-3.jpg" },
+  { id: 4, image: "/images/partner-4.jpg" },
+  { id: 5, image: "/images/partner-5.jpg" },
+  { id: 6, image: "/images/partner-6.jpg" },
+  { id: 7, image: "/images/partner-7.jpg" },
+];
+
+// ---------- Nastava ----------
+export const documents = [
+  { id: 1, title: "Apsolventsko-imatrikulanski rok - oktobar 2026", url: "https://ipi-akademija.ba/file/apsolventsko-imatrikulanski-rok-okt-26/411" },
+  { id: 2, title: "Plan realizacije nastave, ak. 2026/27. godina", url: "https://ipi-akademija.ba/file/plan-realizacije-nastave-ak-2026-27/406" },
+  { id: 3, title: "Raspored 2026 2027 zimski semestar", url: "https://ipi-akademija.ba/file/raspored-2026-2027-zimski-semestar-zadnji/405" },
+  { id: 4, title: "Kalendar organizacije nastave i ispita ak. 2026./2027.", url: "https://ipi-akademija.ba/file/kalendar-nastave-2026-2027/401" },
+  { id: 5, title: "Odluka o izbornim predmetima u ak. 2026/27.", url: "https://ipi-akademija.ba/file/odluka-222-2026-o-izbornim-predmetima-u-ak-2026-27/242" },
+];
+
+// Kalendar nastave 2026/27 (datumi sa sajta).
+// Datum je zapisan kao broj GGGGMMDD, npr. 20261001 = 01.10.2026.
+// Tako se datumi lako porede: 20261001 &lt; 20270113
+// Aprilski rok je ispred ljetne nastave, jer je važniji (pronađe se prvi).
+export const calendarPeriods = [
+  { name: "Nastava", color: "#bcd0f7", start: 20261001, end: 20270113 },
+  { name: "Završni ispiti", color: "#fcd5a5", start: 20270118, end: 20270130 },
+  { name: "Popravni ispiti", color: "#f5b7b1", start: 20270201, end: 20270213 },
+  { name: "Aprilski rok", color: "#b7e4c7", start: 20270412, end: 20270424 },
+  { name: "Nastava", color: "#bcd0f7", start: 20270215, end: 20270529 },
+  { name: "Završni ispiti", color: "#fcd5a5", start: 20270607, end: 20270619 },
+  { name: "Popravni ispiti", color: "#f5b7b1", start: 20270621, end: 20270703 },
+  { name: "Septembarski rok", color: "#b7e4c7", start: 20270823, end: 20270918 },
+];
+
+// ---------- Kontakt ----------
+export const contact = {
+  address: "Kulina bana br. 2 (Skver), 75000 Tuzla",
+  phone: "+387 35 258 454",
+  email: "info@ipi-akademija.ba",
+  hours: "08:00 - 21:00 h",
+};
+
+export const people = [
+  { id: 1, role: "Direktor", name: "Dr. sc. Anida Zahirović Suhonjić", email: "direktor@ipi-akademija.ba" },
+  { id: 2, role: "Studentska služba", name: "Emina Šarić, dipl.oec.", email: "studentska@ipi-akademija.ba" },
+  { id: 3, role: "Biblioteka", name: "Indira Hadžić", email: "info@ipi-akademija.ba" },
+];</code></pre>
+    </div>
+    <div>
+      <ul class="big">
+        <li>Tekst, linkovi i slike su <strong>na jednom mjestu</strong></li>
+        <li>Nova novost = novi objekat u nizu, a komponente se ne diraju</li>
+        <li>Svaki objekat ima <code>id</code> → koristimo ga za <code>key</code></li>
+      </ul>
+<pre class="static" style="margin-top:2vh"><code class="language-jsx">import { news } from "../data.js";
+
+{news.map((item) =&gt; (
+  &lt;NewsCard key={item.id} title={item.title} /&gt;
+))}</code></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IPI: RUTE ============ -->
+<section class="slide">
+  <p class="kicker">Korak 4 · rute</p>
+  <h2><code>main.jsx</code> i <code>App.jsx</code></h2>
+  <div class="cols">
+    <div style="display:flex;flex-direction:column;gap:1.2vh">
+      <p class="file">src/main.jsx</p>
+<pre class="static scroll"><code class="language-jsx">import { createRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router";
+import App from "./App.jsx";
+import "./index.css";
+
+// BrowserRouter omogućava više stranica (/, /nastava, /kontakt)
+createRoot(document.getElementById("root")).render(
+  &lt;BrowserRouter&gt;
+    &lt;App /&gt;
+  &lt;/BrowserRouter&gt;
+);</code></pre>
+      <ul class="big" style="margin-top:1vh">
+        <li>Dijelovi <strong>izvan</strong> <code>&lt;Routes&gt;</code> su na svakoj stranici</li>
+        <li>Unutar <code>&lt;Routes&gt;</code> se prikaže samo jedna stranica, ona čiji <code>path</code> odgovara adresi</li>
+        <li><code>path="*"</code> = sve ostale adrese (404)</li>
+      </ul>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1.2vh;min-height:0">
+      <p class="file">src/App.jsx</p>
+<pre class="static scroll"><code class="language-jsx">import { Routes, Route } from "react-router";
+import TopBar from "./components/TopBar.jsx";
+import Header from "./components/Header.jsx";
+import CtaBanner from "./components/CtaBanner.jsx";
+import Partners from "./components/Partners.jsx";
+import Footer from "./components/Footer.jsx";
+import Home from "./pages/Home.jsx";
+import Nastava from "./pages/Nastava.jsx";
+import Kontakt from "./pages/Kontakt.jsx";
+import NotFound from "./pages/NotFound.jsx";
+
+export default function App() {
+  return (
+    &lt;div&gt;
+      {/* ovo je isto na svim stranicama */}
+      &lt;TopBar /&gt;
+      &lt;Header /&gt;
+
+      {/* ovaj dio se mijenja zavisno od adrese */}
+      &lt;main className="container"&gt;
+        &lt;Routes&gt;
+          &lt;Route path="/" element={&lt;Home /&gt;} /&gt;
+          &lt;Route path="/nastava" element={&lt;Nastava /&gt;} /&gt;
+          &lt;Route path="/kontakt" element={&lt;Kontakt /&gt;} /&gt;
+          &lt;Route path="*" element={&lt;NotFound /&gt;} /&gt;
+        &lt;/Routes&gt;
+      &lt;/main&gt;
+
+      {/* i ovo je isto na svim stranicama */}
+      &lt;CtaBanner /&gt;
+      &lt;Partners /&gt;
+      &lt;Footer /&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IPI: KOSTUR DEMO ============ -->
+<section class="slide">
+  <p class="kicker">Korak 4 · rute</p>
+  <h2>Kostur uživo</h2>
+  <p class="lead">Header i footer ostaju, a mijenja se samo dio u sredini. Kliknite linkove i pratite URL.</p>
+  <div class="demo">
+<textarea class="src" data-mode="router">
+import { Routes, Route, NavLink } from "react-router";
+
+// Kostur: svaki dio je za sada samo jedan red
+function Header() {
+  return (
+    &lt;nav style={{ background: "#345aaa", padding: 10 }}&gt;
+      &lt;NavLink to="/" end style={{ color: "white", marginRight: 14 }}&gt;Početna&lt;/NavLink&gt;
+      &lt;NavLink to="/nastava" style={{ color: "white", marginRight: 14 }}&gt;Nastava&lt;/NavLink&gt;
+      &lt;NavLink to="/kontakt" style={{ color: "white" }}&gt;Kontakt&lt;/NavLink&gt;
+    &lt;/nav&gt;
+  );
+}
+
+function Footer() {
+  return &lt;p style={{ background: "#1f2f55", color: "white", padding: 10 }}&gt;© IPI Akademija&lt;/p&gt;;
+}
+
+function Home() { return &lt;h1&gt;Početna&lt;/h1&gt;; }
+function Nastava() { return &lt;h1&gt;Nastava&lt;/h1&gt;; }
+function Kontakt() { return &lt;h1&gt;Kontakt&lt;/h1&gt;; }
+
+function App() {
+  return (
+    &lt;div&gt;
+      &lt;Header /&gt;
+      &lt;Routes&gt;
+        &lt;Route path="/" element={&lt;Home /&gt;} /&gt;
+        &lt;Route path="/nastava" element={&lt;Nastava /&gt;} /&gt;
+        &lt;Route path="/kontakt" element={&lt;Kontakt /&gt;} /&gt;
+        &lt;Route path="*" element={&lt;h1&gt;404&lt;/h1&gt;} /&gt;
+      &lt;/Routes&gt;
+      &lt;Footer /&gt;
+    &lt;/div&gt;
+  );
+}
+</textarea>
+  </div>
+  <p class="try"><strong>Probajte:</strong> premjestite <code>&lt;Footer /&gt;</code> iznad <code>&lt;Routes&gt;</code>. Šta se promijeni?</p>
+</section>
+
+<!-- ============ IPI: HEADER ============ -->
+<section class="slide">
+  <p class="kicker">Korak 5 · header</p>
+  <h2><code>TopBar</code> i <code>Header</code></h2>
+  <p class="lead">Vanjski linkovi su <code>&lt;a href&gt;</code>, a stranice našeg sajta <code>&lt;NavLink&gt;</code>. Kliknite meni i pogledajte okvir oko aktivnog linka.</p>
+  <div class="demo wide">
+<textarea class="src" data-mode="ipi">
+// ===== src/components/TopBar.jsx =====
+import { socialLinks } from "../data.js";
+
+export default function TopBar() {
+  return (
+    &lt;div className="topbar"&gt;
+      &lt;div className="container"&gt;
+        {socialLinks.map((link) =&gt; (
+          &lt;a key={link.name} href={link.url} target="_blank"&gt;
+            {link.name}
+          &lt;/a&gt;
+        ))}
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+
+// ===== src/components/Header.jsx =====
+import { Link, NavLink } from "react-router";
+
+export default function Header() {
+  return (
+    &lt;header className="header"&gt;
+      &lt;div className="container header-inner"&gt;
+        &lt;Link to="/"&gt;
+          &lt;img className="logo" src="/images/logo.png" alt="IPI Akademija" /&gt;
+        &lt;/Link&gt;
+
+        {/* NavLink sam doda klasu "active" linku otvorene stranice */}
+        &lt;nav className="nav"&gt;
+          &lt;NavLink to="/" end&gt;Početna&lt;/NavLink&gt;
+          &lt;NavLink to="/nastava"&gt;Nastava&lt;/NavLink&gt;
+          &lt;NavLink to="/kontakt"&gt;Kontakt&lt;/NavLink&gt;
+        &lt;/nav&gt;
+      &lt;/div&gt;
+    &lt;/header&gt;
+  );
+}
+
+// ===== src/data.js (samo dio koji treba ovdje) =====
+export const socialLinks = [
+  { name: "Moodle", url: "http://ipi-nastava.ba/moodle/login/index.php" },
+  { name: "Facebook", url: "https://www.facebook.com/ipiakademija/" },
+  { name: "YouTube", url: "https://www.youtube.com/channel/UCK0FwOGEVWpRoYuXt038edw" },
+  { name: "Instagram", url: "https://www.instagram.com/ipi_akademija/" },
+];
+
+// ===== samo za ovaj demo =====
+function App() {
+  return (
+    &lt;div&gt;
+      &lt;TopBar /&gt;
+      &lt;Header /&gt;
+      &lt;p className="container"&gt;Kliknite linkove u meniju i pratite adresu gore.&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+</textarea>
+  </div>
+  <p class="try"><strong><code>end</code></strong> na linku <code>/</code>: bez njega bi „Početna“ bila aktivna na svakoj stranici, jer svaka adresa počinje sa <code>/</code>.</p>
+</section>
+
+<!-- ============ IPI: ZAJEDNIČKI DIJELOVI ============ -->
+<section class="slide">
+  <p class="kicker">Korak 6 · dno stranice</p>
+  <h2><code>CtaBanner</code>, <code>Partners</code>, <code>Footer</code></h2>
+  <p class="lead">Tri male komponente. Partners i Footer uzimaju podatke iz <code>data.js</code>.</p>
+  <div class="demo wide">
+<textarea class="src" data-mode="ipi">
+// ===== src/components/CtaBanner.jsx =====
+import { Link } from "react-router";
+
+export default function CtaBanner() {
+  return (
+    &lt;section className="cta"&gt;
+      &lt;h2&gt;Odluči se za kvalitet - biraj studij po mjeri poslodavca!&lt;/h2&gt;
+      &lt;p&gt;
+        Trogodišnji studij (180 ECTS): Informacione tehnologije, Tržišne komunikacije,
+        Savremeno poslovanje i informatički menadžment. Četverogodišnji studij (240 ECTS):
+        Informatika i računarstvo.
+      &lt;/p&gt;
+      &lt;Link to="/kontakt" className="btn btn-white"&gt;Kontakt&lt;/Link&gt;
+    &lt;/section&gt;
+  );
+}
+
+// ===== src/components/Partners.jsx =====
+import { partners } from "../data.js";
+
+export default function Partners() {
+  return (
+    &lt;section className="container"&gt;
+      &lt;h2&gt;Saradnja&lt;/h2&gt;
+      &lt;div className="partners"&gt;
+        {partners.map((partner) =&gt; (
+          &lt;img key={partner.id} src={partner.image} alt="Partner" /&gt;
+        ))}
+      &lt;/div&gt;
+    &lt;/section&gt;
+  );
+}
+
+// ===== src/components/Footer.jsx =====
+import { contact } from "../data.js";
+
+export default function Footer() {
+  return (
+    &lt;footer className="footer"&gt;
+      &lt;p&gt;{contact.address}&lt;/p&gt;
+      &lt;p&gt;{contact.phone} · {contact.email}&lt;/p&gt;
+      &lt;p&gt;© 2026 ipi-akademija.ba&lt;/p&gt;
+    &lt;/footer&gt;
+  );
+}
+
+// ===== src/data.js (samo dio koji treba ovdje) =====
+export const partners = [
+  { id: 1, image: "/images/partner-1.jpg" },
+  { id: 2, image: "/images/partner-2.jpg" },
+  { id: 3, image: "/images/partner-3.jpg" },
+  { id: 4, image: "/images/partner-4.jpg" },
+  { id: 5, image: "/images/partner-5.jpg" },
+  { id: 6, image: "/images/partner-6.jpg" },
+  { id: 7, image: "/images/partner-7.jpg" },
+];
+
+export const contact = {
+  address: "Kulina bana br. 2 (Skver), 75000 Tuzla",
+  phone: "+387 35 258 454",
+  email: "info@ipi-akademija.ba",
+  hours: "08:00 - 21:00 h",
+};
+
+// ===== samo za ovaj demo =====
+function App() {
+  return (
+    &lt;div&gt;
+      &lt;CtaBanner /&gt;
+      &lt;Partners /&gt;
+      &lt;Footer /&gt;
+    &lt;/div&gt;
+  );
+}
+</textarea>
+  </div>
+  <p class="try"><strong>Probajte:</strong> obrišite jedan objekat iz niza <code>partners</code>. Logo nestane bez ikakve promjene komponente.</p>
+</section>
+
+<!-- ============ IPI: PROPS ============ -->
+<section class="slide">
+  <p class="kicker">Korak 7 · props</p>
+  <h2>Kartica novosti: <code>NewsCard</code></h2>
+  <p class="lead">Jedna komponenta, različiti podaci. Podatke šaljemo kao atribute, a komponenta ih čita iz <code>props</code>.</p>
+  <div class="demo wide">
+<textarea class="src" data-mode="ipi">
+// ===== src/components/NewsCard.jsx =====
+// Jedna kartica novosti. Podatke dobija kroz props.
+export default function NewsCard(props) {
+  return (
+    &lt;div className="news-card"&gt;
+      &lt;img src={props.image} alt="" /&gt;
+      &lt;h3&gt;{props.title}&lt;/h3&gt;
+      &lt;p&gt;{props.text}&lt;/p&gt;
+      &lt;small&gt;{props.date}&lt;/small&gt;
+    &lt;/div&gt;
+  );
+}
+
+// ===== samo za ovaj demo =====
+function App() {
+  return (
+    &lt;div className="container"&gt;
+      &lt;h2&gt;Novosti&lt;/h2&gt;
+      &lt;div className="news-grid"&gt;
+        &lt;NewsCard
+          title="Obavijest o odbrani završnog rada"
+          text="Kapetanović Dženita, 02.12.2026. u 09:00 sati."
+          date="24.11.2026"
+          image="/images/novost-1.png"
+        /&gt;
+        &lt;NewsCard
+          title="Druga novost"
+          text="Ista komponenta, drugi podaci."
+          date="16.11.2026"
+          image="/images/novost-2.png"
+        /&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+</textarea>
+  </div>
+  <p class="try"><strong>Probajte:</strong> dodajte treću <code>&lt;NewsCard /&gt;</code> sa svojim naslovom.</p>
+</section>
+
+<!-- ============ IPI: HOME ============ -->
+<section class="slide">
+  <p class="kicker">Korak 8 · stranica</p>
+  <h2>Početna: <code>Home.jsx</code></h2>
+  <p class="lead">Slika i „Korisni linkovi“ su u gridu (2 : 1). Novosti su <code>.map</code> preko niza <code>news</code>.</p>
+  <div class="demo wide">
+<textarea class="src" data-mode="ipi">
+// ===== src/pages/Home.jsx =====
+import { usefulLinks, news } from "../data.js";
+import NewsCard from "../components/NewsCard.jsx";
+
+export default function Home() {
+  return (
+    &lt;div&gt;
+      &lt;div className="hero"&gt;
+        &lt;img src="/images/hero.png" alt="Studenti IPI Akademije" /&gt;
+
+        &lt;div className="useful-links"&gt;
+          &lt;h3&gt;Korisni linkovi&lt;/h3&gt;
+          {usefulLinks.map((link) =&gt; (
+            &lt;p key={link.url}&gt;
+              &lt;a href={link.url} target="_blank"&gt;{link.name}&lt;/a&gt;
+            &lt;/p&gt;
+          ))}
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;h2&gt;Novosti&lt;/h2&gt;
+      &lt;div className="news-grid"&gt;
+        {news.map((item) =&gt; (
+          &lt;NewsCard
+            key={item.id}
+            title={item.title}
+            text={item.text}
+            date={item.date}
+            image={item.image}
+          /&gt;
+        ))}
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+
+// ===== src/components/NewsCard.jsx =====
+// Jedna kartica novosti. Podatke dobija kroz props.
+export default function NewsCard(props) {
+  return (
+    &lt;div className="news-card"&gt;
+      &lt;img src={props.image} alt="" /&gt;
+      &lt;h3&gt;{props.title}&lt;/h3&gt;
+      &lt;p&gt;{props.text}&lt;/p&gt;
+      &lt;small&gt;{props.date}&lt;/small&gt;
+    &lt;/div&gt;
+  );
+}
+
+// ===== src/data.js (samo dio koji treba ovdje) =====
+export const usefulLinks = [
+  { name: "Agencija za razvoj visokog obrazovanja i osiguranje kvaliteta", url: "http://hea.gov.ba" },
+  { name: "European Higher Education Area and Bologna Process", url: "http://www.ehea.info/" },
+  { name: "Centar za informiranje i priznavanje dokumenata", url: "http://www.cip.gov.ba/" },
+];
+
+export const news = [
+  { id: 1, title: "Obavijest o odbrani završnog rada", text: "Kapetanović Dženita, 02.12.2026. u 09:00 sati.", date: "24.11.2026", image: "/images/novost-1.png" },
+  { id: 2, title: "Obavijest o odbrani završnog rada", text: "Đedović Medina, 23.11.2026. u 15:30 sati.", date: "16.11.2026", image: "/images/novost-2.png" },
+  { id: 3, title: "Obavijest o odbrani završnog rada", text: "Klopić Ena, 19.11.2026. u 15:30 sati.", date: "12.11.2026", image: "/images/novost-3.png" },
+  { id: 4, title: "Obavijest o odbrani završnog rada", text: "Jurišić Mia, 18.11.2026. u 16:15 sati.", date: "11.11.2026", image: "/images/novost-4.png" },
+];
+
+// ===== samo za ovaj demo =====
+function App() {
+  return (
+    &lt;main className="container"&gt;
+      &lt;Home /&gt;
+    &lt;/main&gt;
+  );
+}
+</textarea>
+  </div>
+</section>
+
+<!-- ============ IPI: NASTAVA ============ -->
+<section class="slide">
+  <p class="kicker">Korak 9 · stranica</p>
+  <h2>Nastava: dokumenti i kalendar</h2>
+  <p class="lead">Lista dokumenata je <code>.map</code> preko <code>documents</code>. Kalendar je posebna komponenta, pa se ovdje samo ubaci sa <code>&lt;Calendar /&gt;</code>.</p>
+  <div class="demo wide">
+<textarea class="src" data-mode="ipi">
+// ===== src/pages/Nastava.jsx =====
+import { documents } from "../data.js";
+import Calendar from "../components/Calendar.jsx";
+
+export default function Nastava() {
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Nastava&lt;/h1&gt;
+      &lt;p&gt;Ovdje možete pronaći korisne informacije i obavještenja vezana za nastavu.&lt;/p&gt;
+
+      &lt;h2&gt;Dokumenti&lt;/h2&gt;
+      &lt;ul className="documents"&gt;
+        {documents.map((doc) =&gt; (
+          &lt;li key={doc.id}&gt;
+            📄 &lt;a href={doc.url} target="_blank"&gt;{doc.title}&lt;/a&gt;
+          &lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+
+      &lt;h2&gt;Kalendar nastave 2026/27&lt;/h2&gt;
+      &lt;Calendar /&gt;
+    &lt;/div&gt;
+  );
+}
+
+// ===== src/components/Calendar.jsx =====
+import { useState } from "react";
+import { calendarPeriods } from "../data.js";
+
+const monthNames = ["Januar", "Februar", "Mart", "April", "Maj", "Juni", "Juli",
+  "August", "Septembar", "Oktobar", "Novembar", "Decembar"];
+
+export default function Calendar() {
+  const [year, setYear] = useState(2026);
+  const [month, setMonth] = useState(10); // mjeseci kreću od 0, pa je 10 = novembar
+
+  function previousMonth() {
+    if (month === 0) {
+      setMonth(11);
+      setYear(year - 1);
+    } else {
+      setMonth(month - 1);
+    }
+  }
+
+  function nextMonth() {
+    if (month === 11) {
+      setMonth(0);
+      setYear(year + 1);
+    } else {
+      setMonth(month + 1);
+    }
+  }
+
+  // koliko dana ima mjesec (dan 0 sljedećeg mjeseca = zadnji dan ovog mjeseca)
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+  // kojim danom počinje mjesec: getDay() daje 0 za nedjelju, 1 za ponedjeljak...
+  let firstDay = new Date(year, month, 1).getDay();
+  if (firstDay === 0) {
+    firstDay = 7;
+  }
+
+  // napravimo listu polja: prvo prazna polja, pa dani 1, 2, 3...
+  const cells = [];
+  for (let i = 1; i &lt; firstDay; i++) {
+    cells.push(0);
+  }
+  for (let day = 1; day &lt;= daysInMonth; day++) {
+    cells.push(day);
+  }
+
+  // boja dana: tražimo period u koji dan upada
+  function getColor(day) {
+    const date = year * 10000 + (month + 1) * 100 + day; // npr. 20261127
+    const period = calendarPeriods.find((p) =&gt; date &gt;= p.start &amp;&amp; date &lt;= p.end);
+    if (period) {
+      return period.color;
+    }
+    return "#f1f1f1";
+  }
+
+  return (
+    &lt;div className="calendar"&gt;
+      &lt;div className="calendar-top"&gt;
+        &lt;button className="btn" onClick={previousMonth}&gt;‹&lt;/button&gt;
+        &lt;strong&gt;{monthNames[month]} {year}&lt;/strong&gt;
+        &lt;button className="btn" onClick={nextMonth}&gt;›&lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;div className="calendar-grid"&gt;
+        &lt;b&gt;Pon&lt;/b&gt;&lt;b&gt;Uto&lt;/b&gt;&lt;b&gt;Sri&lt;/b&gt;&lt;b&gt;Čet&lt;/b&gt;&lt;b&gt;Pet&lt;/b&gt;&lt;b&gt;Sub&lt;/b&gt;&lt;b&gt;Ned&lt;/b&gt;
+        {cells.map((day, index) =&gt; (
+          &lt;span key={index} style={{ background: day === 0 ? "none" : getColor(day) }}&gt;
+            {day === 0 ? "" : day}
+          &lt;/span&gt;
+        ))}
+      &lt;/div&gt;
+
+      &lt;p className="legend"&gt;
+        &lt;span style={{ background: "#bcd0f7" }}&gt;Nastava&lt;/span&gt;
+        &lt;span style={{ background: "#fcd5a5" }}&gt;Završni ispiti&lt;/span&gt;
+        &lt;span style={{ background: "#f5b7b1" }}&gt;Popravni ispiti&lt;/span&gt;
+        &lt;span style={{ background: "#b7e4c7" }}&gt;Ispitni rok&lt;/span&gt;
+      &lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+// ===== src/data.js (samo dio koji treba ovdje) =====
+export const documents = [
+  { id: 1, title: "Apsolventsko-imatrikulanski rok - oktobar 2026", url: "https://ipi-akademija.ba/file/apsolventsko-imatrikulanski-rok-okt-26/411" },
+  { id: 2, title: "Plan realizacije nastave, ak. 2026/27. godina", url: "https://ipi-akademija.ba/file/plan-realizacije-nastave-ak-2026-27/406" },
+  { id: 3, title: "Raspored 2026 2027 zimski semestar", url: "https://ipi-akademija.ba/file/raspored-2026-2027-zimski-semestar-zadnji/405" },
+  { id: 4, title: "Kalendar organizacije nastave i ispita ak. 2026./2027.", url: "https://ipi-akademija.ba/file/kalendar-nastave-2026-2027/401" },
+  { id: 5, title: "Odluka o izbornim predmetima u ak. 2026/27.", url: "https://ipi-akademija.ba/file/odluka-222-2026-o-izbornim-predmetima-u-ak-2026-27/242" },
+];
+
+// Kalendar nastave 2026/27 (datumi sa sajta).
+// Datum je zapisan kao broj GGGGMMDD, npr. 20261001 = 01.10.2026.
+// Tako se datumi lako porede: 20261001 &lt; 20270113
+// Aprilski rok je ispred ljetne nastave, jer je važniji (pronađe se prvi).
+
+export const calendarPeriods = [
+  { name: "Nastava", color: "#bcd0f7", start: 20261001, end: 20270113 },
+  { name: "Završni ispiti", color: "#fcd5a5", start: 20270118, end: 20270130 },
+  { name: "Popravni ispiti", color: "#f5b7b1", start: 20270201, end: 20270213 },
+  { name: "Aprilski rok", color: "#b7e4c7", start: 20270412, end: 20270424 },
+  { name: "Nastava", color: "#bcd0f7", start: 20270215, end: 20270529 },
+  { name: "Završni ispiti", color: "#fcd5a5", start: 20270607, end: 20270619 },
+  { name: "Popravni ispiti", color: "#f5b7b1", start: 20270621, end: 20270703 },
+  { name: "Septembarski rok", color: "#b7e4c7", start: 20270823, end: 20270918 },
+];
+
+// ===== samo za ovaj demo =====
+function App() {
+  return (
+    &lt;main className="container"&gt;
+      &lt;Nastava /&gt;
+    &lt;/main&gt;
+  );
+}
+</textarea>
+  </div>
+</section>
+
+<!-- ============ IPI: KALENDAR OBJAŠNJENJE ============ -->
+<section class="slide">
+  <p class="kicker">Korak 10 · kalendar</p>
+  <h2>Kalendar: kako radi?</h2>
+  <div class="cols">
+    <div>
+      <ul class="big" style="font-size:clamp(16px,1.5vw,26px)">
+        <li><strong>State:</strong> <code>year</code> i <code>month</code> koji se prikazuju</li>
+        <li><code>‹</code> / <code>›</code> mijenjaju mjesec, a poslije decembra dolazi januar sljedeće godine</li>
+        <li>broj dana u mjesecu: <code>new Date(year, month + 1, 0).getDate()</code></li>
+        <li>prvo prazna polja, pa dani 1, 2, 3… u <strong>grid od 7 kolona</strong></li>
+        <li>boja dana: period iz <code>data.js</code> u koji dan upada</li>
+      </ul>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1.2vh;min-height:0">
+      <p class="file">src/data.js (dio): datumi sa sajta</p>
+<pre class="static scroll"><code class="language-jsx">export const calendarPeriods = [
+  { name: "Nastava", color: "#bcd0f7", start: 20261001, end: 20270113 },
+  { name: "Završni ispiti", color: "#fcd5a5", start: 20270118, end: 20270130 },
+  { name: "Popravni ispiti", color: "#f5b7b1", start: 20270201, end: 20270213 },
+  { name: "Aprilski rok", color: "#b7e4c7", start: 20270412, end: 20270424 },
+  { name: "Nastava", color: "#bcd0f7", start: 20270215, end: 20270529 },
+  { name: "Završni ispiti", color: "#fcd5a5", start: 20270607, end: 20270619 },
+  { name: "Popravni ispiti", color: "#f5b7b1", start: 20270621, end: 20270703 },
+  { name: "Septembarski rok", color: "#b7e4c7", start: 20270823, end: 20270918 },
+];</code></pre>
+      <p class="try"><strong>Trik:</strong> datum kao broj <code>20261127</code> (godina, mjesec, dan). Onda je lako provjeriti: <code>20261001 &lt;= 20261127 &lt;= 20270113</code> → nastava.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IPI: KALENDAR DEMO ============ -->
+<section class="slide">
+  <p class="kicker">Korak 10 · kalendar</p>
+  <h2><code>Calendar.jsx</code> uživo</h2>
+  <p class="lead">Listajte mjesece strelicama. Probajte januar i april 2027.</p>
+  <div class="demo wide">
+<textarea class="src" data-mode="ipi">
+// ===== src/components/Calendar.jsx =====
+import { useState } from "react";
+import { calendarPeriods } from "../data.js";
+
+const monthNames = ["Januar", "Februar", "Mart", "April", "Maj", "Juni", "Juli",
+  "August", "Septembar", "Oktobar", "Novembar", "Decembar"];
+
+export default function Calendar() {
+  const [year, setYear] = useState(2026);
+  const [month, setMonth] = useState(10); // mjeseci kreću od 0, pa je 10 = novembar
+
+  function previousMonth() {
+    if (month === 0) {
+      setMonth(11);
+      setYear(year - 1);
+    } else {
+      setMonth(month - 1);
+    }
+  }
+
+  function nextMonth() {
+    if (month === 11) {
+      setMonth(0);
+      setYear(year + 1);
+    } else {
+      setMonth(month + 1);
+    }
+  }
+
+  // koliko dana ima mjesec (dan 0 sljedećeg mjeseca = zadnji dan ovog mjeseca)
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+  // kojim danom počinje mjesec: getDay() daje 0 za nedjelju, 1 za ponedjeljak...
+  let firstDay = new Date(year, month, 1).getDay();
+  if (firstDay === 0) {
+    firstDay = 7;
+  }
+
+  // napravimo listu polja: prvo prazna polja, pa dani 1, 2, 3...
+  const cells = [];
+  for (let i = 1; i &lt; firstDay; i++) {
+    cells.push(0);
+  }
+  for (let day = 1; day &lt;= daysInMonth; day++) {
+    cells.push(day);
+  }
+
+  // boja dana: tražimo period u koji dan upada
+  function getColor(day) {
+    const date = year * 10000 + (month + 1) * 100 + day; // npr. 20261127
+    const period = calendarPeriods.find((p) =&gt; date &gt;= p.start &amp;&amp; date &lt;= p.end);
+    if (period) {
+      return period.color;
+    }
+    return "#f1f1f1";
+  }
+
+  return (
+    &lt;div className="calendar"&gt;
+      &lt;div className="calendar-top"&gt;
+        &lt;button className="btn" onClick={previousMonth}&gt;‹&lt;/button&gt;
+        &lt;strong&gt;{monthNames[month]} {year}&lt;/strong&gt;
+        &lt;button className="btn" onClick={nextMonth}&gt;›&lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;div className="calendar-grid"&gt;
+        &lt;b&gt;Pon&lt;/b&gt;&lt;b&gt;Uto&lt;/b&gt;&lt;b&gt;Sri&lt;/b&gt;&lt;b&gt;Čet&lt;/b&gt;&lt;b&gt;Pet&lt;/b&gt;&lt;b&gt;Sub&lt;/b&gt;&lt;b&gt;Ned&lt;/b&gt;
+        {cells.map((day, index) =&gt; (
+          &lt;span key={index} style={{ background: day === 0 ? "none" : getColor(day) }}&gt;
+            {day === 0 ? "" : day}
+          &lt;/span&gt;
+        ))}
+      &lt;/div&gt;
+
+      &lt;p className="legend"&gt;
+        &lt;span style={{ background: "#bcd0f7" }}&gt;Nastava&lt;/span&gt;
+        &lt;span style={{ background: "#fcd5a5" }}&gt;Završni ispiti&lt;/span&gt;
+        &lt;span style={{ background: "#f5b7b1" }}&gt;Popravni ispiti&lt;/span&gt;
+        &lt;span style={{ background: "#b7e4c7" }}&gt;Ispitni rok&lt;/span&gt;
+      &lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+// ===== src/data.js (samo dio koji treba ovdje) =====
+export const calendarPeriods = [
+  { name: "Nastava", color: "#bcd0f7", start: 20261001, end: 20270113 },
+  { name: "Završni ispiti", color: "#fcd5a5", start: 20270118, end: 20270130 },
+  { name: "Popravni ispiti", color: "#f5b7b1", start: 20270201, end: 20270213 },
+  { name: "Aprilski rok", color: "#b7e4c7", start: 20270412, end: 20270424 },
+  { name: "Nastava", color: "#bcd0f7", start: 20270215, end: 20270529 },
+  { name: "Završni ispiti", color: "#fcd5a5", start: 20270607, end: 20270619 },
+  { name: "Popravni ispiti", color: "#f5b7b1", start: 20270621, end: 20270703 },
+  { name: "Septembarski rok", color: "#b7e4c7", start: 20270823, end: 20270918 },
+];
+
+// ===== samo za ovaj demo =====
+function App() {
+  return (
+    &lt;main className="container"&gt;
+      &lt;Calendar /&gt;
+    &lt;/main&gt;
+  );
+}
+</textarea>
+  </div>
+  <p class="try"><strong>Probajte:</strong> promijenite boju nekog perioda u <code>calendarPeriods</code>, ili dodajte zimski raspust.</p>
+</section>
+
+<!-- ============ IPI: FORMA ============ -->
+<section class="slide">
+  <p class="kicker">Korak 11 · forma</p>
+  <h2>Kontakt forma</h2>
+  <p class="lead">Kliknite „Pošalji“ prazno, pa popunite. Svako polje ima svoj <code>useState</code>, a <code>onChange</code> upisuje ono što kucamo.</p>
+  <div class="demo wide">
+<textarea class="src" data-mode="ipi">
+// ===== src/components/ContactForm.jsx =====
+import { useState } from "react";
+
+export default function ContactForm() {
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+  const [sent, setSent] = useState(false);
+
+  function handleSubmit(e) {
+    e.preventDefault(); // bez ovoga browser ponovo učita stranicu
+
+    if (email === "" || message === "") {
+      setError("Unesite e-mail i poruku.");
+      return;
+    }
+
+    // pravi sajt bi ovdje poslao poruku serveru
+    setSent(true);
+  }
+
+  if (sent) {
+    return &lt;p className="success"&gt;✅ Hvala na poruci! Javit ćemo vam se uskoro.&lt;/p&gt;;
+  }
+
+  return (
+    &lt;form className="form" onSubmit={handleSubmit}&gt;
+      &lt;h3&gt;Kontakt forma&lt;/h3&gt;
+      &lt;input
+        type="email"
+        placeholder="Vaš e-mail"
+        value={email}
+        onChange={(e) =&gt; setEmail(e.target.value)}
+      /&gt;
+      &lt;textarea
+        rows="5"
+        placeholder="Poruka"
+        value={message}
+        onChange={(e) =&gt; setMessage(e.target.value)}
+      /&gt;
+      &lt;p className="error"&gt;{error}&lt;/p&gt;
+      &lt;button className="btn" type="submit"&gt;Pošalji&lt;/button&gt;
+    &lt;/form&gt;
+  );
+}
+
+// ===== samo za ovaj demo =====
+function App() {
+  return (
+    &lt;main className="container" style={{ maxWidth: 500 }}&gt;
+      &lt;ContactForm /&gt;
+    &lt;/main&gt;
+  );
+}
+</textarea>
+  </div>
+  <p class="try"><strong>Probajte:</strong> obrišite <code>e.preventDefault()</code> i pošaljite formu. Zašto se sve vrati na početak?</p>
+</section>
+
+<!-- ============ IPI: KONTAKT ============ -->
+<section class="slide">
+  <p class="kicker">Korak 11 · stranica</p>
+  <h2>Kontakt stranica</h2>
+  <p class="lead">Podaci iz <code>contact</code> i <code>people</code>, forma kao posebna komponenta i Google mapa kao <code>&lt;iframe&gt;</code>.</p>
+  <div class="demo wide">
+<textarea class="src" data-mode="ipi">
+// ===== src/pages/Kontakt.jsx =====
+import { contact, people } from "../data.js";
+import ContactForm from "../components/ContactForm.jsx";
+
+export default function Kontakt() {
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Kontakt&lt;/h1&gt;
+
+      &lt;div className="two-columns"&gt;
+        &lt;div&gt;
+          &lt;p&gt;📍 {contact.address}&lt;/p&gt;
+          &lt;p&gt;📞 {contact.phone}&lt;/p&gt;
+          &lt;p&gt;✉️ {contact.email}&lt;/p&gt;
+          &lt;p&gt;🕗 Radno vrijeme: {contact.hours}&lt;/p&gt;
+
+          {people.map((person) =&gt; (
+            &lt;div key={person.id} className="person"&gt;
+              &lt;strong&gt;{person.role}&lt;/strong&gt;
+              &lt;p&gt;{person.name}&lt;/p&gt;
+              &lt;p&gt;{person.email}&lt;/p&gt;
+            &lt;/div&gt;
+          ))}
+        &lt;/div&gt;
+
+        &lt;ContactForm /&gt;
+      &lt;/div&gt;
+
+      &lt;h2&gt;Naša lokacija&lt;/h2&gt;
+      &lt;iframe
+        className="map"
+        title="Mapa"
+        src="https://maps.google.com/maps?q=Kulina%20bana%202%2C%20Tuzla&amp;z=16&amp;output=embed"
+      &gt;&lt;/iframe&gt;
+    &lt;/div&gt;
+  );
+}
+
+// ===== src/components/ContactForm.jsx =====
+import { useState } from "react";
+
+export default function ContactForm() {
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+  const [sent, setSent] = useState(false);
+
+  function handleSubmit(e) {
+    e.preventDefault(); // bez ovoga browser ponovo učita stranicu
+
+    if (email === "" || message === "") {
+      setError("Unesite e-mail i poruku.");
+      return;
+    }
+
+    // pravi sajt bi ovdje poslao poruku serveru
+    setSent(true);
+  }
+
+  if (sent) {
+    return &lt;p className="success"&gt;✅ Hvala na poruci! Javit ćemo vam se uskoro.&lt;/p&gt;;
+  }
+
+  return (
+    &lt;form className="form" onSubmit={handleSubmit}&gt;
+      &lt;h3&gt;Kontakt forma&lt;/h3&gt;
+      &lt;input
+        type="email"
+        placeholder="Vaš e-mail"
+        value={email}
+        onChange={(e) =&gt; setEmail(e.target.value)}
+      /&gt;
+      &lt;textarea
+        rows="5"
+        placeholder="Poruka"
+        value={message}
+        onChange={(e) =&gt; setMessage(e.target.value)}
+      /&gt;
+      &lt;p className="error"&gt;{error}&lt;/p&gt;
+      &lt;button className="btn" type="submit"&gt;Pošalji&lt;/button&gt;
+    &lt;/form&gt;
+  );
+}
+
+// ===== src/data.js (samo dio koji treba ovdje) =====
+export const contact = {
+  address: "Kulina bana br. 2 (Skver), 75000 Tuzla",
+  phone: "+387 35 258 454",
+  email: "info@ipi-akademija.ba",
+  hours: "08:00 - 21:00 h",
+};
+
+export const people = [
+  { id: 1, role: "Direktor", name: "Dr. sc. Anida Zahirović Suhonjić", email: "direktor@ipi-akademija.ba" },
+  { id: 2, role: "Studentska služba", name: "Emina Šarić, dipl.oec.", email: "studentska@ipi-akademija.ba" },
+  { id: 3, role: "Biblioteka", name: "Indira Hadžić", email: "info@ipi-akademija.ba" },
+];
+
+// ===== samo za ovaj demo =====
+function App() {
+  return (
+    &lt;main className="container"&gt;
+      &lt;Kontakt /&gt;
+    &lt;/main&gt;
+  );
+}
+</textarea>
+  </div>
+  <p class="try"><strong>Pazite:</strong> u JSX-u pišemo <code>className</code> umjesto <code>class</code>.</p>
+</section>
+
+<!-- ============ IPI: CSS ============ -->
+<section class="slide">
+  <p class="kicker">Korak 12 · stilovi</p>
+  <h2>CSS: jedan fajl za cijeli sajt</h2>
+  <div class="cols">
+    <div style="display:flex;flex-direction:column;min-height:0">
+      <p class="file">src/index.css</p>
+<pre class="static scroll"><code class="language-css">/* ---------- Osnovno ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Raleway", sans-serif;
+  color: #323232;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  color: #345aaa;
+}
+
+a {
+  color: #345aaa;
+}
+
+img {
+  max-width: 100%;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.btn {
+  background: #345aaa;
+  color: white;
+  padding: 8px 18px;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* ---------- TopBar i Header ---------- */
+.topbar {
+  background: #345aaa;
+  text-align: right;
+  font-size: 0.85rem;
+  padding: 4px 0;
+}
+
+.topbar a {
+  color: white;
+  margin-left: 16px;
+  text-decoration: none;
+}
+
+.header {
+  background-image: url("/images/header-bg.jpg");
+  background-size: cover;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+
+.logo {
+  height: 64px;
+}
+
+.nav a {
+  color: white;
+  font-size: 1.1rem;
+  text-decoration: none;
+  padding: 6px 12px;
+}
+
+.nav a.active {
+  border: 1px solid white;
+  border-radius: 4px;
+}
+
+/* ---------- Početna ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.useful-links {
+  background: #345aaa;
+  color: white;
+  padding: 20px;
+  border-radius: 6px;
+}
+
+.useful-links h3,
+.useful-links a {
+  color: white;
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.news-card {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 12px;
+}
+
+.news-card h3 {
+  font-size: 1rem;
+  margin: 8px 0 4px;
+}
+
+.news-card p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+/* ---------- CtaBanner, Partners, Footer ---------- */
+.cta {
+  background: #345aaa;
+  color: white;
+  text-align: center;
+  padding: 40px 20px;
+  margin-top: 40px;
+}
+
+.cta h2 {
+  color: white;
+}
+
+.btn-white {
+  background: white;
+  color: #345aaa;
+}
+
+.partners {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.partners img {
+  width: 100px;
+}
+
+.footer {
+  background: #1f2f55;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: 40px;
+}
+
+.footer p {
+  margin: 4px 0;
+}
+
+/* ---------- Nastava ---------- */
+.documents li {
+  padding: 6px 0;
+}
+
+.calendar {
+  max-width: 420px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 16px;
+}
+
+.calendar-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-top: 12px;
+  text-align: center;
+}
+
+.calendar-grid span {
+  padding: 6px 0;
+  border-radius: 4px;
+}
+
+.legend span {
+  display: inline-block;
+  padding: 2px 8px;
+  margin: 4px 4px 0 0;
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+
+/* ---------- Kontakt ---------- */
+.two-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.person {
+  background: #f3f6fb;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+}
+
+.person p {
+  margin: 0;
+}
+
+.form input,
+.form textarea {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.error {
+  color: red;
+}
+
+.map {
+  width: 100%;
+  height: 300px;
+  border: none;
+}
+
+/* ---------- Mobitel: sve u jednu kolonu ---------- */
+@media (max-width: 640px) {
+  .hero,
+  .two-columns,
+  .news-grid {
+    grid-template-columns: 1fr;
+  }
+}</code></pre>
+    </div>
+    <div>
+      <ul class="big">
+        <li>stilovi su poredani po dijelovima sajta</li>
+        <li><code>display: flex</code>: header (logo lijevo, meni desno)</li>
+        <li><code>display: grid</code>: kolone (slika + linkovi, novosti, kalendar)</li>
+        <li><code>grid-template-columns: repeat(7, 1fr)</code> = 7 jednakih kolona</li>
+        <li><code>@media (max-width: 640px)</code>: na mobitelu sve u jednu kolonu</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IPI: CIJELI SAJT ============ -->
+<section class="slide">
+  <p class="kicker">Rezultat</p>
+  <h2>🎉 Cijeli sajt: sve komponente zajedno</h2>
+  <div class="demo full">
+<textarea class="src" data-mode="ipi">
+// ===== src/App.jsx =====
+import { Routes, Route } from "react-router";
+import TopBar from "./components/TopBar.jsx";
+import Header from "./components/Header.jsx";
+import CtaBanner from "./components/CtaBanner.jsx";
+import Partners from "./components/Partners.jsx";
+import Footer from "./components/Footer.jsx";
+import Home from "./pages/Home.jsx";
+import Nastava from "./pages/Nastava.jsx";
+import Kontakt from "./pages/Kontakt.jsx";
+import NotFound from "./pages/NotFound.jsx";
+
+export default function App() {
+  return (
+    &lt;div&gt;
+      {/* ovo je isto na svim stranicama */}
+      &lt;TopBar /&gt;
+      &lt;Header /&gt;
+
+      {/* ovaj dio se mijenja zavisno od adrese */}
+      &lt;main className="container"&gt;
+        &lt;Routes&gt;
+          &lt;Route path="/" element={&lt;Home /&gt;} /&gt;
+          &lt;Route path="/nastava" element={&lt;Nastava /&gt;} /&gt;
+          &lt;Route path="/kontakt" element={&lt;Kontakt /&gt;} /&gt;
+          &lt;Route path="*" element={&lt;NotFound /&gt;} /&gt;
+        &lt;/Routes&gt;
+      &lt;/main&gt;
+
+      {/* i ovo je isto na svim stranicama */}
+      &lt;CtaBanner /&gt;
+      &lt;Partners /&gt;
+      &lt;Footer /&gt;
+    &lt;/div&gt;
+  );
+}
+
+// ===== src/components/TopBar.jsx =====
+import { socialLinks } from "../data.js";
+
+export default function TopBar() {
+  return (
+    &lt;div className="topbar"&gt;
+      &lt;div className="container"&gt;
+        {socialLinks.map((link) =&gt; (
+          &lt;a key={link.name} href={link.url} target="_blank"&gt;
+            {link.name}
+          &lt;/a&gt;
+        ))}
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+
+// ===== src/components/Header.jsx =====
+import { Link, NavLink } from "react-router";
+
+export default function Header() {
+  return (
+    &lt;header className="header"&gt;
+      &lt;div className="container header-inner"&gt;
+        &lt;Link to="/"&gt;
+          &lt;img className="logo" src="/images/logo.png" alt="IPI Akademija" /&gt;
+        &lt;/Link&gt;
+
+        {/* NavLink sam doda klasu "active" linku otvorene stranice */}
+        &lt;nav className="nav"&gt;
+          &lt;NavLink to="/" end&gt;Početna&lt;/NavLink&gt;
+          &lt;NavLink to="/nastava"&gt;Nastava&lt;/NavLink&gt;
+          &lt;NavLink to="/kontakt"&gt;Kontakt&lt;/NavLink&gt;
+        &lt;/nav&gt;
+      &lt;/div&gt;
+    &lt;/header&gt;
+  );
+}
+
+// ===== src/components/CtaBanner.jsx =====
+import { Link } from "react-router";
+
+export default function CtaBanner() {
+  return (
+    &lt;section className="cta"&gt;
+      &lt;h2&gt;Odluči se za kvalitet - biraj studij po mjeri poslodavca!&lt;/h2&gt;
+      &lt;p&gt;
+        Trogodišnji studij (180 ECTS): Informacione tehnologije, Tržišne komunikacije,
+        Savremeno poslovanje i informatički menadžment. Četverogodišnji studij (240 ECTS):
+        Informatika i računarstvo.
+      &lt;/p&gt;
+      &lt;Link to="/kontakt" className="btn btn-white"&gt;Kontakt&lt;/Link&gt;
+    &lt;/section&gt;
+  );
+}
+
+// ===== src/components/Partners.jsx =====
+import { partners } from "../data.js";
+
+export default function Partners() {
+  return (
+    &lt;section className="container"&gt;
+      &lt;h2&gt;Saradnja&lt;/h2&gt;
+      &lt;div className="partners"&gt;
+        {partners.map((partner) =&gt; (
+          &lt;img key={partner.id} src={partner.image} alt="Partner" /&gt;
+        ))}
+      &lt;/div&gt;
+    &lt;/section&gt;
+  );
+}
+
+// ===== src/components/Footer.jsx =====
+import { contact } from "../data.js";
+
+export default function Footer() {
+  return (
+    &lt;footer className="footer"&gt;
+      &lt;p&gt;{contact.address}&lt;/p&gt;
+      &lt;p&gt;{contact.phone} · {contact.email}&lt;/p&gt;
+      &lt;p&gt;© 2026 ipi-akademija.ba&lt;/p&gt;
+    &lt;/footer&gt;
+  );
+}
+
+// ===== src/pages/Home.jsx =====
+import { usefulLinks, news } from "../data.js";
+import NewsCard from "../components/NewsCard.jsx";
+
+export default function Home() {
+  return (
+    &lt;div&gt;
+      &lt;div className="hero"&gt;
+        &lt;img src="/images/hero.png" alt="Studenti IPI Akademije" /&gt;
+
+        &lt;div className="useful-links"&gt;
+          &lt;h3&gt;Korisni linkovi&lt;/h3&gt;
+          {usefulLinks.map((link) =&gt; (
+            &lt;p key={link.url}&gt;
+              &lt;a href={link.url} target="_blank"&gt;{link.name}&lt;/a&gt;
+            &lt;/p&gt;
+          ))}
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;h2&gt;Novosti&lt;/h2&gt;
+      &lt;div className="news-grid"&gt;
+        {news.map((item) =&gt; (
+          &lt;NewsCard
+            key={item.id}
+            title={item.title}
+            text={item.text}
+            date={item.date}
+            image={item.image}
+          /&gt;
+        ))}
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+
+// ===== src/components/NewsCard.jsx =====
+// Jedna kartica novosti. Podatke dobija kroz props.
+export default function NewsCard(props) {
+  return (
+    &lt;div className="news-card"&gt;
+      &lt;img src={props.image} alt="" /&gt;
+      &lt;h3&gt;{props.title}&lt;/h3&gt;
+      &lt;p&gt;{props.text}&lt;/p&gt;
+      &lt;small&gt;{props.date}&lt;/small&gt;
+    &lt;/div&gt;
+  );
+}
+
+// ===== src/pages/Nastava.jsx =====
+import { documents } from "../data.js";
+import Calendar from "../components/Calendar.jsx";
+
+export default function Nastava() {
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Nastava&lt;/h1&gt;
+      &lt;p&gt;Ovdje možete pronaći korisne informacije i obavještenja vezana za nastavu.&lt;/p&gt;
+
+      &lt;h2&gt;Dokumenti&lt;/h2&gt;
+      &lt;ul className="documents"&gt;
+        {documents.map((doc) =&gt; (
+          &lt;li key={doc.id}&gt;
+            📄 &lt;a href={doc.url} target="_blank"&gt;{doc.title}&lt;/a&gt;
+          &lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+
+      &lt;h2&gt;Kalendar nastave 2026/27&lt;/h2&gt;
+      &lt;Calendar /&gt;
+    &lt;/div&gt;
+  );
+}
+
+// ===== src/components/Calendar.jsx =====
+import { useState } from "react";
+import { calendarPeriods } from "../data.js";
+
+const monthNames = ["Januar", "Februar", "Mart", "April", "Maj", "Juni", "Juli",
+  "August", "Septembar", "Oktobar", "Novembar", "Decembar"];
+
+export default function Calendar() {
+  const [year, setYear] = useState(2026);
+  const [month, setMonth] = useState(10); // mjeseci kreću od 0, pa je 10 = novembar
+
+  function previousMonth() {
+    if (month === 0) {
+      setMonth(11);
+      setYear(year - 1);
+    } else {
+      setMonth(month - 1);
+    }
+  }
+
+  function nextMonth() {
+    if (month === 11) {
+      setMonth(0);
+      setYear(year + 1);
+    } else {
+      setMonth(month + 1);
+    }
+  }
+
+  // koliko dana ima mjesec (dan 0 sljedećeg mjeseca = zadnji dan ovog mjeseca)
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+  // kojim danom počinje mjesec: getDay() daje 0 za nedjelju, 1 za ponedjeljak...
+  let firstDay = new Date(year, month, 1).getDay();
+  if (firstDay === 0) {
+    firstDay = 7;
+  }
+
+  // napravimo listu polja: prvo prazna polja, pa dani 1, 2, 3...
+  const cells = [];
+  for (let i = 1; i &lt; firstDay; i++) {
+    cells.push(0);
+  }
+  for (let day = 1; day &lt;= daysInMonth; day++) {
+    cells.push(day);
+  }
+
+  // boja dana: tražimo period u koji dan upada
+  function getColor(day) {
+    const date = year * 10000 + (month + 1) * 100 + day; // npr. 20261127
+    const period = calendarPeriods.find((p) =&gt; date &gt;= p.start &amp;&amp; date &lt;= p.end);
+    if (period) {
+      return period.color;
+    }
+    return "#f1f1f1";
+  }
+
+  return (
+    &lt;div className="calendar"&gt;
+      &lt;div className="calendar-top"&gt;
+        &lt;button className="btn" onClick={previousMonth}&gt;‹&lt;/button&gt;
+        &lt;strong&gt;{monthNames[month]} {year}&lt;/strong&gt;
+        &lt;button className="btn" onClick={nextMonth}&gt;›&lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;div className="calendar-grid"&gt;
+        &lt;b&gt;Pon&lt;/b&gt;&lt;b&gt;Uto&lt;/b&gt;&lt;b&gt;Sri&lt;/b&gt;&lt;b&gt;Čet&lt;/b&gt;&lt;b&gt;Pet&lt;/b&gt;&lt;b&gt;Sub&lt;/b&gt;&lt;b&gt;Ned&lt;/b&gt;
+        {cells.map((day, index) =&gt; (
+          &lt;span key={index} style={{ background: day === 0 ? "none" : getColor(day) }}&gt;
+            {day === 0 ? "" : day}
+          &lt;/span&gt;
+        ))}
+      &lt;/div&gt;
+
+      &lt;p className="legend"&gt;
+        &lt;span style={{ background: "#bcd0f7" }}&gt;Nastava&lt;/span&gt;
+        &lt;span style={{ background: "#fcd5a5" }}&gt;Završni ispiti&lt;/span&gt;
+        &lt;span style={{ background: "#f5b7b1" }}&gt;Popravni ispiti&lt;/span&gt;
+        &lt;span style={{ background: "#b7e4c7" }}&gt;Ispitni rok&lt;/span&gt;
+      &lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+// ===== src/pages/Kontakt.jsx =====
+import { contact, people } from "../data.js";
+import ContactForm from "../components/ContactForm.jsx";
+
+export default function Kontakt() {
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Kontakt&lt;/h1&gt;
+
+      &lt;div className="two-columns"&gt;
+        &lt;div&gt;
+          &lt;p&gt;📍 {contact.address}&lt;/p&gt;
+          &lt;p&gt;📞 {contact.phone}&lt;/p&gt;
+          &lt;p&gt;✉️ {contact.email}&lt;/p&gt;
+          &lt;p&gt;🕗 Radno vrijeme: {contact.hours}&lt;/p&gt;
+
+          {people.map((person) =&gt; (
+            &lt;div key={person.id} className="person"&gt;
+              &lt;strong&gt;{person.role}&lt;/strong&gt;
+              &lt;p&gt;{person.name}&lt;/p&gt;
+              &lt;p&gt;{person.email}&lt;/p&gt;
+            &lt;/div&gt;
+          ))}
+        &lt;/div&gt;
+
+        &lt;ContactForm /&gt;
+      &lt;/div&gt;
+
+      &lt;h2&gt;Naša lokacija&lt;/h2&gt;
+      &lt;iframe
+        className="map"
+        title="Mapa"
+        src="https://maps.google.com/maps?q=Kulina%20bana%202%2C%20Tuzla&amp;z=16&amp;output=embed"
+      &gt;&lt;/iframe&gt;
+    &lt;/div&gt;
+  );
+}
+
+// ===== src/components/ContactForm.jsx =====
+import { useState } from "react";
+
+export default function ContactForm() {
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+  const [sent, setSent] = useState(false);
+
+  function handleSubmit(e) {
+    e.preventDefault(); // bez ovoga browser ponovo učita stranicu
+
+    if (email === "" || message === "") {
+      setError("Unesite e-mail i poruku.");
+      return;
+    }
+
+    // pravi sajt bi ovdje poslao poruku serveru
+    setSent(true);
+  }
+
+  if (sent) {
+    return &lt;p className="success"&gt;✅ Hvala na poruci! Javit ćemo vam se uskoro.&lt;/p&gt;;
+  }
+
+  return (
+    &lt;form className="form" onSubmit={handleSubmit}&gt;
+      &lt;h3&gt;Kontakt forma&lt;/h3&gt;
+      &lt;input
+        type="email"
+        placeholder="Vaš e-mail"
+        value={email}
+        onChange={(e) =&gt; setEmail(e.target.value)}
+      /&gt;
+      &lt;textarea
+        rows="5"
+        placeholder="Poruka"
+        value={message}
+        onChange={(e) =&gt; setMessage(e.target.value)}
+      /&gt;
+      &lt;p className="error"&gt;{error}&lt;/p&gt;
+      &lt;button className="btn" type="submit"&gt;Pošalji&lt;/button&gt;
+    &lt;/form&gt;
+  );
+}
+
+// ===== src/pages/NotFound.jsx =====
+import { Link } from "react-router";
+
+export default function NotFound() {
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;404 – stranica ne postoji&lt;/h1&gt;
+      &lt;Link to="/"&gt;Nazad na početnu&lt;/Link&gt;
+    &lt;/div&gt;
+  );
+}
+
+// ===== src/data.js =====
+// Sav tekst sajta je ovdje. Komponente ga samo prikazuju.
+
+export const socialLinks = [
+  { name: "Moodle", url: "http://ipi-nastava.ba/moodle/login/index.php" },
+  { name: "Facebook", url: "https://www.facebook.com/ipiakademija/" },
+  { name: "YouTube", url: "https://www.youtube.com/channel/UCK0FwOGEVWpRoYuXt038edw" },
+  { name: "Instagram", url: "https://www.instagram.com/ipi_akademija/" },
+];
+
+// ---------- Početna ----------
+export const usefulLinks = [
+  { name: "Agencija za razvoj visokog obrazovanja i osiguranje kvaliteta", url: "http://hea.gov.ba" },
+  { name: "European Higher Education Area and Bologna Process", url: "http://www.ehea.info/" },
+  { name: "Centar za informiranje i priznavanje dokumenata", url: "http://www.cip.gov.ba/" },
+];
+
+export const news = [
+  { id: 1, title: "Obavijest o odbrani završnog rada", text: "Kapetanović Dženita, 02.12.2026. u 09:00 sati.", date: "24.11.2026", image: "/images/novost-1.png" },
+  { id: 2, title: "Obavijest o odbrani završnog rada", text: "Đedović Medina, 23.11.2026. u 15:30 sati.", date: "16.11.2026", image: "/images/novost-2.png" },
+  { id: 3, title: "Obavijest o odbrani završnog rada", text: "Klopić Ena, 19.11.2026. u 15:30 sati.", date: "12.11.2026", image: "/images/novost-3.png" },
+  { id: 4, title: "Obavijest o odbrani završnog rada", text: "Jurišić Mia, 18.11.2026. u 16:15 sati.", date: "11.11.2026", image: "/images/novost-4.png" },
+];
+
+export const partners = [
+  { id: 1, image: "/images/partner-1.jpg" },
+  { id: 2, image: "/images/partner-2.jpg" },
+  { id: 3, image: "/images/partner-3.jpg" },
+  { id: 4, image: "/images/partner-4.jpg" },
+  { id: 5, image: "/images/partner-5.jpg" },
+  { id: 6, image: "/images/partner-6.jpg" },
+  { id: 7, image: "/images/partner-7.jpg" },
+];
+
+// ---------- Nastava ----------
+export const documents = [
+  { id: 1, title: "Apsolventsko-imatrikulanski rok - oktobar 2026", url: "https://ipi-akademija.ba/file/apsolventsko-imatrikulanski-rok-okt-26/411" },
+  { id: 2, title: "Plan realizacije nastave, ak. 2026/27. godina", url: "https://ipi-akademija.ba/file/plan-realizacije-nastave-ak-2026-27/406" },
+  { id: 3, title: "Raspored 2026 2027 zimski semestar", url: "https://ipi-akademija.ba/file/raspored-2026-2027-zimski-semestar-zadnji/405" },
+  { id: 4, title: "Kalendar organizacije nastave i ispita ak. 2026./2027.", url: "https://ipi-akademija.ba/file/kalendar-nastave-2026-2027/401" },
+  { id: 5, title: "Odluka o izbornim predmetima u ak. 2026/27.", url: "https://ipi-akademija.ba/file/odluka-222-2026-o-izbornim-predmetima-u-ak-2026-27/242" },
+];
+
+// Kalendar nastave 2026/27 (datumi sa sajta).
+// Datum je zapisan kao broj GGGGMMDD, npr. 20261001 = 01.10.2026.
+// Tako se datumi lako porede: 20261001 &lt; 20270113
+// Aprilski rok je ispred ljetne nastave, jer je važniji (pronađe se prvi).
+export const calendarPeriods = [
+  { name: "Nastava", color: "#bcd0f7", start: 20261001, end: 20270113 },
+  { name: "Završni ispiti", color: "#fcd5a5", start: 20270118, end: 20270130 },
+  { name: "Popravni ispiti", color: "#f5b7b1", start: 20270201, end: 20270213 },
+  { name: "Aprilski rok", color: "#b7e4c7", start: 20270412, end: 20270424 },
+  { name: "Nastava", color: "#bcd0f7", start: 20270215, end: 20270529 },
+  { name: "Završni ispiti", color: "#fcd5a5", start: 20270607, end: 20270619 },
+  { name: "Popravni ispiti", color: "#f5b7b1", start: 20270621, end: 20270703 },
+  { name: "Septembarski rok", color: "#b7e4c7", start: 20270823, end: 20270918 },
+];
+
+// ---------- Kontakt ----------
+export const contact = {
+  address: "Kulina bana br. 2 (Skver), 75000 Tuzla",
+  phone: "+387 35 258 454",
+  email: "info@ipi-akademija.ba",
+  hours: "08:00 - 21:00 h",
+};
+
+export const people = [
+  { id: 1, role: "Direktor", name: "Dr. sc. Anida Zahirović Suhonjić", email: "direktor@ipi-akademija.ba" },
+  { id: 2, role: "Studentska služba", name: "Emina Šarić, dipl.oec.", email: "studentska@ipi-akademija.ba" },
+  { id: 3, role: "Biblioteka", name: "Indira Hadžić", email: "info@ipi-akademija.ba" },
+];
+</textarea>
+  </div>
+  <p class="try"><strong>Ovo je kompletan kod projekta</strong> (svi fajlovi jedan ispod drugog). Isprobajte meni, kalendar na Nastavi i formu na Kontaktu.</p>
+</section>
+
+<!-- ============ IPI: PREGLED FAJLOVA ============ -->
+<section class="slide">
+  <p class="kicker">Pregled</p>
+  <h2>Šta je gdje u projektu</h2>
+  <table class="cheat">
+    <thead><tr><th>Fajl</th><th>Šta radi</th><th>Naučili smo</th></tr></thead>
+    <tbody>
+      <tr><td><code>main.jsx</code>, <code>App.jsx</code></td><td>router, dijelovi sajta i rute</td><td><code>BrowserRouter</code>, <code>Routes</code>, <code>Route</code>, ruta <code>*</code></td></tr>
+      <tr><td><code>Header.jsx</code></td><td>logo i meni</td><td><code>Link</code>, <code>NavLink</code> + <code>end</code></td></tr>
+      <tr><td><code>data.js</code></td><td>sav tekst sajta</td><td><code>export</code>/<code>import</code>, <code>.map</code>, <code>key</code></td></tr>
+      <tr><td><code>TopBar</code>, <code>Partners</code>, <code>Footer</code></td><td>dijelovi na svakoj stranici</td><td>male komponente, <code>&lt;a href&gt;</code> za vanjske linkove</td></tr>
+      <tr><td><code>NewsCard.jsx</code></td><td>kartica novosti</td><td><code>props</code></td></tr>
+      <tr><td><code>Calendar.jsx</code></td><td>kalendar nastave</td><td><code>useState</code>, <code>Date</code>, <code>for</code> petlja, <code>find</code></td></tr>
+      <tr><td><code>ContactForm.jsx</code></td><td>forma</td><td><code>useState</code> za svako polje, <code>onChange</code>, <code>preventDefault</code></td></tr>
+      <tr><td><code>index.css</code></td><td>izgled</td><td>flex, grid, <code>@media</code></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ IPI: BUILD ============ -->
+<section class="slide">
+  <p class="kicker">Korak 13 · objava</p>
+  <h2>Build i objava sajta</h2>
+  <div class="cols">
+    <div style="display:flex;flex-direction:column;gap:1.2vh">
+      <p class="file">Terminal</p>
+<pre class="static"><code>npm run build     # napravi folder dist/
+npm run preview   # pogledaj build lokalno</code></pre>
+      <ul class="big">
+        <li><code>dist/</code> sadrži samo HTML, CSS, JS i slike</li>
+        <li>to je <strong>statički sajt</strong>: ne treba server sa bazom</li>
+        <li>Netlify: prevucite <code>dist</code> na <strong>app.netlify.com/drop</strong></li>
+      </ul>
+    </div>
+    <div>
+      <div class="card bad" style="margin-bottom:1.4vh">
+        <h3>⚠️ Refresh na /kontakt daje 404</h3>
+        <p style="margin:0">Na serveru ne postoji fajl <code>kontakt.html</code>. Postoji samo <code>index.html</code>, a rute zna React.</p>
+      </div>
+      <div class="card good">
+        <h3>✅ Rješenje: <code>public/_redirects</code></h3>
+<pre class="static"><code>/*  /index.html  200</code></pre>
+        <p style="margin:.6em 0 0">Svaka adresa vraća <code>index.html</code>, a React Router prikaže pravu stranicu. Fajl je već u projektu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ČESTE GREŠKE ============ -->
+<section class="slide">
+  <p class="kicker">Kad zapnete</p>
+  <h2>Česte greške i šta znače</h2>
+  <table class="cheat">
+    <thead><tr><th>Simptom</th><th>Uzrok</th><th>Rješenje</th></tr></thead>
+    <tbody>
+      <tr><td>Slika se ne prikazuje</td><td>putanja sadrži <code>public/</code></td><td><code>src="/images/logo.png"</code></td></tr>
+      <tr><td>„Početna“ je uvijek aktivna u meniju</td><td>NavLink za <code>/</code> nema <code>end</code></td><td><code>&lt;NavLink to="/" end&gt;</code></td></tr>
+      <tr><td>Klik na link ponovo učita cijeli sajt</td><td>korišten je <code>&lt;a href="/kontakt"&gt;</code></td><td><code>&lt;Link to="/kontakt"&gt;</code></td></tr>
+      <tr><td>Stranica je prazna, nema greške</td><td><code>path</code> u <code>Route</code> i <code>to</code> u linku se razlikuju</td><td>uporediti <code>to="..."</code> i <code>path="..."</code></td></tr>
+      <tr><td>Stranica se ponovo učita na submit forme</td><td>fali <code>e.preventDefault()</code></td><td>prvi red u <code>handleSubmit</code></td></tr>
+      <tr><td>U input se ne može kucati</td><td><code>value</code> bez <code>onChange</code></td><td><code>onChange={(e) =&gt; setEmail(e.target.value)}</code></td></tr>
+      <tr><td>Warning: <code>Each child in a list should have a unique "key"</code></td><td>fali <code>key</code> u <code>.map</code></td><td><code>key={item.id}</code></td></tr>
+      <tr><td>Stil se ne primjenjuje</td><td>napisano <code>class=</code></td><td><code>className=</code></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<nav class="navbar">
+  <span>React · Vježbe 2</span>
+  <div class="group">
+    <button id="prev" aria-label="Prethodni slajd">←</button>
+    <span id="counter">1 / 1</span>
+    <button id="next" aria-label="Sljedeći slajd">→</button>
+    <button id="fs" title="Fullscreen (F)">⛶</button>
+  </div>
+</nav>
+
+<script>window.Prism = window.Prism || {}; Prism.manual = true;</script>
+<script src="vendor/react.development.js"></script>
+<script src="vendor/react-dom.development.js"></script>
+<script src="vendor/remix-router.umd.js"></script>
+<script src="vendor/react-router.development.js"></script>
+<script src="vendor/react-router-dom.development.js"></script>
+<script src="vendor/babel.min.js"></script>
+<script src="vendor/prism.min.js"></script>
+<script src="vendor/prism-jsx.min.js"></script>
+<script>
+(function () {
+  "use strict";
+  const h = React.createElement;
+  const RR = window.ReactRouterDOM;
+
+  /* simulirani adresni red za demo sa rutama */
+  function AddressBar() {
+    const loc = RR.useLocation();
+    const navigate = RR.useNavigate();
+    return h("div", { className: "addr" },
+      h("button", { onClick: () => navigate(-1), title: "Nazad" }, "←"),
+      h("button", { onClick: () => navigate(1), title: "Naprijed" }, "→"),
+      h("span", { className: "url" }, "localhost:5173", h("b", null, loc.pathname)));
+  }
+
+  /* naslov taba (document.title) za IPI demo */
+  function TabTitle() {
+    const [t, setT] = React.useState(document.title);
+    React.useEffect(() => {
+      const id = setInterval(() => setT(document.title), 250);
+      return () => clearInterval(id);
+    }, []);
+    return h("span", { className: "tab", title: "document.title" }, "tab: " + t);
+  }
+  function IpiAddressBar() {
+    const loc = RR.useLocation();
+    const navigate = RR.useNavigate();
+    return h("div", { className: "addr" },
+      h("button", { onClick: () => navigate(-1), title: "Nazad" }, "←"),
+      h("button", { onClick: () => navigate(1), title: "Naprijed" }, "→"),
+      h("span", { className: "url" }, "localhost:5173", h("b", null, loc.pathname)));
+  }
+
+  /* ---------- error boundary za demo ---------- */
+  class Boundary extends React.Component {
+    constructor(p) { super(p); this.state = { err: null }; }
+    static getDerivedStateFromError(err) { return { err }; }
+    componentDidCatch(err) { this.props.onError(err); }
+    render() {
+      return this.state.err
+        ? h("div", { className: "render-error" }, "💥 Greška pri renderovanju. Pogledajte konzolu ispod.")
+        : this.props.children;
+    }
+  }
+
+  /* ---------- konzola ---------- */
+  let activeDemo = null;
+  const fmt = (v) => {
+    if (typeof v === "string") return v;
+    if (v instanceof Error) return v.message;
+    if (typeof v === "function") return "ƒ " + (v.name || "anonymous") + "()";
+    try { return JSON.stringify(v); } catch (e) { return String(v); }
+  };
+  const formatReact = (args) => {
+    const [first, ...rest] = args;
+    if (typeof first !== "string") return args.map(fmt).join(" ");
+    let i = 0;
+    let s = first.replace(/%[sdoi]/g, () => (i < rest.length ? fmt(rest[i++]) : ""));
+    s = s.split(/\n\s+(at|in) /)[0];
+    return s.replace(/^Warning: /, "").trim().slice(0, 400);
+  };
+  const orig = { log: console.log.bind(console), error: console.error.bind(console), warn: console.warn.bind(console) };
+  console.error = (...a) => { orig.error(...a); if (activeDemo) activeDemo.log(formatReact(a), "error"); };
+  console.warn = (...a) => { orig.warn(...a); if (activeDemo) activeDemo.log(formatReact(a), "warn"); };
+  // forma u demo-u bez e.preventDefault() bi ponovo učitala cijelu prezentaciju
+  window.addEventListener("submit", (e) => {
+    if (e.target.closest && e.target.closest(".preview-root") && !e.defaultPrevented) {
+      e.preventDefault();
+      if (activeDemo) activeDemo.log("Forma bi ponovo učitala stranicu! Fali e.preventDefault() (ovdje smo to spriječili umjesto vas).", "warn");
+    }
+  });
+  window.addEventListener("error", (e) => {
+    if (activeDemo) activeDemo.log((e.error && e.error.message) || e.message, "error");
+  });
+
+  /* ---------- live demo ---------- */
+  const TEMPLATE =
+    '<div class="editor-wrap">' +
+      '<div class="pane-label">Kod <span>· možete mijenjati</span></div>' +
+      '<div class="editor"><pre aria-hidden="true"><code></code></pre></div>' +
+      '<div class="toolbar">' +
+        '<button class="run">▶ Pokreni <kbd>Ctrl+↵</kbd></button>' +
+        '<button class="reset">↺ Vrati original</button>' +
+        '<label><input type="checkbox" class="auto" checked> automatski</label>' +
+      '</div>' +
+    '</div>' +
+    '<div class="out-wrap">' +
+      '<div class="pane-label">Rezultat</div>' +
+      '<div class="preview"><div class="preview-root"></div></div>' +
+      '<div class="pane-label">Konzola</div>' +
+      '<div class="console"></div>' +
+    '</div>';
+
+  const stripModules = (code) =>
+    code.replace(/^\s*import\s[^\n]*$/gm, "").replace(/\bexport\s+(default\s+)?/g, "");
+
+  function setupDemo(el) {
+    const src = el.querySelector("textarea.src");
+    const initial = src.value.replace(/\s+$/, "") + "\n";
+    const mode = src.dataset.mode || "react";
+    const langName = mode === "dom" ? "javascript" : "jsx";
+    el.innerHTML = TEMPLATE;
+
+    const editor = el.querySelector(".editor");
+    const pre = editor.querySelector("pre");
+    const codeEl = pre.querySelector("code");
+    const ta = document.createElement("textarea");
+    ta.spellcheck = false;
+    ta.setAttribute("autocapitalize", "off");
+    ta.setAttribute("autocomplete", "off");
+    ta.value = initial;
+    editor.appendChild(ta);
+
+    const rootEl = el.querySelector(".preview-root");
+    const con = el.querySelector(".console");
+    const auto = el.querySelector(".auto");
+    if (mode === "ipi") {
+      rootEl.classList.add("ipi-mode");
+      el.querySelector(".preview").classList.add("ipi-preview");
+      const lab = document.createElement("label");
+      lab.innerHTML = '<input type="checkbox" class="mob"> 📱 mobitel';
+      lab.style.marginLeft = "0";
+      auto.parentElement.before(lab);
+      lab.querySelector(".mob").addEventListener("change", (e) => rootEl.classList.toggle("mobile", e.target.checked));
+    }
+    let reactRoot = null, timer = null, last = "";
+
+    const paint = () => {
+      codeEl.innerHTML = Prism.highlight(ta.value + "\n", Prism.languages[langName], langName);
+      pre.scrollTop = ta.scrollTop; pre.scrollLeft = ta.scrollLeft;
+    };
+    const log = (text, type = "log") => {
+      if (!text || text === last || /^The above error occurred/.test(text)) return;
+      last = text;
+      const d = document.createElement("div");
+      d.className = "line " + type;
+      d.textContent = (type === "error" ? "✖ " : type === "warn" ? "⚠ " : "› ") + text;
+      con.appendChild(d);
+      con.scrollTop = con.scrollHeight;
+    };
+    const fakeConsole = {
+      log: (...a) => { orig.log(...a); log(a.map(fmt).join(" ")); },
+      info: (...a) => { orig.log(...a); log(a.map(fmt).join(" ")); },
+      warn: (...a) => { orig.warn(...a); log(a.map(fmt).join(" "), "warn"); },
+      error: (...a) => { orig.error(...a); log(a.map(fmt).join(" "), "error"); },
+    };
+    const unmount = () => { if (reactRoot) { reactRoot.unmount(); reactRoot = null; } rootEl.innerHTML = ""; };
+
+    function run() {
+      con.innerHTML = ""; last = "";
+      const code = ta.value;
+      if (mode === "dom") {
+        unmount();
+        try { new Function("root", "console", code)(rootEl, fakeConsole); }
+        catch (e) { log(e.message, "error"); }
+        return;
+      }
+      let compiled;
+      try {
+        compiled = Babel.transform(stripModules(code).replace(/(["'`(])\/images\//g, "$1img/"), { presets: ["react"], filename: "App.jsx" }).code;
+      } catch (e) {
+        log("Sintaksna greška: " + e.message.split("\n")[0].replace(/^.*?App\.jsx: /, ""), "error");
+        return; // zadržimo stari rezultat dok se kod ne popravi
+      }
+      let App;
+      try {
+        const scope = {
+          React, useState: React.useState, useEffect: React.useEffect, useRef: React.useRef,
+          useContext: React.useContext, createContext: React.createContext,
+          Routes: RR.Routes, Route: RR.Route, Link: RR.Link, NavLink: RR.NavLink,
+          useParams: RR.useParams, useNavigate: RR.useNavigate, useLocation: RR.useLocation,
+          Outlet: RR.Outlet, Navigate: RR.Navigate, console: fakeConsole,
+        };
+        App = new Function(...Object.keys(scope),
+          compiled + "\n;return typeof App !== 'undefined' ? App : undefined;")(...Object.values(scope));
+      } catch (e) { log(e.message, "error"); return; }
+      if (typeof App !== "function") { log("Nije pronađena komponenta App.", "error"); return; }
+      unmount();
+      reactRoot = ReactDOM.createRoot(rootEl);
+      const tree = mode === "ipi"
+        ? h(RR.MemoryRouter, { future: { v7_startTransition: true, v7_relativeSplatPath: true } }, h(IpiAddressBar), h("div", { className: "ipi" }, h(App)))
+        : mode === "router"
+        ? h(RR.MemoryRouter, { future: { v7_startTransition: true, v7_relativeSplatPath: true } }, h(AddressBar), h(App))
+        : h(App);
+      reactRoot.render(h(Boundary, { onError: (e) => log(e.message, "error") }, tree));
+    }
+
+    const insert = (text) => {
+      if (!document.execCommand("insertText", false, text)) {
+        ta.setRangeText(text, ta.selectionStart, ta.selectionEnd, "end");
+        ta.dispatchEvent(new Event("input"));
+      }
+    };
+    ta.addEventListener("input", () => {
+      paint();
+      clearTimeout(timer);
+      if (auto.checked) timer = setTimeout(run, 650);
+    });
+    ta.addEventListener("scroll", () => { pre.scrollTop = ta.scrollTop; pre.scrollLeft = ta.scrollLeft; });
+    ta.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); clearTimeout(timer); run(); return; }
+      if (e.key === "Escape") { ta.blur(); return; }
+      if (e.key === "Tab" && !e.shiftKey) { e.preventDefault(); insert("  "); return; }
+      if (e.key === "Enter") {
+        const start = ta.selectionStart;
+        const lineStart = ta.value.lastIndexOf("\n", start - 1) + 1;
+        const indent = ta.value.slice(lineStart, start).match(/^[ \t]*/)[0];
+        e.preventDefault(); insert("\n" + indent);
+      }
+    });
+    el.querySelector(".run").addEventListener("click", run);
+    el.querySelector(".reset").addEventListener("click", () => { ta.value = initial; paint(); run(); });
+
+    paint();
+    el._demo = { run, log, ran: false };
+  }
+
+  document.querySelectorAll(".demo").forEach(setupDemo);
+  document.querySelectorAll("pre.static code[class*='language-']").forEach((c) => Prism.highlightElement(c));
+
+  /* ---------- navigacija ---------- */
+  const slides = [...document.querySelectorAll(".slide")];
+  const counter = document.getElementById("counter");
+  const progress = document.getElementById("progress");
+  let cur = -1;
+  const deckTitle = document.title;
+
+  function show(i) {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    if (i === cur) return;
+    if (cur >= 0) slides[cur].classList.remove("active");
+    cur = i;
+    const s = slides[cur];
+    document.title = deckTitle;
+    s.classList.add("active");
+    counter.textContent = (cur + 1) + " / " + slides.length;
+    progress.style.width = ((cur + 1) / slides.length * 100) + "%";
+    history.replaceState(null, "", "#" + (cur + 1));
+    const d = s.querySelector(".demo");
+    activeDemo = d ? d._demo : null;
+    if (activeDemo && !activeDemo.ran) { activeDemo.ran = true; activeDemo.run(); }
+  }
+
+  document.getElementById("prev").onclick = () => show(cur - 1);
+  document.getElementById("next").onclick = () => show(cur + 1);
+  const toggleFs = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  document.getElementById("fs").onclick = toggleFs;
+
+  document.addEventListener("keydown", (e) => {
+    const t = e.target;
+    if (t.closest && t.closest("input, textarea, select, [contenteditable]")) return;
+    if (e.key === " " && t.tagName === "BUTTON") return;
+    if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); show(cur + 1); }
+    else if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); show(cur - 1); }
+    else if (e.key === "Home") show(0);
+    else if (e.key === "End") show(slides.length - 1);
+    else if (e.key === "f" || e.key === "F") toggleFs();
+  });
+
+  const fromHash = parseInt(location.hash.slice(1), 10);
+  show(Number.isFinite(fromHash) ? fromHash - 1 : 0);
+})();
+</script>
+</body>
+</html>

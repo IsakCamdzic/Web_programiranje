@@ -65,7 +65,7 @@
 
 .updateBtns button:first-child:hover {
   background-color: var(--primary-hover);
-  color: #FFFFFF;
+  color: var(--primary-hover-text);
 }
 
 
@@ -225,5 +225,5 @@
 
 .save_btns button:hover {
     border: 1px solid var(--primary-hover);
-    background-color: #C3C0FF;
+    background-color: var(--hover-accent);
 }

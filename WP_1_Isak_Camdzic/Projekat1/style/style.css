@@ -58,6 +58,38 @@ body {
 
   --note-sky-bg: #D9E6F2;
   --note-sky-text: #12263A;
+
+  --primary-hover-text: #FFFFFF;
+  --hover-accent: #C3C0FF;
+
+  --success-border: #22C55E;
+  --success-text: #16A34A;
+  --error-border: #EF4444;
+  --error-text: #DC2626;
+  --danger-hover: #FF4D4D;
+
+  --status-progress: #0D6EFD;
+  --status-done: #198754;
+
+  --task-card-bg: #2B2B2B;
+  --task-card-text: #F5F5F5;
+  --task-muted-text: #AAAAAA;
+  --task-icon-muted: #999999;
+
+  --modal-dark-bg: #242424;
+  --modal-dark-text: #FFFFFF;
+  --modal-dark-border: #444444;
+  --modal-dark-input-bg: #1A1A1A;
+  --modal-cancel-bg: #3A3A3A;
+  --modal-cancel-text: #DDDDDD;
+  --modal-confirm-bg: #D96B00;
+
+  --aquarium-top-end: #BCE6F5;
+  --aquarium-mid-start: #9DD8EE;
+  --aquarium-mid-end: #68B8D6;
+  --aquarium-deep-start: #4B9BBD;
+  --aquarium-deep-end: #276887;
+  --aquarium-sand: #C9AB70;
 }
 
 :root.dark {
@@ -100,6 +132,38 @@ body {
 
   --note-sky-bg: #293C4F;
   --note-sky-text: #DCEBFB;
+
+  --primary-hover-text: #FFFFFF;
+  --hover-accent: #4E4C80;
+
+  --success-border: #22C55E;
+  --success-text: #4ADE80;
+  --error-border: #EF4444;
+  --error-text: #F87171;
+  --danger-hover: #FF4D4D;
+
+  --status-progress: #0D6EFD;
+  --status-done: #198754;
+
+  --task-card-bg: #2B2B2B;
+  --task-card-text: #F5F5F5;
+  --task-muted-text: #AAAAAA;
+  --task-icon-muted: #999999;
+
+  --modal-dark-bg: #242424;
+  --modal-dark-text: #FFFFFF;
+  --modal-dark-border: #444444;
+  --modal-dark-input-bg: #1A1A1A;
+  --modal-cancel-bg: #3A3A3A;
+  --modal-cancel-text: #DDDDDD;
+  --modal-confirm-bg: #D96B00;
+
+  --aquarium-top-end: #31637A;
+  --aquarium-mid-start: #26536B;
+  --aquarium-mid-end: #1C4257;
+  --aquarium-deep-start: #153447;
+  --aquarium-deep-end: #0F2533;
+  --aquarium-sand: #8A7244;
 }
 
 #theme_toggle {
@@ -109,7 +173,7 @@ body {
   z-index: 9999;
   background-color: var(--btn-bg);
   color: var(--text-color);
-  border: 1px solid #ccc;
+  border: 1px solid var(--border-color);
   border-radius: 50%;
   width: 45px;
   height: 45px;
@@ -159,7 +223,7 @@ aside {
   margin-bottom: 10px;
 }
 
-.ipia_aside small {
+.ipia_aside small, a {
   font-size: 12.5px;
   line-height: 1.45;
   display: block;        
