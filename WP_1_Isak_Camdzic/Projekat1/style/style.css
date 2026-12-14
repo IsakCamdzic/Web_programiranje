@@ -162,7 +162,7 @@ aside {
 .ipia_aside small {
   font-size: 12.5px;
   line-height: 1.45;
-  display: block;             /* Da bi margin i line-height radili pravilno */
+  display: block;        
 }
 
 /* --- 2. GLAVNA NAVIGACIJA --- */
@@ -257,10 +257,10 @@ aside {
 
 .main_nav a:not(.active):not(.radial_sub):hover i {
   color: var(--primary-bg);
-  transform: translateX(3px); /* Blago pomjeri ikonicu udesno */
+  transform: translateX(3px);
 }
 
-/* --- 3. FOOTER SIDEBARA (Na samom dnu) --- */
+
 .sidebar_footer {
   margin-top: auto;           /* Gura ovaj blok skroz na dno sidebara */
   display: flex;

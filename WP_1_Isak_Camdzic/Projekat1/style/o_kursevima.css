@@ -210,12 +210,18 @@
 }
 
 .raspored_kurseva_btn {
+  display: inline-flex;      
+  align-items: center;        
+  gap: 0.4rem;             
   margin-bottom: 1rem;
   padding: 8px 12px;
   border: none;
   background-color: var(--primary-bg);
   color: var(--primary-text);
   font-weight: 600;
+  font-size: 0.875rem;        
+  font-family: inherit;
+  text-decoration: none;     
   border-radius: 9999px;
   cursor: pointer;
 }
