@@ -90,6 +90,21 @@ body {
   --aquarium-deep-start: #4B9BBD;
   --aquarium-deep-end: #276887;
   --aquarium-sand: #C9AB70;
+
+  --water-tropical-1: #CCFBF1;
+  --water-tropical-2: #5EEAD4;
+  --water-tropical-3: #14B8A6;
+  --water-tropical-4: #0F766E;
+
+  --water-ocean-1: #93C5FD;
+  --water-ocean-2: #3B82F6;
+  --water-ocean-3: #1D4ED8;
+  --water-ocean-4: #1E3A8A;
+
+  --water-sunset-1: #FED7AA;
+  --water-sunset-2: #FB923C;
+  --water-sunset-3: #C2410C;
+  --water-sunset-4: #7C2D12;
 }
 
 :root.dark {
@@ -360,4 +375,73 @@ footer {
   display: flex;
 
   justify-content: space-between;
+}
+
+#mailModal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 24px;
+  width: 340px;
+  max-width: 90vw;
+  background-color: var(--card-bg);
+  color: var(--text-main);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  font-family: "Instrument Sans", sans-serif;
+  z-index: 1000;
+}
+
+#mailModal::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(2px);
+}
+
+#mailModal h3 {
+  margin: 0 0 14px 0;
+  font-family: "Bricolage Grotesque", sans-serif;
+}
+
+#mailInput {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background-color: var(--panel-bg);
+  color: var(--text-main);
+  font-size: 15px;
+  margin-bottom: 16px;
+}
+
+.mail_modal_actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.mail_modal_actions button {
+  padding: 8px 16px;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+#cancelMailBtn {
+  background-color: var(--note-lavender-bg);
+  color: var(--note-lavender-text);
+}
+
+#confirmMailBtn {
+  background-color: var(--primary-bg);
+  color: var(--primary-text);
+}
+
+#confirmMailBtn:hover {
+  background-color: var(--primary-hover);
+  color: var(--primary-hover-text);
 }

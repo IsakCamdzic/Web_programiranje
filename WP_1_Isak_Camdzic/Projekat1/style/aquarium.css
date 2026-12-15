@@ -76,6 +76,25 @@
   border-color: var(--border-color);
 }
 
+.resetDeleteBtns {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.resetDeleteBtns select {
+  padding: 8px 14px;
+  background-color: var(--card-bg);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+
 .resetDeleteBtns button {
   padding: 8px 16px;
   background-color: var(--icon-circle-bg);
@@ -145,6 +164,36 @@
   border-radius: 0 0 14px 14px;
 }
 
+.akvarijum.voda-tropska .top {
+  background: linear-gradient(180deg, var(--water-tropical-1) 0%, var(--water-tropical-2) 100%);
+}
+.akvarijum.voda-tropska .middle {
+  background: linear-gradient(180deg, var(--water-tropical-2) 0%, var(--water-tropical-3) 100%);
+}
+.akvarijum.voda-tropska .bottom {
+  background: linear-gradient(180deg, var(--water-tropical-3) 0%, var(--water-tropical-4) 82%, var(--note-butter-bg) 82%, var(--aquarium-sand) 100%);
+}
+
+.akvarijum.voda-okean .top {
+  background: linear-gradient(180deg, var(--water-ocean-1) 0%, var(--water-ocean-2) 100%);
+}
+.akvarijum.voda-okean .middle {
+  background: linear-gradient(180deg, var(--water-ocean-2) 0%, var(--water-ocean-3) 100%);
+}
+.akvarijum.voda-okean .bottom {
+  background: linear-gradient(180deg, var(--water-ocean-3) 0%, var(--water-ocean-4) 82%, var(--note-butter-bg) 82%, var(--aquarium-sand) 100%);
+}
+
+.akvarijum.voda-zalazak .top {
+  background: linear-gradient(180deg, var(--water-sunset-1) 0%, var(--water-sunset-2) 100%);
+}
+.akvarijum.voda-zalazak .middle {
+  background: linear-gradient(180deg, var(--water-sunset-2) 0%, var(--water-sunset-3) 100%);
+}
+.akvarijum.voda-zalazak .bottom {
+  background: linear-gradient(180deg, var(--water-sunset-3) 0%, var(--water-sunset-4) 82%, var(--note-butter-bg) 82%, var(--aquarium-sand) 100%);
+}
+
 .akvarijum > div.drag_over {
   outline: 2px dashed var(--primary-bg);
   outline-offset: -4px;
@@ -181,6 +230,18 @@
 
 .riba_u_akvarijumu:hover {
   transform: scale(1.15);
+}
+
+.dekoracija_u_akvarijumu {
+  width: 23px;
+  height: 23px;
+  animation: none;
+}
+
+.kartice_ribe.dekoracija_kartica img {
+  width: 24px;
+  height: 20px;
+  margin: 0 12px;
 }
 
 @keyframes plivanje {

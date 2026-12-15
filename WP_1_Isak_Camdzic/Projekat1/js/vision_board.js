@@ -145,7 +145,7 @@ board.addEventListener("contextmenu", (event) => {
 
 // SNimanje boarda kao jpeg
 snimiBtn.addEventListener("click", () => {
-  sacuvajKaoSliku(board, "whiteboard_crtez.jpeg");
+  sacuvajKaoSliku(board, "vision_board.jpeg");
 });
 
 //Ocisti plocu 

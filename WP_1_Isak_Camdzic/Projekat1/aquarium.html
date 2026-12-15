@@ -67,7 +67,7 @@
               <a href="bingo.html" class="radial_sub" style="--angle: 45deg;" title="Bingo">
                 <i class="bi bi-grid-3x3"></i>
               </a>
-              <a href="akvarijum.html" class="radial_sub" style="--angle: 75deg;" title="Akvarijum">
+              <a href="aquarium.html" class="radial_sub" style="--angle: 75deg;" title="Akvarijum">
                 <i class="bi bi-water"></i>
               </a>
           </div>
@@ -99,6 +99,12 @@
             <div class="lijeva_sekcija">
                 <p class="poruke">Cisto da vidim</p>
                 <div class="resetDeleteBtns">
+                    <select id="bojaVode" aria-label="Boja vode">
+                        <option value="klasicna">Voda: Klasična</option>
+                        <option value="tropska">Voda: Tropska</option>
+                        <option value="okean">Voda: Duboki okean</option>
+                        <option value="zalazak">Voda: Zalazak</option>
+                    </select>
                     <button id="resetBtn">
                         <i class="bi bi-arrow-counterclockwise"></i>
                         Resetuj
@@ -185,12 +191,43 @@
                         </div>
                         <span class="dubina">Dno</span>
                     </div>
+
+                    <div class="kartice_ribe dekoracija_kartica" data-dekoracija="true">
+                        <img src="photos/dekoracija/biljka_plant_svg.svg" alt="Morska trava">
+                        <div class="opis">
+                            <h5>Morska trava</h5>
+                            <p>Zelena biljka za dno akvarijuma</p>
+                        </div>
+                        <span class="dubina">Dno</span>
+                    </div>
+
+                    <div class="kartice_ribe dekoracija_kartica" data-dekoracija="true">
+                        <img src="photos/dekoracija/koljka_shell_svg.svg" alt="Školjka">
+                        <div class="opis">
+                            <h5>Školjka</h5>
+                            <p>Prirodna dekoracija na pješčanom dnu</p>
+                        </div>
+                        <span class="dubina">Dno</span>
+                    </div>
+
+                    <div class="kartice_ribe dekoracija_kartica" data-dekoracija="true">
+                        <img src="photos/dekoracija/kamen_rock_svg.svg" alt="Kamenčići">
+                        <div class="opis">
+                            <h5>Kamenčići</h5>
+                            <p>Ukrasno kamenje za morsko dno</p>
+                        </div>
+                        <span class="dubina">Dno</span>
+                    </div>
                 </div>
             </div>
         </div>
         
 
         <div class="save_btns">
+            <button id="save_png">
+                <i class="bi bi-filetype-png"></i>
+                Snimi kao PNG
+            </button>
             <button id="save_pdf">
                 <i class="bi bi-filetype-pdf"></i>
                 Save as PDF

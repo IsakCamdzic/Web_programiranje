@@ -62,5 +62,5 @@ const saveBtn = document.getElementById("save_pdf");
 const raspored = document.querySelector(".raspored");
 
 saveBtn.addEventListener("click", () => {
-  html2pdf().from(raspored).save("vision_board.pdf");
+  html2pdf().from(raspored).save("raspored_kurseva.pdf");
 })
