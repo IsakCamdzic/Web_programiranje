@@ -48,11 +48,24 @@ document.addEventListener("DOMContentLoaded", () => {
     modal.close();
   });
 
-  modal.querySelector("form").addEventListener("submit", () => {
+  modal.querySelector("form").addEventListener("submit", (e) => {
+    e.preventDefault();
     const email = mailInput.value.trim();
     if (!email) return;
+
     const subject = `IPI Akademija - ${document.title}`;
     const body = `Pozdrav,\n\nŠaljem rad sa stranice: ${document.title}.`;
-    window.location.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const mailtoUrl = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    modal.close();
+
+    // Standardna mailto metoda (za sisteme sa podešenim e-mail klijentom)
+    const mailLink = document.createElement("a");
+    mailLink.href = mailtoUrl;
+    mailLink.click();
+
+    // Otvori i Gmail u novom tabu (kao na kontakt stranici, za sisteme bez desktop mail klijenta)
+    window.open(gmailUrl, "_blank");
   });
 });
