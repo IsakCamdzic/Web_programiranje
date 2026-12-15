@@ -88,8 +88,8 @@ Projekat ne zahtijeva instalaciju dodatnih paketa niti build alata.
 
 1. Klonirajte repozitorij:
    ```bash
-   git clone https://github.com/IsakCamdzic/Web_programiranje/tree/main/WP_1_Isak_Camdzic/Projekat1
-   cd Projekat1
+   git clone https://github.com/IsakCamdzic/Web_programiranje
+   cd WP_1_Isak_Camdzic/Projekat1
    ```
 2. Otvorite `index.html` direktno u modernom web pregledniku (Chrome, Firefox, Edge), ili pokrenite lokalni razvojni server (npr. **Live Server** ekstenzija u VS Code-u ili Python):
    ```bash
